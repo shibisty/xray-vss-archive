@@ -25,8 +25,8 @@ DEFINE_MAP(AnsiString,int,FileMap,FilePairIt);
 DEFINE_MAP(AnsiString,HANDLE,HANDLEMap,HANDLEPairIt);
 
 class CFileSystem {
-	void 		ProcessOne(_finddata_t& F, const char* path, bool bOnlyDir);
-	void 		Recurse(const char* path);
+	void 		ProcessOne(_finddata_t& F, const char* path, bool bOnlyDir, bool bRootOnly);
+	void 		Recurse(const char* path, bool bRootOnly);
 
 	FileMap* 	m_FindItems;
     LPSTR 		ext_mask;
@@ -87,6 +87,7 @@ public:
 	bool		Exist			(char* fn, const char* path, const char* name, const char* ext, bool bMessage = false);
     void 		DeleteFileByName(const char* nm);
 	void 		CopyFileTo		(LPCSTR src, LPCSTR dest, bool bOverwrite=true);
+	void 		MoveFileTo		(LPCSTR src, LPCSTR dest, bool bOverwrite=true);
     int			FileLength		(LPCSTR src);
 
     int  		GetFileAge		(const AnsiString& name);
@@ -95,10 +96,12 @@ public:
     bool 		CreateNullFile	(const char* fn);
 
     void 		MarkFile		(const AnsiString& fn);
+    void		MarkFiles		(FSPath* initial, FileMap& files);
+    void		MarkFiles		(FSPath* initial, LPSTRVec& files);
 	void 		BackupFile		(const AnsiString& fn);
 	bool 		RestoreBackup	(const AnsiString& fn);
 
-    int			GetFiles		(LPCSTR path, FileMap& items, bool bClampPath, bool bClampExt, LPCSTR ext_mask="*.*"); // return item count
+    int			GetFileList		(LPCSTR path, FileMap& items, bool bClampPath, bool bClampExt, bool bRootOnly, LPCSTR ext_mask="*.*"); // return item count
 
     void		VerifyPath		(LPCSTR path);
 	LPSTR		UpdateTextureNameWithFolder(LPSTR tex_name);

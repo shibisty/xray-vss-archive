@@ -97,7 +97,7 @@ void CFileSystem::OnCreate(){
 	m_SMotion.Init		(m_Local, 	"import\\", 		    "*.skl",			"Skeleton motion files" );
 	m_SMotions.Init		(m_Local, 	"import\\", 		    "*.skls",			"Skeleton motions files" );
 	m_Maps.Init     	(m_Server, 	"maps\\",         		"*.level",  		"Level files" );
-	m_Textures.Init 	(m_Server, 	"textures\\",     		"*.bmp;*.tga",		"Texture files" );
+	m_Textures.Init 	(m_Server, 	"..\\texturest\\",     		"*.bmp;*.tga",		"Texture files" );
 	m_Temp.Init     	(m_Local, 	"temp\\",         		"",     			"" );
 
     strcpy				(m_LastAccessFN,"access.ini"); 	m_ServerRoot.Update(m_LastAccessFN);
@@ -283,6 +283,11 @@ void CFileSystem::CopyFileTo(LPCSTR src, LPCSTR dest, bool bOverwrite){
 }
 //----------------------------------------------------
 
+void CFileSystem::MoveFileTo(LPCSTR src, LPCSTR dest, bool bOverwrite){
+	MoveFileEx(src,dest,bOverwrite?MOVEFILE_REPLACE_EXISTING:0);
+}
+//----------------------------------------------------
+
 //----------------------------------------------------
 // Age routines
 //----------------------------------------------------
@@ -321,6 +326,30 @@ void CFileSystem::MarkFile(const AnsiString& fn){
 	DeleteFile(backup_fn);
 	RenameFile(fn,backup_fn);
 }
+void CFileSystem::MarkFiles(FSPath* initial, FileMap& files)
+{
+    AnsiString fname, init_name;
+    initial->Update(init_name);
+
+    FilePairIt it	= files.begin();
+	FilePairIt _E 	= files.end();
+	for (; it!=_E; it++){
+		fname 		= init_name	+ it->first;
+    	MarkFile	(fname.c_str());
+    }
+}
+void CFileSystem::MarkFiles(FSPath* initial, LPSTRVec& files)
+{
+    AnsiString fname, init_name;
+    initial->Update(init_name);
+
+    LPSTRIt it	= files.begin();
+	LPSTRIt _E 	= files.end();
+	for (; it!=_E; it++){
+		fname 		= init_name	+ AnsiString(*it);
+    	MarkFile	(fname.c_str());
+    }
+}
 
 void CFileSystem::BackupFile(const AnsiString& fn){
 	AnsiString ext = ExtractFileExt(fn);
@@ -347,17 +376,18 @@ bool CFileSystem::CreateNullFile(const char* fn){
 }
 #endif
 
-void CFileSystem::ProcessOne(_finddata_t& F, const char* path, bool bOnlyDir)
+void CFileSystem::ProcessOne(_finddata_t& F, const char* path, bool bOnlyDir, bool bRootOnly)
 {
 	string256	N;
 	strcpy		(N,path);
 	strcat		(N,F.name);
 
 	if (F.attrib&_A_SUBDIR) {
+    	if (bRootOnly) return;
 		if (0==strcmp(F.name,"."))	return;
 		if (0==strcmp(F.name,"..")) return;
 		strcat(N,"\\");
-		Recurse(N);
+		Recurse(N,bRootOnly);
 	} else {
     	if (bOnlyDir) return;
     	if (bClampExt) if (strext(N)) *strext(N)=0;
@@ -365,7 +395,7 @@ void CFileSystem::ProcessOne(_finddata_t& F, const char* path, bool bOnlyDir)
 	}
 }
 
-void CFileSystem::Recurse(const char* path)
+void CFileSystem::Recurse(const char* path, bool bRootOnly)
 {
     _finddata_t		sFile;
     int				hFile;
@@ -376,9 +406,9 @@ void CFileSystem::Recurse(const char* path)
     strcpy			(N,path);
     strcat			(N,"*.*");
     R_ASSERT		((hFile=_findfirst(N, &sFile)) != -1);
-    ProcessOne		(sFile,path,true);
+    ProcessOne		(sFile,path,true,bRootOnly);
     while			( _findnext( hFile, &sFile ) == 0 )
-        ProcessOne(sFile,path,true);
+        ProcessOne(sFile,path,true,bRootOnly);
     _findclose		( hFile );
 
     int cnt			= _GetItemCount(ext_mask,',');
@@ -386,9 +416,9 @@ void CFileSystem::Recurse(const char* path)
 	    strcpy		(N,path);
     	strcat		(N,_GetItem(ext_mask,i,dst,','));
     	if ((hFile=_findfirst(N, &sFile))==-1) continue;
-        ProcessOne(sFile,path,false);
+        ProcessOne(sFile,path,false,bRootOnly);
 	    while		( _findnext( hFile, &sFile ) == 0 )
-	        ProcessOne(sFile,path,false);
+	        ProcessOne(sFile,path,false,bRootOnly);
 	    _findclose	( hFile );
 	}
 
@@ -406,13 +436,13 @@ void CFileSystem::Recurse(const char* path)
 */
 }
 
-int CFileSystem::GetFiles(LPCSTR path, FileMap& items, bool clamp_path, bool clamp_ext, LPCSTR ext_m)
+int CFileSystem::GetFileList(LPCSTR path, FileMap& items, bool clamp_path, bool clamp_ext, bool bRootOnly, LPCSTR ext_m)
 {
     ext_mask		= strdup(ext_m);
 	m_FindItems		= &items;
     bClampExt		= clamp_ext;
     path_size		= clamp_path?strlen(path):0;
-	Recurse			(path);
+	Recurse			(path,bRootOnly);
     _FREE			(ext_mask);
     return m_FindItems->size();
 }
