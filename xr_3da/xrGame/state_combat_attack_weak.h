@@ -20,7 +20,7 @@ private:
 	u32					m_priority;
 
 public:
-						CStateAttackWeak	();
+						CStateAttackWeak	(LPCSTR state_name);
 	virtual				~CStateAttackWeak	();
 			void		Init				();
 	virtual	void		Load				(LPCSTR section);

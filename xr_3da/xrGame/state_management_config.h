@@ -8,4 +8,7 @@
 
 #pragma once
 
-#define NO_AI
+//#define NO_AI
+#ifdef DEBUG
+#define LOG_STATE
+#endif

@@ -14,7 +14,7 @@
 
 using namespace MonsterSpace;
 
-CStateFreeNoAlife::CStateFreeNoAlife	()
+CStateFreeNoAlife::CStateFreeNoAlife	(LPCSTR state_name) : inherited(state_name)
 {
 	Init							();
 }
