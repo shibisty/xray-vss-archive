@@ -7,31 +7,31 @@ class ENGINE_API CAviPlayerCustom;
 class ENGINE_API CTexture
 {
 public:
-	DWORD						dwReference;
-	IDirect3DTexture8*			pSurface;
-	CAviPlayerCustom*			pAVI;
-	DWORD						dwMemoryUsage;
+	DWORD							dwReference;
+	IDirect3DBaseTexture8*			pSurface;
+	CAviPlayerCustom*				pAVI;
+	DWORD							dwMemoryUsage;
 	
 	// Sequence data
-	DWORD						seqMSPF;	// milliseconds per frame
-	vector<IDirect3DTexture8*>	seqDATA;
-	BOOL						seqCycles;
+	DWORD							seqMSPF;	// milliseconds per frame
+	vector<IDirect3DBaseTexture8*>	seqDATA;
+	BOOL							seqCycles;
 	
 	// User-data
-	BOOL						bUser;
+	BOOL							bUser;
 	
-	DWORD						Calculate_MemUsage(IDirect3DTexture8* T);
 public:
-	void						Load		(LPCSTR Name);
-	void						Unload		(void);
-	void						Apply		(DWORD dwStage);
+	void							Load		(LPCSTR Name);
+	void							Unload		(void);
+	void							Apply		(DWORD dwStage);
+	static DWORD					MemUsage	(IDirect3DBaseTexture8* T);
 	
-	void						surface_set	(IDirect3DTexture8* surf);
-	IDirect3DTexture8*			surface_get ();
+	void							surface_set	(IDirect3DBaseTexture8* surf);
+	IDirect3DBaseTexture8*			surface_get ();
 
-	IC BOOL						isUser		()	{return bUser;};
+	IC BOOL							isUser		()	{return bUser;};
 
-	CTexture					();
-	virtual ~CTexture			();
+	CTexture						();
+	virtual ~CTexture				();
 };
 #endif
