@@ -48,7 +48,7 @@ private:
 public:
 					CObjectHandler			();
 	virtual			~CObjectHandler			();
-			void	Init					();
+			void	init					();
 	virtual	void	Load					(LPCSTR section);
 	virtual	void	reinit					(CAI_Stalker *object);
 	virtual	void	reload					(LPCSTR section);
@@ -70,6 +70,7 @@ public:
 			u32		object_state			() const;
 			u32		weapon_state			(const CWeapon *weapon) const;
 			CInventoryItem *best_weapon		() const;
+	IC		bool	goal_reached			() const;
 #ifdef DEBUG
 			void	show_graph				();
 #endif
