@@ -13,7 +13,7 @@ template <int increment, COthelloClassicBoard::cell_type _color_to_move, COthell
 IC	void COthelloClassicBoard::try_flip_direction(cell_type *start_cell, int &difference)
 {
     COthelloClassicBoard::cell_type *current_cell = start_cell + increment;
-
+#if 1
 	if (*current_cell != opponent_color)
 		return;
 
@@ -51,16 +51,48 @@ check:
 		difference			+= _color_to_move == BLACK ? 2 : -2;
     }
 	while (current_cell != start_cell);
+#else
+	cell_type						opponent_color = _color_to_move == BLACK ? WHITE : BLACK;
+
+	if (*current_cell == opponent_color) {
+		current_cell += increment;
+		if (*current_cell == opponent_color) {
+			current_cell += increment;
+			if (*current_cell == opponent_color) {
+				current_cell += increment;
+				if (*current_cell == opponent_color) {
+					current_cell += increment;
+					if (*current_cell == opponent_color) {
+						current_cell += increment;
+						if (*current_cell == opponent_color) {
+                            current_cell += increment;
+                        }
+                    }
+                }
+            }
+        }
+		if (*current_cell == _color_to_move) {
+			current_cell			-= increment;
+			do {
+                *current_cell		= _color_to_move;
+				m_flip_stack.push	(CStackCell(current_cell));
+                current_cell		-= increment;
+				difference			+= _color_to_move == BLACK ? 2 : -2;
+            }
+			while (current_cell != start_cell);
+        }
+    }
+#endif
 }
 
 template <COthelloClassicBoard::cell_type _color_to_move>
 IC	void COthelloClassicBoard::do_move		(const cell_index &index)
 {
-	const cell_type color_to_move	= _color_to_move;
-	const cell_type	opponent_color	= (color_to_move == BLACK ? WHITE : BLACK);
-	int				difference		= this->difference();
-	int				stack_count		= (int)m_flip_stack.size();
-	cell_type		*start_cell		= m_board + index;
+	const cell_type color_to_move		= _color_to_move;
+	const cell_type	opponent_color		= (color_to_move == BLACK ? WHITE : BLACK);
+	int				difference			= this->difference();
+	int				stack_count			= (int)m_flip_stack.size();
+	cell_type		*start_cell			= m_board + index;
 
 	switch (flipping_directions[index]) {
 		case 1 : {
@@ -132,6 +164,8 @@ IC	void COthelloClassicBoard::do_move		(const cell_index &index)
 		}
 		default : NODEFAULT;
 	}
+
+	VERIFY				(this->difference() != difference);
 
 	*start_cell			= color_to_move;
 	m_flip_stack.push	(CStackCell(start_cell));
