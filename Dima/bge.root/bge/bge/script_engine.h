@@ -8,3 +8,8 @@
 
 #pragma once
 
+class CScriptEngine {
+public:
+				CScriptEngine	();
+		void	init			()
+};
