@@ -24,8 +24,10 @@ protected:
 	int						CharMap[256];
 	int						iNumber;
 	vector<String>			strings;
+
 	Shader*					pShader;
-	
+	CVS*					VS;
+
 	BOOL					bGradient;
 protected:
 	virtual	float			GetRealX(float x)		{return Device._x2real(x);}
@@ -37,8 +39,6 @@ protected:
 public:
 	CFontBase				();
 	~CFontBase				();
-
-	CVertexStream*			Stream;
 
 	IC void					Color	(DWORD C)		{dwCurrentColor=C;};
 	IC void					Size	(float S)		{fCurrentSize=S;};
