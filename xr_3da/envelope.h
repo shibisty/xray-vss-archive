@@ -49,10 +49,15 @@ struct st_Key{
 
 DEFINE_VECTOR(st_Key*,KeyVec,KeyIt);
 
+// refs
+class CExporter;
+
 class ENGINE_API CEnvelope {
 	friend class CBoneData;
 	friend class CCustomMotion;
 	friend float evalEnvelope(CEnvelope *env, float time);
+	friend class MeshExpUtility;
+	friend class CExporter;
 
 	KeyVec		keys;
 	int			behavior[2];
