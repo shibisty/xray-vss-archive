@@ -7,8 +7,3 @@
 ////////////////////////////////////////////////////////////////////////////
 
 #pragma once
-
-IC	void CActionManagerStalker::set_dead	(const _value_type &value)
-{
-	m_dead			= value;
-}
