@@ -21,12 +21,12 @@ CBlender_Vertex::~CBlender_Vertex()
 	
 }
 
-void	CBlender_Vertex::Save	( CFS_Base& FS	)
+void	CBlender_Vertex::Save	( IWriter& FS	)
 {
 	CBlender::Save	(FS);
 }
 
-void	CBlender_Vertex::Load	( CStream& FS, WORD version	)
+void	CBlender_Vertex::Load	( IReader& FS, WORD version	)
 {
 	CBlender::Load	(FS,version);
 }

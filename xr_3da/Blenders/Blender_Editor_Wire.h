@@ -10,8 +10,8 @@ class ENGINE_API CBlender_Editor_Wire : public CBlender
 public:
 	virtual		LPCSTR		getComment()	{ return "EDITOR: wire";	}
 
-	virtual		void		Save			(CFS_Base&  FS);
-	virtual		void		Load			(CStream&	FS, WORD version);
+	virtual		void		Save			(IWriter&  FS);
+	virtual		void		Load			(IReader&	FS, WORD version);
 
 	virtual		void		Compile			(CBlender_Compile& C);
 

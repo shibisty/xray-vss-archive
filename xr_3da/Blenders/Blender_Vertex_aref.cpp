@@ -26,14 +26,14 @@ CBlender_Vertex_aref::~CBlender_Vertex_aref()
 
 }
 
-void	CBlender_Vertex_aref::Save(	CFS_Base& FS )
+void	CBlender_Vertex_aref::Save(	IWriter& FS )
 {
 	CBlender::Save		(FS);
 	xrPWRITE_PROP		(FS,"Alpha ref",	xrPID_INTEGER,	oAREF);
 	xrPWRITE_PROP		(FS,"Alpha-blend",	xrPID_BOOL,		oBlend);
 }
 
-void	CBlender_Vertex_aref::Load(	CStream& FS, WORD version )
+void	CBlender_Vertex_aref::Load(	IReader& FS, WORD version )
 {
 	CBlender::Load		(FS,version);
 

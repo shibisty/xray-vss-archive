@@ -313,9 +313,9 @@ float evalEnvelope( CEnvelope *env, float time ){
    	}
    	// get the endpoints of the interval being evaluated
     int k=0;
-    while (time>env->keys[k+1]->time) k++;    
+    while (time>env->keys[k+1]->time) k++;
     VERIFY((k+1)<sz);
-    
+
     key1 = env->keys[k+1];
 	key0 = env->keys[k];
     if (k>0)  		key0_p = env->keys[k-1];

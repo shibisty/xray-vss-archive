@@ -17,12 +17,12 @@ CBlender_ShTex::~CBlender_ShTex()
 
 }
 
-void	CBlender_ShTex::Save	( CFS_Base& FS	)
+void	CBlender_ShTex::Save	( IWriter& FS	)
 {
 	CBlender::Save	(FS);
 }
 
-void	CBlender_ShTex::Load	( CStream& FS, WORD version	)
+void	CBlender_ShTex::Load	( IReader& FS, WORD version	)
 {
 	CBlender::Load	(FS,version);
 }

@@ -18,13 +18,13 @@ CBlender_Editor_Wire::~CBlender_Editor_Wire()
 
 }
 
-void	CBlender_Editor_Wire::Save	( CFS_Base& FS	)
+void	CBlender_Editor_Wire::Save	( IWriter& FS	)
 {
 	CBlender::Save	(FS);
 	xrPWRITE_PROP	(FS,"TFactor",	xrPID_CONSTANT, oT_Factor);
 }
 
-void	CBlender_Editor_Wire::Load	( CStream& FS, WORD version	)
+void	CBlender_Editor_Wire::Load	( IReader& FS, WORD version	)
 {
 	CBlender::Load	(FS,version);
 	xrPREAD_PROP	(FS,xrPID_CONSTANT,	oT_Factor);

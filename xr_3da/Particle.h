@@ -11,7 +11,7 @@ template <class T> struct Pair{
 struct SParticle
 {
 public:
-	Pair<float>		m_Time;     
+	Pair<float>		m_Time;
     Pair<float>		m_ASpeed;
     Pair<float>  	m_Size;
 

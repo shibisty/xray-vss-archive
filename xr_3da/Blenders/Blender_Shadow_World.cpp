@@ -17,12 +17,12 @@ CBlender_ShWorld::~CBlender_ShWorld()
 
 }
 
-void	CBlender_ShWorld::Save	( CFS_Base& FS	)
+void	CBlender_ShWorld::Save	( IWriter& FS	)
 {
 	CBlender::Save	(FS);
 }
 
-void	CBlender_ShWorld::Load	( CStream& FS, WORD version	)
+void	CBlender_ShWorld::Load	( IReader& FS, WORD version	)
 {
 	CBlender::Load	(FS,version);
 }

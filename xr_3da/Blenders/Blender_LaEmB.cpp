@@ -24,7 +24,7 @@ CBlender_LaEmB::~CBlender_LaEmB	()
 	
 }
 
-void	CBlender_LaEmB::Save(	CFS_Base& FS )
+void	CBlender_LaEmB::Save(	IWriter& FS )
 {
 	CBlender::Save	(FS);
 	xrPWRITE_MARKER	(FS,"Environment map");
@@ -33,7 +33,7 @@ void	CBlender_LaEmB::Save(	CFS_Base& FS )
 	xrPWRITE_PROP	(FS,"Constant",			xrPID_CONSTANT,	oT2_const);
 }
 
-void	CBlender_LaEmB::Load(	CStream& FS, WORD version )
+void	CBlender_LaEmB::Load(	IReader& FS, WORD version )
 {
 	CBlender::Load	(FS,version);
 	xrPREAD_MARKER	(FS);

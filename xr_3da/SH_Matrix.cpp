@@ -1,24 +1,24 @@
 #include "stdafx.h"
 #pragma hdrstop
 
-void CMatrix::Load(	CStream* fs )
+void CMatrix::Load(	IReader* fs )
 {
-	dwMode		= fs->Rdword	();
-	tcm			= fs->Rdword	();
-	fs->Read	(&scaleU,sizeof(WaveForm));
-	fs->Read	(&scaleV,sizeof(WaveForm));
-	fs->Read	(&rotate,sizeof(WaveForm));
-	fs->Read	(&scrollU,sizeof(WaveForm));
-	fs->Read	(&scrollV,sizeof(WaveForm));
+	dwMode		= fs->r_u32	();
+	tcm			= fs->r_u32	();
+	fs->r		(&scaleU,sizeof(WaveForm));
+	fs->r		(&scaleV,sizeof(WaveForm));
+	fs->r		(&rotate,sizeof(WaveForm));
+	fs->r		(&scrollU,sizeof(WaveForm));
+	fs->r		(&scrollV,sizeof(WaveForm));
 }
 
-void CMatrix::Save(	CFS_Base* fs )
+void CMatrix::Save(	IWriter* fs )
 {
-	fs->Wdword	(dwMode);
-	fs->Wdword	(tcm);
-	fs->write	(&scaleU,sizeof(WaveForm));
-	fs->write	(&scaleV,sizeof(WaveForm));
-	fs->write	(&rotate,sizeof(WaveForm));
-	fs->write	(&scrollU,sizeof(WaveForm));
-	fs->write	(&scrollV,sizeof(WaveForm));
+	fs->w_u32	(dwMode);
+	fs->w_u32	(tcm);
+	fs->w		(&scaleU,sizeof(WaveForm));
+	fs->w		(&scaleV,sizeof(WaveForm));
+	fs->w		(&rotate,sizeof(WaveForm));
+	fs->w		(&scrollU,sizeof(WaveForm));
+	fs->w		(&scrollV,sizeof(WaveForm));
 }

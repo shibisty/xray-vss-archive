@@ -23,14 +23,14 @@ CBlender_LmBmmD::~CBlender_LmBmmD	()
 	
 }
 
-void	CBlender_LmBmmD::Save		(CFS_Base& FS )
+void	CBlender_LmBmmD::Save		(IWriter& FS )
 {
 	CBlender::Save	(FS);
 	xrPWRITE_MARKER	(FS,"Detail map");
 	xrPWRITE_PROP	(FS,"Name",				xrPID_TEXTURE,	oT2_Name);
 	xrPWRITE_PROP	(FS,"Transform",		xrPID_MATRIX,	oT2_xform);
 }
-void	CBlender_LmBmmD::Load		(CStream& FS, WORD version )
+void	CBlender_LmBmmD::Load		(IReader& FS, WORD version )
 {
 	CBlender::Load	(FS,version);
 	xrPREAD_MARKER	(FS);
