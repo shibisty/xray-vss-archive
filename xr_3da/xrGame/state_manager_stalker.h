@@ -8,16 +8,12 @@
 
 #pragma once
 
-#include "state_manager_abstract.h"
-#include "state_base.h"
+#include "state_manager_state.h"
 
-class CStateManagerStalker : 
-	public CStateManagerAbstract<
-		CStateBase
-	> 
-{
-private:
-	typedef CStateManagerAbstract<CStateBase> inherited;
+class CStateManagerStalker : public CStateManagerState {
+protected:
+	typedef CStateManagerState inherited;
+
 	enum EStalkerStates {
 		eStalkerStateDeath = u32(0),
 		eStalkerStateNoALife,
@@ -30,7 +26,7 @@ public:
 	virtual				~CStateManagerStalker	();
 			void		Init					();
 	virtual	void		Load					(LPCSTR section);
-	virtual	void		reinit					();
+	virtual	void		reinit					(CAI_Stalker *object);
 	virtual	void		reload					(LPCSTR section);
 
 protected:

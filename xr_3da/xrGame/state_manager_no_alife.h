@@ -8,26 +8,25 @@
 
 #pragma once
 
-#include "state_manager_abstract.h"
-#include "state_base.h"
+#include "state_manager_state.h"
 
-class CStateManagerNoALife : 
-	public CStateManagerAbstract<
-		CStateBase
-	> 
-{
-public:
+class CStateManagerNoALife : public CStateManagerState {
+protected:
+	typedef CStateManagerState inherited;
+
 public:
 						CStateManagerNoALife	();
 	virtual				~CStateManagerNoALife	();
 			void		Init					();
 	virtual	void		Load					(LPCSTR section);
-	virtual	void		reinit					();
+	virtual	void		reinit					(CAI_Stalker *object);
 	virtual	void		reload					(LPCSTR section);
+	virtual	void		initialize				();
+	virtual	void		execute					();
+	virtual	void		finalize				();
 
-			void		add						(CStateBase *state, u32 state_id, u32 priority);
-			void		remove					(u32 state_id);
-			void		update					(u32 time_delta);
+protected:
+	virtual	void		update					(u32 time_delta);
 };
 
 #include "state_manager_no_alife_inline.h"
