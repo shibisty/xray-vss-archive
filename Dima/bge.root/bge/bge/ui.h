@@ -9,31 +9,9 @@
 #pragma once
 
 #include <singleton.h>
+#include <console_ui.h>
 
-struct console_ui {
-	IC		console_ui	()
-	{
-	}
-
-	virtual ~console_ui	()
-	{
-	}
-
-	int __cdecl log		(LPCSTR format, ...)
-	{
-		va_list marker;
-
-		va_start(marker,format);
-
-		int		result = vfprintf(stdout,format,marker);
-
-		va_end	(marker);
-
-		return	(result);
-	}
-};
-
-IC	console_ui &ui()
+IC	CConsoleUI &ui()
 {
-	return	(Loki::SingletonHolder<console_ui>::Instance());
+	return	(Loki::SingletonHolder<CConsoleUI>::Instance());
 }
