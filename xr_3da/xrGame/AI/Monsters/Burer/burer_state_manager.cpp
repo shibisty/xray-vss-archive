@@ -1,68 +1,47 @@
 #include "stdafx.h"
 #include "burer.h"
-#include "../States/monster_state_rest.h"
-#include "../States/monster_state_rest_sleep.h"
-#include "../States/monster_state_attack_melee.h"
-#include "burer_state_attack.h"
-#include "burer_state_attack_tele.h"
-#include "burer_state_attack_gravi.h"
+#include "burer_state_manager.h"
+#include "../BaseMonster/base_monster_state.h"
+#include "burer_states.h"
 
 
-CStateManagerBurer::CStateManagerBurer(LPCSTR state_name) : inherited(state_name)
+CStateManagerBurer::CStateManagerBurer(CBurer *monster) : m_object(monster), inherited(monster)
 {
+	add_state(eStateRest,					xr_new<CBaseMonsterRest>		(monster));
+	add_state(eStateEat,					xr_new<CBaseMonsterEat>			(monster));
+	add_state(eStateAttack,					xr_new<CBurerAttack>			(monster));
+	add_state(eStatePanic,					xr_new<CBaseMonsterPanic>		(monster));
+	add_state(eStateHearInterestingSound,	xr_new<CBaseMonsterExploreNDE>	(monster));
+	add_state(eStateHearDangerousSound,		xr_new<CBaseMonsterRunAway>		(monster));
+	add_state(eStateCustom,					xr_new<CBurerScan>				(monster));
 }
 
-CStateManagerBurer::~CStateManagerBurer()
+#define SCAN_STATE_TIME 4000
+
+
+void CStateManagerBurer::update()
 {
+	EGlobalStates state = eStateUnknown;
+
+	TTime last_hit_time = 0;
+	if (m_object->HitMemory.is_hit()) last_hit_time = m_object->HitMemory.get_last_hit_time();
+
+	if (m_object->EnemyMan.get_enemy()) {
+		switch (m_object->EnemyMan.get_danger_type()) {
+			case eVeryStrong:				state = eStatePanic; break;
+			case eStrong:		
+			case eNormal:
+			case eWeak:						state = eStateAttack; break;
+		}
+	} else if (m_object->HitMemory.is_hit() && (last_hit_time + 10000 > m_object->m_current_update)) state = eStateHitted;
+	else if (m_object->hear_dangerous_sound || m_object->hear_interesting_sound) {
+		state = eStateHearInterestingSound;
+	} else if (m_object->time_last_scan + SCAN_STATE_TIME > m_object->m_current_update){
+		state = eStateCustom;
+	} else if (m_object->can_eat_now())	state = eStateEat;	
+	else								state = eStateRest;
+
+	(!m_object->EnemyMan.get_enemy()) ? m_object->TScanner::enable() : m_object->TScanner::disable();
+	
+	set_state(state);
 }
-
-void CStateManagerBurer::Load(LPCSTR section)
-{
-	// set hierarchy
-	add_state(
-		xr_new<CStateMonsterRest<CBurer> > ("State Rest",
-			xr_new<CStateMonsterRestSleep<CBurer> >("StateSleep"), 
-			xr_new<CStateMonsterRestSleep<CBurer> >("StateSleep")),
-		eStateRest, 1
-		);
-
-	add_state(
-		xr_new<CStateBurerAttack<CBurer> > ("State Attack",
-			xr_new<CStateBurerAttackTele<CBurer> >("StateAttackTele"), 
-			xr_new<CStateBurerAttackGraviStart<CBurer> >("StateAttackGraviStart"),
-			xr_new<CStateBurerAttackGraviFinish<CBurer> >("StateAttackGraviFinish"),
-			xr_new<CStateMonsterAttackMelee<CBurer> >("StateAttackMelee")),
-		eStateAttack, 1
-		);
-
-	add_transition			(eStateRest,	eStateAttack,	1, 1);
-
-	inherited::Load			(section);
-}
-
-void CStateManagerBurer::reinit			(CBurer *object)
-{
-	inherited::reinit		(object);
-
-	set_current_state		(eStateRest);
-	set_dest_state			(eStateRest);
-}
-
-
-void CStateManagerBurer::initialize		()
-{
-	inherited::initialize	();
-}
-
-void CStateManagerBurer::execute			()
-{
-	(m_object->EnemyMan.get_enemy()) ? set_dest_state(eStateAttack) : set_dest_state(eStateRest);
-
-	inherited::execute		();
-}
-
-void CStateManagerBurer::finalize			()
-{
-	inherited::finalize		();
-}
-
