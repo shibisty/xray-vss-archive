@@ -3,13 +3,8 @@
 #include "xr_creator.h"
 #include "xr_level_controller.h"
 #include "xr_ioconsole.h"
-#include "cameramanager.h"
 #include "xr_input.h"
 #include "xr_ioc_cmd.h"
-#include "render.h"
-#include "xr_object.h"
-#include "std_classes.h" 
-#include "CustomHUD.h"
  
 //************************************************ Input
 ENGINE_API int key_binding	[ 2048	];
