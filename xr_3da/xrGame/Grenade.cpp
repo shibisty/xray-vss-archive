@@ -119,6 +119,7 @@ void CGrenade::net_Destroy()
 void CGrenade::OnH_A_Chield() 
 {
 	inherited::OnH_A_Chield();
+
 	if(!m_pFake && !dynamic_cast<CGrenade*>(H_Parent())) 
 	{
 		CSE_Abstract		*D	= F_entity_Create(cNameSect());
@@ -175,16 +176,19 @@ void CGrenade::Deactivate()
 void CGrenade::Throw() 
 {
 	if(!m_pFake) return;
+	
 	inherited::Throw();
-	CGrenade *l_pG = m_pFake;
-	if(l_pG) {
-		l_pG->m_destroyTime = 3500;
-		l_pG->m_force = m_force; 
+	
+	CGrenade *pGrenade = m_pFake;
+	if(pGrenade) 
+	{
+		pGrenade->m_destroyTime = 3500;
+		pGrenade->m_force = m_force; 
 		m_force = 0;
 		{
 			NET_Packet P;
 			u_EventGen(P,GE_OWNERSHIP_REJECT,ID());
-			P.w_u16(u16(l_pG->ID()));
+			P.w_u16(u16(pGrenade->ID()));
 			u_EventSend(P);
 		}
 	}
@@ -400,17 +404,17 @@ void CGrenade::OnEvent(NET_Packet& P, u16 type)
 	case GE_OWNERSHIP_TAKE: 
 		{
 			P.r_u16(id);
-			CGrenade *l_pG = dynamic_cast<CGrenade*>(Level().Objects.net_Find(id));
-			m_pFake = l_pG;
-			l_pG->H_SetParent(this);
+			CGrenade *pGrenade = dynamic_cast<CGrenade*>(Level().Objects.net_Find(id));
+			m_pFake = pGrenade;
+			pGrenade->H_SetParent(this);
 		} 
 		break;
 	case GE_OWNERSHIP_REJECT: 
 		{
 			P.r_u16(id);
-			CGrenade *l_pG = dynamic_cast<CGrenade*>(Level().Objects.net_Find(id));
+			CGrenade *pGrenade = dynamic_cast<CGrenade*>(Level().Objects.net_Find(id));
 			m_pFake = NULL;
-			l_pG->H_SetParent(0);
+			pGrenade->H_SetParent(0);
 		} 
 break;
 	}
@@ -424,21 +428,26 @@ void CGrenade::OnAnimationEnd()
 		{
 			if(m_pPhysicsShell) m_pPhysicsShell->Deactivate();
 			xr_delete(m_pPhysicsShell);
+			
+			//выкинуть гранату из инвентаря
 			m_pInventory->Ruck(this); 
 			m_destroyTime = 0;
+			
 			NET_Packet P;
 			u_EventGen(P, GE_OWNERSHIP_REJECT, H_Parent()->ID());
 			P.w_u16(u16(ID()));
 			u_EventSend(P);
 
-			CGrenade *l_pNext = dynamic_cast<CGrenade*>(m_pInventory->Same(this));
-			if(!l_pNext) l_pNext = dynamic_cast<CGrenade*>(m_pInventory->SameSlot(m_slot));
-			if(l_pNext) 
+			//найти такую же гранату и положить в рюкзак
+			CGrenade *pNext = dynamic_cast<CGrenade*>(m_pInventory->Same(this));
+			//или найти любую другую гранату на поясе
+			if(!pNext) pNext = dynamic_cast<CGrenade*>(m_pInventory->SameSlot(m_slot));
+						
+			if(pNext) 
 			{ 
-				m_pInventory->Slot(l_pNext); 
-				m_pInventory->Activate(l_pNext->m_slot); 
+				m_pInventory->Slot(pNext); 
+				m_pInventory->Activate(pNext->m_slot); 
 			}
-
 		} 
 		break;
 		default : inherited::OnAnimationEnd();
@@ -482,41 +491,50 @@ bool CGrenade::Action(s32 cmd, u32 flags)
 		{
             if(flags&CMD_START) 
 			{
-				if(m_pInventory) 
+				if(m_pInventory)
 				{
-					PPIItem l_it = m_pInventory->m_belt.begin();
-					while(l_it != m_pInventory->m_belt.end() && strcmp((*l_it)->cNameSect(), cNameSect())) l_it++;
-					
-					if(l_it != m_pInventory->m_belt.end()) 
-					{
-						while(l_it != m_pInventory->m_belt.end()) 
-						{
-							CGrenade *l_pG = dynamic_cast<CGrenade*>(*l_it);
-							if(l_pG && strcmp(l_pG->cNameSect(), cNameSect())) 
-							{
-								m_pInventory->Ruck(this); 
-								m_pInventory->Slot(l_pG); 
-								m_pInventory->Belt(this); 
-								m_pInventory->Activate(l_pG->m_slot);
-								return true;
-							}
-							l_it++;
-						}
-						l_it = m_pInventory->m_belt.begin();
 
-						while(*l_it != this) 
+					//ищем на поясе такую же гранату
+					PPIItem it = m_pInventory->m_belt.begin();
+					while(it != m_pInventory->m_belt.end() && 
+						  strcmp((*it)->cNameSect(), cNameSect())) it++;
+					
+					if(it != m_pInventory->m_belt.end()) 
+					{
+						while(it != m_pInventory->m_belt.end()) 
 						{
-							CGrenade *l_pG = dynamic_cast<CGrenade*>(*l_it);
-							if(l_pG && strcmp(l_pG->cNameSect(), cNameSect())) 
+							CGrenade *pGrenade = dynamic_cast<CGrenade*>(*it);
+							if(pGrenade && strcmp(pGrenade->cNameSect(), cNameSect())) 
 							{
 								m_pInventory->Ruck(this); 
-								m_pInventory->Slot(l_pG); 
+								m_pInventory->Slot(pGrenade); 
 								m_pInventory->Belt(this); 
-								m_pInventory->Activate(l_pG->m_slot);
+								m_pInventory->Activate(pGrenade->m_slot);
 								return true;
 							}
-							l_it++;
+							it++;
 						}
+
+						
+						it = m_pInventory->m_belt.begin();
+						CGrenade *pGrenade = dynamic_cast<CGrenade*>(*it);
+
+						while(pGrenade != this) 
+						{
+							if(pGrenade && strcmp(pGrenade->cNameSect(), cNameSect())) 
+							{
+								m_pInventory->Ruck(this); 
+								m_pInventory->Slot(pGrenade); 
+								m_pInventory->Belt(this); 
+								m_pInventory->Activate(pGrenade->m_slot);
+								return true;
+							}
+							it++;
+							if(it == m_pInventory->m_belt.end()) break;
+							
+							pGrenade = dynamic_cast<CGrenade*>(*it);
+						}
+						
 					}
 					return true;
 				}

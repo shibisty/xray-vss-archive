@@ -35,20 +35,28 @@ public:
 	virtual bool Useful();
 	virtual u32 State(u32 state);
 
+protected:
+
 	CGrenade *m_pFake;
-	f32 m_blast, m_blastR, m_fragsR, m_fragHit;
-	s32 m_frags;
+
+	//параметры взрыва
+	float m_blast, m_blastR, m_fragsR, m_fragHit;
+	int m_frags;
+	u32	m_expoldeTime;
 	xr_list<CGameObject*> m_blasted;
 
 	ref_str		pstrWallmark;
 	ref_shader	hWallmark;
 	float		fWallmarkSize;
-	ref_sound	sndRicochet[SND_RIC_COUNT], sndExplode, sndCheckout;
-	ESoundTypes m_eSoundRicochet, m_eSoundExplode, m_eSoundCheckout;
-	u32			m_expoldeTime;
+
+	//эффекты
 	xr_vector<ref_str>	m_effects;
 	IRender_Light*		m_pLight;
 	Fcolor m_lightColor;
 	f32 m_lightRange;
 	u32 m_lightTime;
+
+	//звуки
+	ref_sound	sndRicochet[SND_RIC_COUNT], sndExplode, sndCheckout;
+	ESoundTypes m_eSoundRicochet, m_eSoundExplode, m_eSoundCheckout;
 };
