@@ -11,10 +11,12 @@
 #include "cpu.h"
 #include "fpu.h"
 #include "gpu.h"
+#include "memory.h"
 
-void Hardware::detect()
+void Hardware::detect	()
 {
-	CPU::detect	();
-	FPU::detect	();
-	GPU::detect	();
+	CPU::detect		();
+	FPU::detect		();
+	GPU::detect		();
+	Memory::init	();
 }
