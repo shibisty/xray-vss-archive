@@ -6,7 +6,7 @@
 
 namespace PS
 {
-DEFINE_VECTOR(SParticle,Particles,ParticleIt);
+DEFINE_VECTOR	(SParticle,Particles,ParticleIt);
 
 #define PS_COLLIDE	 				0x00000001
 #define PS_MOTIONBLUR				0x00000002
@@ -20,7 +20,7 @@ DEFINE_VECTOR(SParticle,Particles,ParticleIt);
 #define PS_EM_BURST					0x00000002
 #define PS_EM_PLAY_ONCE				0x00000004
 
-#define PARTICLESYSTEM_VERSION	0x0011
+#define PARTICLESYSTEM_VERSION		0x0011
 
 #pragma pack( push,1 )
 struct ENGINE_API SEmitterDef
@@ -133,10 +133,13 @@ struct ENGINE_API SDef: public SParams
 	string64			m_Computer;
     string64			m_ShaderName;
     string64			m_TextureName;
-	DWORD  			m_dwCreationTime;
-    SEmitterDef		m_DefaultEmitter;
+	DWORD  				m_dwCreationTime;
+    SEmitterDef			m_DefaultEmitter;
 
-    void 			Reset(){
+	Shader*				m_CachedShader;
+
+    void 				Reset()
+	{
 	    m_Reserved[0]	= 0;
 		m_Computer[0]	= 0;
 		m_ShaderName[0]	= 0;
@@ -144,7 +147,8 @@ struct ENGINE_API SDef: public SParams
 		m_dwCreationTime= 0;
 		m_DefaultEmitter.Reset();
 	}
-    void			InitDefault(){
+    void				InitDefault()
+	{
     	Reset		();
 
         m_Animation.InitDefault();
@@ -178,7 +182,7 @@ struct ENGINE_API SDef: public SParams
 
         m_DefaultEmitter.InitDefault();
     }
-	BOOL			SetName(const char* N)
+	BOOL				SetName(const char* N)
 	{
 		// Name
 		VERIFY(strlen(N)<64);
@@ -205,11 +209,13 @@ struct ENGINE_API SDef: public SParams
 		}
 		return false;
 	};
-    void			SetShader(const char* sh){
+    void				SetShader(const char* sh)
+	{
 		VERIFY(strlen(sh)<64);
 		strcpy(m_ShaderName,sh);
     }
-    void			SetTexture(const char* tx){
+    void				SetTexture(const char* tx)
+	{
     	VERIFY(strlen(tx)<64);
         strcpy(m_TextureName,tx);
     }
