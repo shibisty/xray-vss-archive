@@ -1,4 +1,6 @@
 #include "stdafx.h"
+#pragma hdrstop
+
 #include "freeimage.h"
 #include "xr_func.h"
 
