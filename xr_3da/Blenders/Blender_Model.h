@@ -11,7 +11,7 @@
 class ENGINE_API CBlender_Model : public CBlender  
 {
 public:
-	virtual		LPCSTR		getComment()	{ return "model"; }
+	virtual		LPCSTR		getComment()	{ return "MODEL: Default"; }
 	
 	virtual		void		Save			(CFS_Base&  FS);
 	virtual		void		Load			(CStream&	FS, WORD version);

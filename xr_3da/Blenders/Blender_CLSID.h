@@ -24,6 +24,7 @@
 #define		B_SHADOW_WORLD	MK_CLSID('S','H','_','W','O','R','L','D')
 
 #define		B_MODEL			MK_CLSID('M','O','D','E','L',' ',' ',' ')
+#define		B_MODEL_EbB		MK_CLSID('M','O','D','E','L','E','b','B')
 
 // Editor
 #define		B_EDITOR_WIRE	MK_CLSID('E','_','W','I','R','E',' ',' ')
