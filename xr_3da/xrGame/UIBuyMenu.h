@@ -4,30 +4,20 @@
 
 #include "UICustomMenu.h"
 // refs
-class CCustomMenuItem;
 class CUIGameCustom;
 
-class CUIBuyMenu{
-	CCustomMenuItem*	menu_root;	
-	CCustomMenuItem*	menu_active;
-	
-	int					menu_offs;
-	int					menu_offs_col[2];
+class CUIBuyMenu: public CUICustomMenu{
+	float				menu_offs_row;
+	float				menu_offs_col[2];
 public:
 						CUIBuyMenu			();
-	virtual				~CUIBuyMenu			();
 
-	void				Load				(LPCSTR ini, CUIGameCustom* parent, OnExecuteEvent exec);
+	virtual void		Render				();
+	virtual void		OnFrame				();
 
-	void				Render				();
-	void				OnFrame				();
-
-	bool				OnKeyboardPress		(int dik);
-	bool				OnKeyboardRelease	(int dik);
-	bool				OnMouseMove			(int dx, int dy);
-
-	void				OnActivate			(){menu_active=menu_root;}
-	void				OnDeactivate		(){;}
+	virtual bool		OnKeyboardPress		(int dik);
+	virtual bool		OnKeyboardRelease	(int dik){return false;}
+	virtual bool		OnMouseMove			(int dx, int dy){return false;}
 };
 
 #endif // __XR_UIBUYMENU_H__
