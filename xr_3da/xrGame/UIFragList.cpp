@@ -12,22 +12,13 @@ CUIFragList::CUIFragList()
 
 void CUIFragList::Init()
 {
-	u32 align		= alLeft|alTop;	
-	frame.Init		("ui\\ui_hud_frame",150,150,400,300,64,64,align);
-	list_rect.set	(frame.rect);
-	list_rect.shrink(40,40);
-	Level().HUD()->ClientToScreen(list_rect, align);
-}
-//--------------------------------------------------------------------
-
-void CUIFragList::Render()
-{
-	frame.Render	();
+	inherited::Init		("ui\\ui_hud_frame",150,150,400,300,alLeft|alTop);
 }
 //--------------------------------------------------------------------
 
 void CUIFragList::OnFrame()
 {
+	inherited::OnFrame();
 	map<u32,game_cl_GameState::Player>::iterator I=Game().players.begin();
 	map<u32,game_cl_GameState::Player>::iterator E=Game().players.end();
 
