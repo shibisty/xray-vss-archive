@@ -62,6 +62,6 @@ p2f 	p_main	( v2p_in IN )
   // Specular = (H • N)^m
   float S 	= pow(max(0,dot(H, N)), 16);
 
-  OUT.C 	= float4(light_color.x*D,light_color.y*D,light_color.z*D,S);
+  OUT.C 	= float4(light_color.x*D,light_color.y*D,light_color.z*D,light_color.w*S);
   return OUT;
 }
