@@ -67,7 +67,7 @@ void CCustomObject::AnimationDrawPath()
 {
     // motion path
 	VERIFY (m_Motion);
-
+#ifdef _LEVEL_EDITOR
 	if (fraBottomBar->miDrawObjectAnimPath->Checked){
         float fps 				= m_Motion->FPS();
         float min_t				= (float)m_Motion->FrameStart()/fps;
@@ -94,9 +94,9 @@ void CCustomObject::AnimationDrawPath()
             }
         }
     }
+#endif    
 }
 
-static float xxx=0;
 void __fastcall	CCustomObject::OnMotionControlClick(PropValue* value, bool& bModif)
 {
 	ButtonValue* B = dynamic_cast<ButtonValue*>(value); R_ASSERT(B);
