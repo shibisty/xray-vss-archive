@@ -14,7 +14,7 @@ IC void CDraw::Draw			(CPrimitive& P,		DWORD dwNumVerts, DWORD dwNumPrimitives)
 IC void CDraw::Draw			(CVertexStream* S,	DWORD dwNumVerts, DWORD dwNumPrimitives, DWORD dwBase, IDirect3DIndexBuffer8* IB)
 {
 	setVertices	(S->mFVF,S->mStride,S->pVB);
-	setIndicesUC(dwBase,IB);;
+	setIndices	(dwBase,IB);;
 	Render		(D3DPT_TRIANGLELIST,0,dwNumVerts,0,dwNumPrimitives);
 	UPDATEC		(dwNumVerts,dwNumPrimitives,1);
 }
@@ -28,7 +28,7 @@ IC void CDraw::Draw			(CVertexStream* S,	DWORD dwNumPrimitives, DWORD dwBase)
 IC void CDraw::Draw			(CVertexStream* S,  DWORD dwNumVerts, DWORD dwNumPrimitives, DWORD vBase, CIndexStream* IS, DWORD iBase)
 {
 	setVertices	(S->mFVF,S->mStride,S->pVB);
-	setIndicesUC(vBase, IS->getBuffer());
+	setIndices	(vBase, IS->getBuffer());
 	Render		(D3DPT_TRIANGLELIST,0,dwNumVerts,iBase,dwNumPrimitives);
 	UPDATEC		(dwNumVerts,dwNumPrimitives,1);
 }

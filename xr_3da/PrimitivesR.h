@@ -22,6 +22,7 @@ class ENGINE_API CDraw
 	IDirect3DVertexBuffer8*	pCurVB;
 	IDirect3DIndexBuffer8*	pCurIB;
 	DWORD					vCurShader;
+	DWORD					vCurBase;
 public:
 	// Tight interface
 	IDirect3DIndexBuffer8*	&CurrentIB()	{ return pCurIB; }
@@ -40,12 +41,10 @@ public:
 	}
 	IC void setIndices		(DWORD BASE, IDirect3DIndexBuffer8* IB)
 	{
-		if (IB!=pCurIB)		HW.pDevice->SetIndices(pCurIB=IB,BASE);
+		if ((IB!=pCurIB)||(BASE!=vCurBase))	
+			HW.pDevice->SetIndices(pCurIB=IB,vCurBase=BASE);
 	}
-	IC void setIndicesUC	(DWORD BASE, IDirect3DIndexBuffer8* IB)
-	{
-		HW.pDevice->SetIndices		(pCurIB=IB,BASE);
-	}
+
 	IC void Render			(D3DPRIMITIVETYPE T, DWORD SV, DWORD CV, DWORD SI, DWORD PC)
 	{	HW.pDevice->DrawIndexedPrimitive(T,SV,CV,SI,PC);	}
 	IC void Render			(D3DPRIMITIVETYPE T, DWORD SV, DWORD PC)
