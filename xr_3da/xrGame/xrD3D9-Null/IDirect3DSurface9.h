@@ -16,8 +16,9 @@ extern "C" {
 		
 		LONG		m_refCount;
 		IDirect3DDevice9*	m_pIDirect3DDevice9;
+		BYTE*		m_pLockedData;
 	public:
-		xrIDirect3DSurface9	(IDirect3DDevice9* pIDirect3DDevice9);
+		xrIDirect3DSurface9	(IDirect3DDevice9* pIDirect3DDevice9, UINT Width,UINT Height,D3DFORMAT Format,D3DMULTISAMPLE_TYPE MultiSample,DWORD MultisampleQuality);
 		/*** IUnknown methods ***/
 		HRESULT			__stdcall	QueryInterface( REFIID riid, void** ppvObj) ;
 		ULONG			__stdcall	AddRef() ;
