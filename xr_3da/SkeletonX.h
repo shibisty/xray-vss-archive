@@ -45,7 +45,6 @@ protected:
 	enum { vertRenderFVF = D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_TEX1 };
 
 	CKinematics*			Parent;			// setted up by parent
-	CVertexStream*			Stream;
 	vertBoned1W*			Vertices;		// shared
 	DWORD					cache_DiscardID;
 	DWORD					cache_vCount;
