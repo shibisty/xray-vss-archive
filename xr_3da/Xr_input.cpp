@@ -235,10 +235,12 @@ void CInput::iCapture(CController *p)
 
 void CInput::iRelease(CController *p)
 {
-	VERIFY(p == cbStack.top());
-	cbStack.top()->OnInputDeactivate();
-	cbStack.pop();
-	cbStack.top()->OnInputActivate();
+	if (p == cbStack.top())
+	{
+		cbStack.top()->OnInputDeactivate();
+		cbStack.pop();
+		cbStack.top()->OnInputActivate();
+	}
 }
 
 void CInput::OnAppActivate		(void)

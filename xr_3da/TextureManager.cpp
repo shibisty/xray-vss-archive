@@ -72,7 +72,7 @@ CRT* CShaderManager::_CreateRT		(LPCSTR Name, DWORD w, DWORD h)
 }
 void	CShaderManager::_DeleteRT		(CRT* &RT)
 {
-	R_ASSERT		(RT);
+	if	(0==RT)		return;
 	RT->dwReference	--;
 	RT				= 0;
 }
