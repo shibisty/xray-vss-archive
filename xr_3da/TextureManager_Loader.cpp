@@ -19,7 +19,7 @@ void	CShaderManager::OnDeviceDestroy(BOOL bKeepTextures)
 	for (map<LPSTR,CRT*,str_pred>::iterator r=rtargets.begin(); r!=rtargets.end(); r++)
 	{
 		R_ASSERT	(0==r->second->dwReference);
-		free		(r->first);
+		xr_free		(r->first);
 		r->second->Destroy	();
 		delete		r->second;
 	}
@@ -86,7 +86,7 @@ void	CShaderManager::OnDeviceDestroy(BOOL bKeepTextures)
 		for (map<LPSTR,CTexture*,str_pred>::iterator t=textures.begin(); t!=textures.end(); t++)
 		{
 			R_ASSERT	(0==t->second->dwReference);
-			free		(t->first);
+			xr_free		(t->first);
 			delete		t->second;
 		}
 		textures.clear	();
@@ -96,7 +96,7 @@ void	CShaderManager::OnDeviceDestroy(BOOL bKeepTextures)
 	for (map<LPSTR,CMatrix*,str_pred>::iterator m=matrices.begin(); m!=matrices.end(); m++)
 	{
 		R_ASSERT	(0==m->second->dwReference);
-		free		(m->first);
+		xr_free		(m->first);
 		delete		m->second;
 	}
 	matrices.clear	();
@@ -105,7 +105,7 @@ void	CShaderManager::OnDeviceDestroy(BOOL bKeepTextures)
 	for (map<LPSTR,CConstant*,str_pred>::iterator c=constants.begin(); c!=constants.end(); c++)
 	{
 		R_ASSERT	(0==c->second->dwReference);
-		free		(c->first);
+		xr_free		(c->first);
 		delete		c->second;
 	}
 	constants.clear	();
@@ -114,7 +114,7 @@ void	CShaderManager::OnDeviceDestroy(BOOL bKeepTextures)
 	for (map<LPSTR,CVS*,str_pred>::iterator v=vs.begin(); v!=vs.end(); v++)
 	{
 		R_ASSERT	(0==v->second->dwReference);
-		free		(v->first);
+		xr_free		(v->first);
 		R_CHK		(HW.pDevice->DeleteVertexShader(v->second->dwHandle));
 		delete		v->second;
 	}
@@ -123,7 +123,7 @@ void	CShaderManager::OnDeviceDestroy(BOOL bKeepTextures)
 	// Release blenders
 	for (map<LPSTR,CBlender*,str_pred>::iterator b=blenders.begin(); b!=blenders.end(); b++)
 	{
-		free	(b->first);
+		xr_free	(b->first);
 		delete	b->second;
 	}
 	blenders.clear	();
@@ -144,7 +144,7 @@ void	CShaderManager::OnDeviceCreate	(CStream* FS){
 			fs->RstringZ	(name);
 			CConstant*		C = new CConstant;
 			C->Load			(fs);
-			constants.insert(make_pair(strdup(name),C));
+			constants.insert(make_pair(xr_strdup(name),C));
 		}
 		fs->Close();
 	}
@@ -156,7 +156,7 @@ void	CShaderManager::OnDeviceCreate	(CStream* FS){
 			fs->RstringZ	(name);
 			CMatrix*		M = new CMatrix;
 			M->Load			(fs);
-			matrices.insert	(make_pair(strdup(name),M));
+			matrices.insert	(make_pair(xr_strdup(name),M));
 		}
 		fs->Close();
 	}
@@ -180,7 +180,7 @@ void	CShaderManager::OnDeviceCreate	(CStream* FS){
             chunk->Seek		(0);
             B->Load			(*chunk,desc.version);
 
-			pair<BlenderPairIt, bool> I =  blenders.insert	(make_pair(strdup(desc.cName),B));
+			pair<BlenderPairIt, bool> I =  blenders.insert	(make_pair(xr_strdup(desc.cName),B));
             R_ASSERT2		(I.second,"shader.xr - found duplicate name!!!");
 
 			chunk->Close	();

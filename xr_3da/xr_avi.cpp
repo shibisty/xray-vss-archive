@@ -32,7 +32,7 @@ BOOL CAviPlayerCustom::Load (char* fn)
 
 	dwBufferSize	= aviInfo.dwSuggestedBufferSize;
 	if( dwBufferSize )
-		pBuffer		= malloc(dwBufferSize);
+		pBuffer		= xr_malloc(dwBufferSize);
 	AVIFileRelease	( aviFile );
 
 	// ********* Open stream
