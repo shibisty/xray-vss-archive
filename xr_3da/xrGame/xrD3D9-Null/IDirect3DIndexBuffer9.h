@@ -15,7 +15,7 @@ extern "C" {
 	protected:
 
 		LONG		m_refCount;
-		BYTE		*m_pIndexBuffer;
+		BYTE		*m_pBuffer;
 		IDirect3DDevice9*	m_pIDirect3DDevice9;
 	public:
 		xrIDirect3DIndexBuffer9(IDirect3DDevice9*	pIDirect3DDevice9, UINT iLength,DWORD iUsage,D3DFORMAT iFormat,D3DPOOL iPool);
