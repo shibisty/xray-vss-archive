@@ -41,4 +41,22 @@ public:
 	friend	class 		CBitingExploreDNE;
 	friend	class 		CBitingExploreDE;
 	friend	class 		CBitingExploreNDE;
+
+// TEMP
+	FvectorVec			PTurn;
+	u32					PState;
+	Fvector				PStart, PFinish;
+	Fmatrix				MStart;
+	TTime				PressedLastTime;
+	
+			void	MakeTurn();
+			void	SetPoints();
+			void	MoveInAxis(Fvector &Pos, const Fvector &dir,  float dx);
+// ---
+
+#ifdef DEBUG
+	virtual void	OnRender				();
+#endif
+
 };
+
