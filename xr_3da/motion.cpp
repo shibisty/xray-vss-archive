@@ -10,7 +10,7 @@
 #define EOBJ_SMOTION_VERSION   	0x0004
 
 #ifdef _LW_EXPORT
-	extern char* ReplaceSpace(char* s);
+	extern char* ReplaceSpace(char* s);               
 #endif
 //------------------------------------------------------------------------------------------
 // CCustomMotion

@@ -44,7 +44,7 @@ protected:
 		ForceDWORD	= DWORD(-1)
 	};
 	EMotionType		mtype;
-	char			name[MAX_OBJ_NAME];
+	string256		name;
 	int				iFrameStart, iFrameEnd;
 	float			fFPS;
 public:
@@ -53,7 +53,7 @@ public:
 	virtual			~CCustomMotion	();
 
 	void			SetName			(const char* n)	{if(n) strcpy(name,n); strlwr(name);}
-	const char*		Name			()				{return name;}
+	string256&		Name			()				{return name;}
     int				FrameStart		()				{return iFrameStart;}
     int				FrameEnd		()				{return iFrameEnd;}
     float			FPS				()				{return fFPS;}
@@ -99,7 +99,7 @@ public:
     int				iBoneOrPart;
     BOOL			bFX;
 	BOOL			bStopAtEnd;
-    float			fSpeed;
+    float			fSpeed;                      
     float			fAccrue;
     float			fFalloff;
     float			fPower;
