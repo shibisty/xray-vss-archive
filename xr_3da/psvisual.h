@@ -6,7 +6,7 @@
 
 #define MAX_PARTICLES	1024
 
-class ENGINE_API CPSVisual: public IRender_Visual
+class CPSVisual: public IRender_Visual
 {
 protected:
 	PS::Particles	  	m_Particles;
