@@ -66,6 +66,13 @@ struct TestClear {
 	}
 };
 
+struct TestClear1 : public TestClear {
+	virtual ~TestClear1()
+	{
+		printf						("TestClear::~TestClear() called\n");
+	}
+};
+
 //#include "alife_abstract_registry.h"
 
 #define final Loki::NullType
@@ -114,6 +121,7 @@ typedef TestLoad		r8;
 typedef TestSave		r16;
 typedef TestLoadSave	r32;
 typedef TestClear		r64;
+typedef TestClear1		r128;
 
 ADD(r8,info_portions)
 #undef final
@@ -131,9 +139,58 @@ ADD(r64,relations)
 #undef final
 #define final SAVE(r64)
 
-template <typename _type, typename _base>
-struct CLinearRegistryType : public _base, public _type
+ADD(r128,relations1)
+#undef final
+#define final SAVE(r128)
+
+struct CStartType {
+//	template <typename T>
+//	IC		T			&registry(T *) const
+//	{
+//		NODEFAULT;
+//		return			(T());
+//	}
+};
+
+template <typename _type>
+class CLinearRegistryType1
 {
+public:
+	typedef _type		REGISTRY;
+
+protected:
+	REGISTRY			*m_registry;
+
+public:
+	IC					CLinearRegistryType1	()
+	{
+		m_registry		= new REGISTRY();
+	}
+
+	virtual				~CLinearRegistryType1	()
+	{
+		delete			(m_registry);
+	}
+
+	IC		REGISTRY	&registry			(REGISTRY *) const
+	{
+		return			(*m_registry);
+	}
+};
+
+template <typename _type, typename _base>
+class CLinearRegistryType : public _base, public CLinearRegistryType1<_type>
+{
+public:
+	using CLinearRegistryType1<_type>::registry;
+	using _base::registry;
+};
+
+template <typename _type>
+class CLinearRegistryType<_type,Loki::EmptyType> : public Loki::EmptyType, public CLinearRegistryType1<_type>
+{
+public:
+	using CLinearRegistryType1<_type>::registry;
 };
 
 template <typename T, typename Head>
@@ -146,7 +203,7 @@ struct CRegistryHelperLoad {
 	template <>
 	static void do_load<true>(T *self)
 	{
-		self->Head::load();
+		self->registry((Head*)0).load();
 	}
 
 	static void process(T *self)
@@ -165,7 +222,7 @@ struct CRegistryHelperSave {
 	template <>
 	static void do_save<true>(T *self)
 	{
-		self->Head::save();
+		self->registry((Head*)0).save();
 	}
 
 	static void process(T *self)
@@ -205,13 +262,13 @@ public:
 class CRegistryContainer : public Loki::GenLinearHierarchy<final,CLinearRegistryType>::LinBase
 {
 public:
-	template <typename T>
-	T &registry(const T*)
-	{
-		const int value = Loki::TL::IndexOf<final,T>::value;
-		STATIC_CHECK(value != -1,There_is_no_specified_registry_in_the_registry_container);
-		return	(*static_cast<T*>(this));
-	}
+//	template <typename T>
+//	T &registry(const T*)
+//	{
+//		const int value = Loki::TL::IndexOf<final,T>::value;
+//		STATIC_CHECK(value != -1,There_is_no_specified_registry_in_the_registry_container);
+//		return	(*static_cast<T*>(this));
+//	}
 
 	virtual void load()
 	{
@@ -226,7 +283,12 @@ public:
 
 void registry_test()
 {
-	CRegistryContainer		registry_container;
-	registry_container.load	();
-	registry_container.save	();
+	CRegistryContainer			registry_container;
+	registry_container.load		();
+	registry_container.save		();
+	registry_container.registry	((r8*)0);
+	registry_container.registry	((r16*)0);
+	registry_container.registry	((r32*)0);
+	registry_container.registry	((r64*)0);
+	registry_container.registry	((r128*)0);
 }
