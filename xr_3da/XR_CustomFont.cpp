@@ -29,11 +29,13 @@ CFontBase::~CFontBase()
 void CFontBase::OnDeviceCreate()
 {
 	REQ_CREATE		();
+	Log			("+ CFontBase");
 	OnInitialize	();
 }
 void CFontBase::OnDeviceDestroy()
 {
 	REQ_DESTROY		();
+	Log			("- CFontBase");
 	Device.Shader.Delete	(pShader);
 }
 
