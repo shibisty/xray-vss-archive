@@ -22,7 +22,7 @@ void CVertexStream::Create	()
 	R_ASSERT	(mCount);
 	DWORD		dwMEM_Request	= mCount*mStride;
 	DWORD		dwMEM_Designed	= rsDVB_Size*1024;
-	DWORD		dwMEM_Alloc		= _MAX(dwMEM_Request,dwMEM_Designed);
+	DWORD		dwMEM_Alloc		= _max(dwMEM_Request,dwMEM_Designed);
 	mSize		= dwMEM_Alloc/mStride;
 	if ((dwMEM_Alloc-mSize*mStride)!=0)	mSize+=1;
 
@@ -52,7 +52,7 @@ void CIndexStream::Create	()
 	R_ASSERT	(mCount);
 	DWORD		dwMEM_Request	= mCount*mStride;
 	DWORD		dwMEM_Designed	= rsDIB_Size*1024;
-	DWORD		dwMEM_Alloc		= _MAX(dwMEM_Request,dwMEM_Designed);
+	DWORD		dwMEM_Alloc		= _max(dwMEM_Request,dwMEM_Designed);
 	mSize		= dwMEM_Alloc/mStride;
 	if ((dwMEM_Alloc-mSize*mStride)!=0)	mSize+=1;
 	

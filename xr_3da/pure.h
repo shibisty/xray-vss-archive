@@ -13,15 +13,10 @@ typedef void __fastcall RP_FUNC	(void *obj);
 
 DECLARE_MESSAGE(Frame);
 DECLARE_MESSAGE(Render);
-DECLARE_MESSAGE(Render2D);
 DECLARE_MESSAGE(DeviceDestroy);
 DECLARE_MESSAGE(DeviceCreate);
-DECLARE_MESSAGE(NetworkMessage);
-DECLARE_MESSAGE(SoundMove);
 DECLARE_MESSAGE(AppActivate);
 DECLARE_MESSAGE(AppDeactivate);
-DECLARE_MESSAGE(GameStateChange);
-DECLARE_MESSAGE(CameraChange);
 
 //-----------------------------------------------------------------------------
 struct _REG_INFO {
@@ -54,7 +49,7 @@ public:
 		R[Count].Prio	=priority;
 		R[Count].Flags	=flags;
 		Count++;
-		VERIFY(Count<MAX_REGISTERED_OBJECTS);
+		R_ASSERT(Count<MAX_REGISTERED_OBJECTS);
 		Resort	( );
 	};
 	void Remove	(T *obj)

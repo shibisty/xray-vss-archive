@@ -6,14 +6,13 @@
 #define AFX_SHAREDPRIMITIVE_H__22244801_1B1B_47AE_976E_42A3325CF063__INCLUDED_
 #pragma once
 
-#define VSTREAM_ALIGN	512
-
 extern DWORD rsVStream_Scale;
 
 enum LOCK_FLAGS
 {
-	LOCKFLAGS_FLUSH  = /* D3DLOCK_NOSYSLOCK | */ D3DLOCK_DISCARD,
-	LOCKFLAGS_APPEND = /* D3DLOCK_NOSYSLOCK | */ D3DLOCK_NOOVERWRITE
+	VSTREAM_ALIGN		= 512,
+	LOCKFLAGS_FLUSH		= /* D3DLOCK_NOSYSLOCK | */ D3DLOCK_DISCARD,
+	LOCKFLAGS_APPEND	= /* D3DLOCK_NOSYSLOCK | */ D3DLOCK_NOOVERWRITE
 };
 
 class ENGINE_API CVertexStream  
@@ -43,7 +42,7 @@ public:
 	BOOL						RequestStorage(DWORD vCount)
 	{
 		if (0==pVB) {
-			mCount = _MAX	(mCount,vCount);
+			mCount = _max		(mCount,vCount);
 			return TRUE;
 		} else {
 			if (vCount<=mSize) return TRUE;
@@ -122,7 +121,7 @@ public:
 	BOOL						RequestStorage(DWORD iCount)
 	{
 		if (0==pIB) {
-			mCount = _MAX(mCount,iCount);
+			mCount = _max		(mCount,iCount);
 			return TRUE;
 		} else {
 			if (iCount<=mSize) return TRUE;
