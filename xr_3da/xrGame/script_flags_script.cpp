@@ -119,6 +119,6 @@ void CScriptFlags::script_register(lua_State *L)
 			.def("is_any",	&is_any<Flags32>)
 			.def("test",	&test<Flags32>)
 			.def("equal",	(bool (*)(Flags32*,const Flags32&))(&equal<Flags32>))
-			.def("equal",	(bool (*)(Flags32*,const Flags32&,const Flags32::TYPE))(&equal<Flags32>)),
+			.def("equal",	(bool (*)(Flags32*,const Flags32&,const Flags32::TYPE))(&equal<Flags32>))
 	];
 }
