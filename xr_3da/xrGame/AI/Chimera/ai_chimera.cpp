@@ -23,27 +23,34 @@ CAI_Chimera::~CAI_Chimera()
 void CAI_Chimera::Init()
 {
 	inherited::Init();
-
+	
 }
 
 void CAI_Chimera::reinit()
 {
 	inherited::reinit();
-	m_pPhysics_support->in_NetSpawn	();
+	m_pPhysics_support->in_Init();
 
 	cur_anim	= 0;
+
+	CChimeraMovementManager::reinit();
 }
 
 void CAI_Chimera::Load(LPCSTR section)
 {
-	inherited::Load(section);
-
+	inherited::Load					(section);
+	CChimeraMovementManager::Load	(section);
+	
 	m_pPhysics_support->in_Load		(section);
+
 }
 
 void CAI_Chimera::reload(LPCSTR	section)
 {
-	inherited::reload(section);
+	inherited::reload				(section);
+	CChimeraMovementManager::reload	(section);
+
+
 }
 
 
@@ -55,7 +62,11 @@ BOOL CAI_Chimera::net_Spawn (LPVOID DC)
 	CSE_Abstract					*e	= (CSE_Abstract*)(DC);
 	CSE_ALifeMonsterAbstract		*tpMonster = dynamic_cast<CSE_ALifeMonsterAbstract*>(e);
 	R_ASSERT						(tpMonster);
-
+	
+	// note, in_NetSpawn should precede 
+	m_pPhysics_support->in_NetSpawn			();
+	m_PhysicMovementControl->SetPosition	(Position());
+	m_PhysicMovementControl->SetVelocity	(0,0,0);
 
 	return TRUE;
 }
@@ -82,7 +93,30 @@ void CAI_Chimera::shedule_Update(u32 dt)
 
 void CAI_Chimera::Think()
 {
+	if (!g_Alive()) return;
 	
+	CChimeraMovementManager::update();
+
+	if (!CDetailPathManager::completed(Position()) && CMovementManager::enabled()) {
+		u32 cur_point_velocity_index = CDetailPathManager::path()[curr_travel_point_index()].velocity;
+		u32 next_point_velocity_index = u32(-1);
+		if (CDetailPathManager::path().size() > curr_travel_point_index() + 1) 
+			next_point_velocity_index = CDetailPathManager::path()[curr_travel_point_index() + 1].velocity;
+
+		if ((cur_point_velocity_index == eVelocityParameterStand) && (next_point_velocity_index != u32(-1))) {
+			if (angle_difference(m_body.current.yaw, m_body.target.yaw) < PI_DIV_6/6) {
+				cur_point_velocity_index = next_point_velocity_index;
+			}
+		}
+
+		xr_map<u32,STravelParams>::const_iterator it = m_movement_params.find(cur_point_velocity_index);
+		R_ASSERT(it != m_movement_params.end());
+
+		m_fCurSpeed		= _abs((*it).second.linear_velocity);
+		m_body.speed	= (*it).second.angular_velocity;
+	} else m_fCurSpeed = 0;
+	
+	set_desirable_speed						(m_fCurSpeed);
 }
 
 void CAI_Chimera::Die()
@@ -193,7 +227,6 @@ void CAI_Chimera::net_Import(NET_Packet& P)
 		P.r					(&f1,						sizeof(f1));
 	}
 
-
-	setVisible				(TRUE);
-	setEnabled				(TRUE);
 }
+
+
