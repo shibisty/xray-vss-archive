@@ -1,10 +1,10 @@
 #pragma once
 #include "customzone.h"
 
-class CMosquitoBald :
-	public CCustomZone
+class CMosquitoBald : public CCustomZone
 {
-typedef	CCustomZone	inherited;
+private:
+    typedef	CCustomZone	inherited;
 public:
 	CMosquitoBald(void);
 	virtual ~CMosquitoBald(void);
@@ -16,7 +16,8 @@ public:
 
 	virtual void Postprocess(f32 val);
 
-	u32 m_time, m_pp_time;
+	u32 m_time;
+	u32 m_pp_time;
 	float m_hitImpulseScale;
 	SZonePPInfo m_pp;
 	LPCSTR m_pHitEffect;
