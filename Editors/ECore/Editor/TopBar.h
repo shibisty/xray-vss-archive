@@ -43,7 +43,7 @@ __published:	// IDE-managed Components
     TExtBtn *ebViewBack;
     TExtBtn *ebViewRight;
     TExtBtn *ebViewBottom;
-	TExtBtn *ebNonUniformScale;
+	TExtBtn *ebNUScale;
 	TPanel *Panel1;
 	TExtBtn *ebZoomExtents;
 	TExtBtn *ebZoomExtentsSelected;
@@ -53,8 +53,8 @@ __published:	// IDE-managed Components
 	TExtBtn *ebCameraArcBall;
 	TExtBtn *ebCameraFly;
 	TExtBtn *ebViewReset;
-	TExtBtn *ebMoveToSnap;
-	TExtBtn *ebNormalAlignment;
+	TExtBtn *ebMTSnap;
+	TExtBtn *ebNormalAlign;
     void __fastcall ebEditUndoClick(TObject *Sender);
     void __fastcall ebEditRedoClick(TObject *Sender);
     void __fastcall ActionClick(TObject *Sender);
@@ -63,12 +63,13 @@ __published:	// IDE-managed Components
 	void __fastcall ebZoomExtentsSelectedClick(TObject *Sender);
 	void __fastcall ebCameraStyleClick(TObject *Sender);
 	void __fastcall fsStorageRestorePlacement(TObject *Sender);
+	void __fastcall ebAxisClick(TObject *Sender);
+	void __fastcall ebSettingsClick(TObject *Sender);
 private:	// User declarations
 public:		// User declarations
         __fastcall TfraTopBar(TComponent* Owner);
     void OnTimer();
-    void __fastcall ChangeAction(int act);
-    void __fastcall ChangeAxis(int ax);
+    void __fastcall RefreshBar();
 };
 //---------------------------------------------------------------------------
 extern PACKAGE TfraTopBar *fraTopBar;
