@@ -2,7 +2,7 @@
 #include "mosquitobald.h"
 #include "hudmanager.h"
 
-
+static
 f32 g_pp_fade = 5000.f;
 
 CMosquitoBald::CMosquitoBald(void) {
@@ -36,6 +36,7 @@ void CMosquitoBald::Affect(CObject* O) {
 		Fvector position_in_bone_space;
 		float power = Power(l_pO->Position().distance_to(P)), impulse = m_hitImpulseScale*power;
 		if(power > 0.01f) {
+			m_time = 0;
 			position_in_bone_space.set(0.f,0.f,0.f);
 			NET_Packet		l_P;
 			l_pO->u_EventGen		(l_P,GE_HIT,l_pO->ID());
@@ -53,7 +54,8 @@ void CMosquitoBald::Affect(CObject* O) {
 void CMosquitoBald::Update(u32 dt) {
 	m_time += dt;
 	if(m_time > m_period) {
-		while(m_time > m_period) m_time -= m_period;
+		m_time = m_period;
+		//while(m_time > m_period) m_time -= m_period;
 		m_ready = true;
 	}
 	if(m_pLocalActor && m_pLocalActor->g_Alive()) {

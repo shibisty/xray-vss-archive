@@ -7,7 +7,7 @@ class CMosquitoBald :
 typedef	CCustomZone	inherited;
 public:
 	CMosquitoBald(void);
-	~CMosquitoBald(void);
+	virtual ~CMosquitoBald(void);
 
 	virtual void Load(LPCSTR section);
 	virtual void Update(u32 dt);
