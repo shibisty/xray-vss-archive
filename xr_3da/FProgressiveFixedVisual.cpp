@@ -19,7 +19,7 @@ FProgressiveFixedVisual::FProgressiveFixedVisual() : Fvisual()
 
 FProgressiveFixedVisual::~FProgressiveFixedVisual()
 {
-	P.IB_Destroy();
+	_RELEASE	(pIndices);
 }
 
 void FProgressiveFixedVisual::Load(const char* N, CStream *data, DWORD dwFlags)
@@ -36,9 +36,9 @@ void FProgressiveFixedVisual::Load(const char* N, CStream *data, DWORD dwFlags)
 	FIX_Current	= 0;
 
 	// PMAP_VSPLIT
-	R_ASSERT(dwVertCount>V_Minimal);
-	vsplit = new Vsplit[dwVertCount-V_Minimal];
-	R_ASSERT(fs->ReadChunkSafe(0x2,vsplit,(dwVertCount-V_Minimal)*sizeof(Vsplit)));
+	R_ASSERT(vCount>V_Minimal);
+	vsplit = new Vsplit[vCount-V_Minimal];
+	R_ASSERT(fs->ReadChunkSafe(0x2,vsplit,(vCount-V_Minimal)*sizeof(Vsplit)));
 
 	// PMAP_FACES
 	R_ASSERT(fs->FindChunk(0x3));
@@ -62,14 +62,15 @@ void FProgressiveFixedVisual::SetLOD(float LOD)
 	if (LOD<0)			return;
 	VERIFY				(LOD<=1.0f);
 	
-	DWORD dwCount = V_Minimal + iFloor(float(dwVertCount-V_Minimal)*LOD+.4999f);
+	DWORD dwCount = V_Minimal + iFloor(float(vCount-V_Minimal)*LOD+.4999f);
 	
 	VERIFY(dwCount>=V_Minimal);
-	VERIFY(dwCount<=dwVertCount);
+	VERIFY(dwCount<=vCount);
 	
 	// First cycle - try to improve quality
 	if (V_Current!=dwCount) {
-		WORD* Indices = P.IB_Lock();
+		WORD*					Indices = 0;
+		R_CHK					(pIndices->Lock	(0,0,(BYTE**)&Indices,0));
 		
 		while (V_Current<dwCount) {
 			Vsplit&	S	=	vsplit[V_Current-V_Minimal];
@@ -107,7 +108,8 @@ void FProgressiveFixedVisual::SetLOD(float LOD)
 			I_Current	-=	3*DWORD(S.numNewTriangles);
 			FIX_Current	-=	S.numFixFaces;
 		};
-		P.IB_Unlock();
+
+		R_CHK					(pIndices->Unlock());
 	}
 }
 
@@ -117,8 +119,12 @@ void FProgressiveFixedVisual::Render(float LOD)
 		iRefresh = 0;
 		SetLOD(LOD);
 	}
-	if (V_Current && I_Current)
-		Device.Primitive.Draw	(P,V_Current,I_Current/3);
+	if (V_Current && I_Current) {
+		Device.Primitive.setVertices	(vShader,vSize,pVertices);
+		Device.Primitive.setIndices		(vBase,	pIndices);
+		Device.Primitive.Render			(D3DPT_TRIANGLELIST,0,V_Current,iBase,I_Current/3);
+		UPDATEC							(V_Current,I_Current/3,1);
+	}
 }
 
 #define PCOPY(a)	a = pFrom->a
@@ -135,13 +141,21 @@ void	FProgressiveFixedVisual::pm_copy(CVisual *pSrc)
 	PCOPY(vsplit);
 
 }
-void	FProgressiveFixedVisual::Copy(CVisual *pSrc)
+void	FProgressiveFixedVisual::Copy(CVisual *pFrom)
 {
-	Fvisual::Copy	(pSrc);
+	Fvisual::Copy			(pFrom);
+	pm_copy					(pFrom);
 
-	pm_copy			(pSrc);
+	FProgressiveFixedVisual* pSrc	= dynamic_cast<FProgressiveFixedVisual*>(pFrom);
 
 	// note::	index buffer bust be explicitly duplicated 
-	CPrimitive PP = P;
-	P.IB_Replicate(PP);
+	BYTE *d_src=0, *d_dst=0;
+	D3DINDEXBUFFER_DESC		desc;
+	R_CHK					(pSrc->pIndices->GetDesc	(&desc));
+	R_CHK					(pSrc->pIndices->Lock		(0,0,&d_src,D3DLOCK_READONLY));
+	R_CHK					(HW.pDevice->CreateIndexBuffer(iCount*2,desc.Usage,D3DFMT_INDEX16,desc.Pool,&pIndices));
+	R_CHK					(pIndices->Lock				(0,0,&d_dst,0));
+	PSGP.memCopy			(d_dst,d_src,desc.Size);
+	R_CHK					(pIndices->Unlock());
+	R_CHK					(pSrc->pIndices->Unlock());
 }
