@@ -171,7 +171,7 @@ public:
 	WORD	power;		// quantized: 0..10
 	WORD	accrue;		// quantized: 0..10
 	WORD	falloff;	// quantized: 0..10
-	BOOL	noloop;
+    DWORD	flags;
 
 	IC float	Dequantize(WORD V) 
 	{	return  float(V)/655.35f; }
@@ -179,7 +179,7 @@ public:
 	{	int		t = iFloor(V*655.35f); clamp(t,0,65535); return WORD(t); }
 
 	void		Load		(CKinematics* P, CInifile* INI, LPCSTR section, BOOL bCycle);
-	void		Load		(CKinematics* P, CStream* MP, BOOL bCycle);
+	void		Load		(CKinematics* P, CStream* MP, DWORD fl);
 	CBlend*		PlayCycle	(CKinematics* P, BOOL bMixIn, PlayCallback Callback, LPVOID Callback_Param);
 	CBlend*		PlayFX		(CKinematics* P);
 };
