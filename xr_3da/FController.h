@@ -10,30 +10,30 @@
 class ENGINE_API CController
 {
 public:
-	void	iGetLastMouseDelta			(Ipoint& p);
-	IC void	iGetMousePosScreen			(Ipoint &p)
+	void	iGetLastMouseDelta			(Ivector2& p);
+	IC void	iGetMousePosScreen			(Ivector2& p)
 	{
-		GetCursorPos(p.d3d());
+		GetCursorPos((LPPOINT)&p);
 	}
-	IC void	iGetMousePosReal			(HWND hwnd, Ipoint &p)
+	IC void	iGetMousePosReal			(HWND hwnd, Ivector2 &p)
 	{
 		iGetMousePosScreen(p);
-		if (hwnd) ScreenToClient(hwnd, p.d3d());
+		if (hwnd) ScreenToClient(hwnd,(LPPOINT)&p);
 	}
-	IC void	iGetMousePosReal			(Ipoint &p)
+	IC void	iGetMousePosReal			(Ivector2 &p)
 	{
 		iGetMousePosReal(Device.m_hWnd,p);
 	}
-	IC void	iGetMousePosIndependent		(Fpoint &f)
+	IC void	iGetMousePosIndependent		(Fvector2 &f)
 	{
-		Ipoint p;
+		Ivector2 p;
 		iGetMousePosReal(p);
 		f.set(
 			2.f*float(p.x)/float(Device.dwWidth)-1.f,
 			2.f*float(p.y)/float(Device.dwHeight)-1.f
 		);
 	}
-	void	iGetMousePosIndependentCrop	(Fpoint &f)
+	void	iGetMousePosIndependentCrop	(Fvector2 &f)
 	{
 		iGetMousePosIndependent(f);
 		if (f.x<-1.f) f.x=-1.f;
