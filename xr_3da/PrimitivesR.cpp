@@ -63,7 +63,7 @@ void CDraw::dbg_DrawOBB	(Fmatrix& T, Fvector& half_dim, DWORD C)
 	mScaleTransform.scale(half_dim);
 	mL2W_Transform.mul_43(T,mScaleTransform);
 
-	static FVF::L  aabb[8];
+	FVF::L  aabb[8];
 	aabb[0].set( -1, -1, -1, C ); // 0
 	aabb[1].set( -1, +1, -1, C ); // 1
 	aabb[2].set( +1, +1, -1, C ); // 2
@@ -73,7 +73,7 @@ void CDraw::dbg_DrawOBB	(Fmatrix& T, Fvector& half_dim, DWORD C)
 	aabb[6].set( +1, +1, +1, C ); // 6
 	aabb[7].set( +1, -1, +1, C ); // 7
 
-	static WORD		aabb_id[12*2] = {
+	WORD		aabb_id[12*2] = {
 		0,1,  1,2,  2,3,  3,0,  4,5,  5,6,  6,7,  7,4,  1,5,  2,6,  3,7,  0,4
 	};
 	Device.set_xform_world	(mL2W_Transform);
@@ -81,7 +81,7 @@ void CDraw::dbg_DrawOBB	(Fmatrix& T, Fvector& half_dim, DWORD C)
 }
 void CDraw::dbg_DrawTRI	(Fmatrix& T, Fvector& p1, Fvector& p2, Fvector& p3, DWORD C)
 {
-	static FVF::L	tri[3];
+	FVF::L	tri[3];
 	tri[0].p = p1; tri[0].color = C;
 	tri[1].p = p2; tri[1].color = C;
 	tri[2].p = p3; tri[2].color = C;
@@ -91,7 +91,7 @@ void CDraw::dbg_DrawTRI	(Fmatrix& T, Fvector& p1, Fvector& p2, Fvector& p3, DWOR
 }
 void CDraw::dbg_DrawLINE(Fmatrix& T, Fvector& p1, Fvector& p2, DWORD C)
 {
-	static FVF::L	line[2];
+	FVF::L	line[2];
 	line[0].p = p1; line[0].color = C;
 	line[1].p = p2; line[1].color = C;
 
@@ -100,7 +100,7 @@ void CDraw::dbg_DrawLINE(Fmatrix& T, Fvector& p1, Fvector& p2, DWORD C)
 }
 void CDraw::dbg_DrawEllipse(Fmatrix& T, DWORD C)
 {
-	static float gVertices[] =
+	float gVertices[] =
 	{
 		0.0000f,0.0000f,1.0000f,  0.0000f,0.3827f,0.9239f,  -0.1464f,0.3536f,0.9239f,
 		-0.2706f,0.2706f,0.9239f,  -0.3536f,0.1464f,0.9239f,  -0.3827f,0.0000f,0.9239f,
@@ -141,7 +141,7 @@ void CDraw::dbg_DrawEllipse(Fmatrix& T, DWORD C)
 		0.3536f,-0.1464f,-0.9239f,  0.3827f,0.0000f,-0.9239f,  0.3536f,0.1464f,-0.9239f,
 		0.2706f,0.2706f,-0.9239f,  0.1464f,0.3536f,-0.9239f,  0.0000f,0.0000f,-1.0000f
 	};
-	static WORD gFaces[224*3] =
+	WORD gFaces[224*3] =
 	{
 		0,1,2, 0,2,3, 0,3,4, 0,4,5, 0,5,6, 0,6,7, 0,7,8, 0,8,9, 0,9,10,
 		0,10,11, 0,11,12, 0,12,13, 0,13,14, 0,14,15, 0,15,16, 0,16,1, 1,17,18, 1,18,2,

@@ -41,8 +41,8 @@ typedef D3DXQUATERNION* PQ;
 typedef D3DXMATRIX*		PM;
 void CBoneData::Calculate(CKinematics* K, Fmatrix *parent)
 {
-	ALIGN(64)	static CKey				R[MAX_BLENDED];
-	ALIGN(64)	static ConsistantKey	S[MAX_BLENDED];
+	ALIGN(16)	static CKey				R[MAX_BLENDED];
+	ALIGN(16)	static ConsistantKey	S[MAX_BLENDED];
 
 	// Calculate all keys
 	CKey*	D = R;
