@@ -7,6 +7,7 @@ class ENGINE_API		CVS
 public:
 	DWORD				dwReference;
 	DWORD				dwHandle;
+	DWORD				dwStride;
 };
 
 #endif
