@@ -15,10 +15,12 @@
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-CVisual::CVisual()
+CVisual::CVisual		()
 {
 	Type				= 0;
 	hShader				= 0;
+	hVS					= 0;
+
 	bv_Radius			= 0.f;
 	bv_Position.set		(0,0,0);
 	bv_BBox.invalidate	();
@@ -26,16 +28,17 @@ CVisual::CVisual()
 	dwFrame				= 0xfffffffe;
 }
 
-CVisual::~CVisual()
+CVisual::~CVisual		()
 {
 }
 
-void CVisual::Release()
+void CVisual::Release	()
 {
-	Device.Shader.Delete(hShader);
+	Device.Shader.Delete	(hShader);
+	Device.Shader._DeleteVS	(hVS);
 }
 
-void CVisual::Load(const char* N, CStream *data, DWORD dwFlags)
+void CVisual::Load		(const char* N, CStream *data, DWORD dwFlags)
 {
 	// header
 	VERIFY(data);
@@ -102,6 +105,7 @@ void	CVisual::Copy(CVisual *pFrom)
 {
 	PCOPY(Type);
 	PCOPY(hShader);
+	PCOPY(hVS);
 	PCOPY(bv_Position);
 	PCOPY(bv_Radius);
 	PCOPY(bv_BBox);
