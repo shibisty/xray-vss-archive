@@ -10,7 +10,7 @@
 #include "sh_ps.h"
 
 // API
-IC void	CShaderManager::set_Code		(DWORD dwCode)
+IC void	CShaderManager::set_Code		(u32 dwCode)
 {
 	if (cache.pass.dwStateBlock!=dwCode)
 	{
@@ -25,7 +25,7 @@ IC void CShaderManager::set_Textures	(STextureList* T)
 	if (cache.pass.T != T)
 	{
 		cache.pass.T	= T;
-		for (DWORD it=0; it<T->size(); it++)
+		for (u32 it=0; it<T->size(); it++)
 		{
 			CTexture*	surf = (*T)[it];
 			if (cache.surfaces[it]!=surf)	{
@@ -34,7 +34,7 @@ IC void CShaderManager::set_Textures	(STextureList* T)
 				Device.Statistic.dwShader_Textures++;
 			}
 		}
-		DWORD last				= T->size();
+		u32 last				= T->size();
 		if (cache.surfaces[last]) {
 			cache.surfaces[last]	= 0;
 			CHK_DX(HW.pDevice->SetTexture(last,NULL));
@@ -48,7 +48,7 @@ IC void CShaderManager::set_Matrices	(SMatrixList* M)
 	{
 		cache.pass.M = M;
 		if (M)	{
-			for (DWORD it=0; it<M->size(); it++)
+			for (u32 it=0; it<M->size(); it++)
 			{
 				CMatrix*	mat = (*M)[it];
 				if (mat && cache.matrices[it]!=mat)	{
@@ -70,7 +70,7 @@ IC void CShaderManager::set_Constants	(SConstantList* C, BOOL bPS)
 			if (bPS)
 			{
 				svector<Fcolor,8>	data;
-				for (DWORD it=0; it<C->size(); it++)	{
+				for (u32 it=0; it<C->size(); it++)	{
 					CConstant* c	= (*C)[it];
 					c->Calculate	();
 					data.push_back	(c->const_float);
