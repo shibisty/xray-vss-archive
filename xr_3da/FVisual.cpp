@@ -60,19 +60,26 @@ void Fvisual::Load(const char* N, CStream *data, DWORD dwFlags)
 				dwVertType,data->Pointer());
 		}
 	}
-	P.IB_SetBase(dwVertStart);
+	P.IB_SetBase	(dwVertStart);
 
 	// indices
 	dwPrimsCount = 0;
 	if ((dwFlags&VLOAD_NOINDICES)==0) {
-		R_ASSERT(data->FindChunk(OGF_INDICES));
-		DWORD dwCount = data->Rdword();
-		R_ASSERT(dwCount%3 == 0);
-		
-		P.IB_Create(dwVertStart,dwCount,
-			D3DUSAGE_WRITEONLY | ((dwFlags&VLOAD_FORCESOFTWARE)?D3DUSAGE_SOFTWAREPROCESSING:0),
-			data->Pointer());
-		dwPrimsCount = dwCount/3;
+		if (data->FindChunk(OGF_ICONTAINER)) {
+			/*
+			DWORD ID		= data->Rdword();
+			P.IB_Attach		()
+			*/
+		} else {
+			R_ASSERT(data->FindChunk(OGF_INDICES));
+			DWORD dwCount = data->Rdword();
+			R_ASSERT(dwCount%3 == 0);
+
+			P.IB_Create(dwVertStart,dwCount,
+				D3DUSAGE_WRITEONLY | ((dwFlags&VLOAD_FORCESOFTWARE)?D3DUSAGE_SOFTWAREPROCESSING:0),
+				data->Pointer());
+			dwPrimsCount = dwCount/3;
+		}
 	}
 
 //	Msg("   %d vertices, %d polys.",dwVertCount,dwPrimsCount);
