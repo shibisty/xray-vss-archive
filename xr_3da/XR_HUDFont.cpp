@@ -14,8 +14,9 @@ CFontHUD::CFontHUD()
 void CFontHUD::OnInitialize()
 {
 	if (!Device.bReady)	return;
+	if (pShader)		return;
 	
-	pShader = Device.Shader.Create("font","fonts\\font_hud");
+	pShader			= Device.Shader.Create("font","fonts\\font_hud");
 
 	TextureSize.x	= 128;
 	TextureSize.y	= 128;
