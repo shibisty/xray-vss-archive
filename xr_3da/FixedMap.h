@@ -225,8 +225,10 @@ public:
 	}
 	IC void		getANY_P	(std::vector<TNode*>&	D)
 	{
-		TNode*	_end = end();
-		for (TNode* cur = begin(); cur!=_end; cur++) D.push_back(cur);
+		D.resize			(size());
+		TNode** _it			= D.begin();
+		TNode*	_end		= end();
+		for (TNode* cur = begin(); cur!=_end; cur++,_it++) *it = cur;
 	}
 
 	IC void		setup(callback CB) {
