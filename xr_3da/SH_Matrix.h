@@ -85,7 +85,14 @@ public:
 			return;
 		case modeC_refl:
 			{
+				/*
+				Fmatrix	M	= Device.mView;
+				M._41		= 0.f;
+				M._42		= 0.f;
+				M._43		= 0.f;
 				xform.invert(Device.mView);	
+				*/
+				xform.identity();
 			}
 			return;
 		default:

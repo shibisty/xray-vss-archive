@@ -51,6 +51,7 @@ void	CBlender_LmEbB::Compile(CBlender_Compile& C)
 			
 			// Stage1 - Env texture
 			C.StageBegin		();
+			C.StageSET_Address	(D3DTADDRESS_CLAMP);
 			C.StageSET_Color	(D3DTA_TEXTURE,	  D3DTOP_SELECTARG1,		D3DTA_DIFFUSE);
 			C.StageSET_Alpha	(D3DTA_TEXTURE,	  D3DTOP_SELECTARG1,		D3DTA_DIFFUSE);
 			C.StageSET_TMC		(oT2_Name, oT2_xform, "$null", 0);
