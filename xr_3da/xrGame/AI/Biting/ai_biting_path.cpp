@@ -30,7 +30,7 @@ void CAI_Biting::vfInitSelector(IBaseAI_NodeEvaluator &S, CSquad &Squad)
 
 
 	VisionElem ve;
-	SelectEnemy(ve);
+	GetEnemyFromMem(ve,Position());
 
 	S.m_tEnemy			= ve.obj;
 	S.m_tEnemyPosition	= ve.position;

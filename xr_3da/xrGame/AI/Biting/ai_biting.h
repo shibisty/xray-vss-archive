@@ -12,8 +12,8 @@
 #include "..\\ai_monsters_misc.h"
 #include "ai_biting_anim.h"
 #include "ai_biting_space.h"
-#include "ai_biting_mem.h"
 #include "ai_biting_state.h"
+#include "..\\ai_monster_mem.h"
 
 
 class CAI_Biting : public CCustomMonster, 
@@ -74,7 +74,6 @@ private:
 			void			vfSetAnimation					(bool bForceChange = false);
 			void			vfAssignPitch					();
 
-			void			SetDirectionLook				();
 			void			SetReversedDirectionLook		();
 			int				ifFindHurtIndex					(CEntity *tpEntity);
 			void			vfAddHurt						(const SHurt &tHurt);
@@ -154,8 +153,7 @@ private:
 	float					m_fWalkFreeFactor;
 
 	// время вызовов функции Think()
-	u32						m_dwLastUpdateTime;  
-	u32						m_dwCurrentUpdate;  
+ 
 
 	// search and path parameters
 	u32							m_dwLastRangeSearch;		// время последнего поиска узла
@@ -267,31 +265,34 @@ private:
 	// Extended FSM
 	CBitingMotion		Motion;
 	IState				*CurrentState;
-	CRest				*stateRest;
-	CAttack				*stateAttack;
-	CEat				*stateEat;
-	CHide				*stateHide;
-	CDetour				*stateDetour;
+	CBitingRest				*stateRest;
+	CBitingAttack				*stateAttack;
+	CBitingEat				*stateEat;
+	CBitingHide				*stateHide;
+	CBitingDetour				*stateDetour;
+	CBitingPanic				*statePanic;
 
 	friend	class CBitingMotion;
 	friend	class CMotionParams;
 	friend  class CMotionTurn;
-	friend  class CAttack;
+	friend  class CBitingAttack;
 	friend	class CMotionSequence;
+	
 	friend	class IState;
-	friend	class CRest;
-	friend	class CEat;
-	friend	class CHide;
-	friend	class CDetour;
+	friend	class CBitingRest;
+	friend	class CBitingEat;
+	friend	class CBitingHide;
+	friend	class CBitingDetour;
+	friend	class CBitingPanic;
 
-	void SetState(IState *pS);
+	void SetState(IState *pS, bool bSkipInertiaCheck = false);
 	
 	void ControlAnimation();
 
 	virtual BOOL			feel_vision_isRelevant	(CObject* O);
 
 	// Animations
-	EMotionAnim		m_tAnim;
+	//EMotionAnim		m_tAnim;
 	EMotionAnim		m_tAnimPrevFrame;
 	void			MotionToAnim(EMotionAnim motion, int &index1, int &index2, int &index3);
 

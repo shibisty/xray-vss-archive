@@ -16,11 +16,12 @@ CAI_Biting::CAI_Biting()
 	Init();
 	Movement.AllocateCharacterObject(CPHMovementControl::CharacterType::ai_stalker);
 
-	stateRest			= xr_new<CRest>		(this);
-	stateAttack			= xr_new<CAttack>	(this);
-	stateEat			= xr_new<CEat>		(this);
-	stateHide			= xr_new<CHide>		(this);
-	stateDetour			= xr_new<CDetour>	(this);
+	stateRest			= xr_new<CBitingRest>		(this);
+	stateAttack			= xr_new<CBitingAttack>		(this);
+	stateEat			= xr_new<CBitingEat>		(this);
+	stateHide			= xr_new<CBitingHide>		(this);
+	stateDetour			= xr_new<CBitingDetour>		(this);
+	statePanic			= xr_new<CBitingPanic>		(this);
 	CurrentState		= stateRest;
 }
 
@@ -31,6 +32,7 @@ CAI_Biting::~CAI_Biting()
 	xr_delete(stateEat);
 	xr_delete(stateHide);
 	xr_delete(stateDetour);
+	xr_delete(statePanic);
 }
 
 void CAI_Biting::Init()

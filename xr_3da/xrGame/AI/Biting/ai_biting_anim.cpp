@@ -91,13 +91,6 @@ void CAI_Biting::SelectAnimation(const Fvector &_view, const Fvector &_move, flo
 }
 
 
-// выбор анимации в соответствии с текущим состоянием объекта
-void CAI_Biting::vfSetAnimation(bool bForceChange)
-{
-
-}
-
-
 void CAI_Biting::MotionToAnim(EMotionAnim motion, int &index1, int &index2, int &index3)
 {
 	switch(motion) {

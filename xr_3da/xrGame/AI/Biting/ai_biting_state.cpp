@@ -14,136 +14,6 @@
 using namespace AI_Biting;
 
 
-//*********************************************************************************************************
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-// MOTION STATE MANAGMENT
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-//*********************************************************************************************************
-
-
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-// CMotionParams implementation
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-void CMotionParams::SetParams(EMotionAnim a, float s, float r_s, float y, TTime t, u32 m)
-{
-	mask = m;
-	anim = a;
-	speed = s;
-	r_speed = r_s;
-	yaw = y;
-	time = t;
-}
-
-void CMotionParams::ApplyData(CAI_Biting *pData)
-{
-	if ((mask & MASK_TIME) == MASK_TIME) {
-		if (time < pData->m_dwCurrentUpdate) {
-			pData->m_tAnim = DEFAULT_ANIM;
-			pData->m_fCurSpeed = 0.f; 
-			pData->r_torso_speed = 0.f; 
-			return;
-		}
-	}
-
-	if ((mask & MASK_ANIM) == MASK_ANIM) pData->m_tAnim = anim; 
-	if ((mask & MASK_SPEED) == MASK_SPEED) pData->m_fCurSpeed = speed; 
-	if ((mask & MASK_R_SPEED) == MASK_R_SPEED) pData->r_torso_speed = r_speed; 
-	if ((mask & MASK_YAW) == MASK_YAW) pData->r_torso_target.yaw = yaw;
-
-	pData->r_target = pData->r_torso_target;
-}
-
-
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-// CMotionTurn implementation
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-void CMotionTurn::Set(EMotionAnim a_left, EMotionAnim a_right, float s, float r_s, float min_angle)
-{
-
-	TurnLeft.SetParams(a_left,s,r_s,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-	TurnRight.SetParams(a_right,s,r_s,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-
-	fMinAngle = min_angle;
-}
-
-bool CMotionTurn::CheckTurning(CAI_Biting *pData)
-{
-	if (0 == fMinAngle) return false;
-
-	if (NeedToTurn(pData)){
-		if (bLeftSide) TurnLeft.ApplyData(pData);
-		else TurnRight.ApplyData(pData);
-		return true;
-	}
-
-	return false;
-}
-
-bool CMotionTurn::NeedToTurn(CAI_Biting *pData)
-{
-	// ≈сли путь построен выполнить SetDirectionLook 
-	if (!pData->AI_Path.TravelPath.empty() && (pData->AI_Path.TravelPath.size() > 1)) {
-		pData->SetDirectionLook();
-	} 
-
-	if (!getAI().bfTooSmallAngle(pData->r_torso_target.yaw,pData->r_torso_current.yaw, fMinAngle)) { // если угол не маленький то...
-		if (angle_normalize_signed(pData->r_torso_target.yaw - pData->r_torso_current.yaw) > 0) bLeftSide = false;
-		else bLeftSide = true;
-		return true;
-	}
-
-	return false;
-}
-
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-// CMotionSequence implementation
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-void CMotionSequence::Init()
-{
-	States.clear();
-	it = 0;
-	Playing = Started = Finished = false;
-}
-
-void CMotionSequence::Add(EMotionAnim a, float s, float r_s, float y, TTime t, u32 m)
-{
-	CMotionParams tS;
-	tS.SetParams(a,s,r_s,y,t,m);
-
-	States.push_back(tS);
-}
-
-void CMotionSequence::Switch()
-{
-		Started = true;
-		if (it == 0) it = States.begin();
-		else {
-			it++; 
-			if (it != States.end()) Started = true;	
-			else {
-				Finish();
-				return;
-			}
-		}
-}
-
-void CMotionSequence::ApplyData(CAI_Biting *pData)
-{
-	it->ApplyData(pData);
-}
-
-void CMotionSequence::Finish()
-{
-	Init(); Finished = true;
-}
-
-void CMotionSequence::Cycle(u32 cur_time)
-{
-	if (((it->mask & MASK_TIME) == MASK_TIME) && (cur_time > it->time))	Switch();
-}
-
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CBitingMotion implementation
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -161,10 +31,10 @@ void CBitingMotion::SetFrameParams(CAI_Biting *pData)
 
 		//!- проверить необходимо ли устанавливать специфич. параметры (kinda StandUp)
 		if ((pData->m_tAnimPrevFrame == eMotionLieIdle) && (pData->m_tAnim != eMotionLieIdle)){
-				m_tSeq.Add(eMotionStandUp,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-				m_tSeq.Switch();
-				m_tSeq.ApplyData(pData);
-			}
+			m_tSeq.Add(eMotionStandUp,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+			m_tSeq.Switch();
+			m_tSeq.ApplyData(pData);
+		}
 
 		//!---
 	} else {
@@ -172,99 +42,21 @@ void CBitingMotion::SetFrameParams(CAI_Biting *pData)
 	}
 }
 
-//*********************************************************************************************************
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-// STATE MANAGMENT
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-//*********************************************************************************************************
-
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
-// IState implementation
+// CBitingRest implementation
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
-IState::IState(CAI_Biting *p) 
-{
-	pData = p;
-}
 
-void IState::Execute(bool bNothingChanged) 
+CBitingRest::CBitingRest(CAI_Biting *p)  
 {
-	if (m_bLocked) return;
-
-	m_dwCurrentTime = pData->m_dwCurrentUpdate;
-
-	switch (m_tState) {
-		case STATE_NOT_ACTIVE:
-		case STATE_INIT:
-			Init();
-		case STATE_RUN:
-			if (!CheckCompletion()) {
-				if (m_dwNextThink < m_dwCurrentTime) {
-					Run();
-				}
-				break;
-			}
-		case STATE_DONE:
-			Done();
-			break;
-	}
-}
-
-void IState::Init()
-{
-	m_dwNextThink = m_dwCurrentTime;
-	m_tState = STATE_RUN;
-}
-void IState::Run()
-{
-	
-}
-
-void IState::Done()
-{
+	pMonster = p;
 	Reset();
-}
 
-void IState::Reset()
-{
-	m_dwCurrentTime		= 0;
-	m_dwNextThink		= 0;
-	m_dwTimeLocked		= 0;
-	m_tState			= STATE_NOT_ACTIVE;	
-
-	m_bLocked			= false;
-}
-
-void IState::LockState()
-{
-	m_dwTimeLocked = m_dwCurrentTime;
-	m_bLocked		= true;
-}
-
-//Info: если в классах-потомках, используютс€ дополнительные пол€ времени,
-//      метод UnlockState() должне быть переопределены 
-TTime IState::UnlockState(TTime cur_time)
-{
-	TTime dt = (m_dwCurrentTime = cur_time) - m_dwTimeLocked;
-	
-	m_dwNextThink  += dt;
-	m_bLocked		= false;
-
-	return dt;
-}
-
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-// CRest implementation
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-CRest::CRest(CAI_Biting *p)  
-	: IState(p) 
-{
-	Reset();
+	SetLowPriority();			// удиноразова€ утановка приоритета
 }
 
 
-void CRest::Reset()
+void CBitingRest::Reset()
 {
 	IState::Reset();
 
@@ -272,9 +64,10 @@ void CRest::Reset()
 	m_dwLastPlanTime	= 0;
 
 	m_tAction			= ACTION_STAND;
+	
 }
 
-void CRest::Run()
+void CBitingRest::Run()
 {
 	// проверить нужно ли провести перепланировку
 	if (m_dwCurrentTime > m_dwLastPlanTime + m_dwReplanTime) Replanning();
@@ -282,26 +75,29 @@ void CRest::Run()
 	// FSM 2-го уровн€
 	switch (m_tAction) {
 		case ACTION_WALK:
-			pData->Motion.m_tParams.SetParams(eMotionWalkFwd,m_cfWalkSpeed,m_cfWalkRSpeed,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-			pData->Motion.m_tTurn.Set(eMotionWalkTurnLeft, eMotionWalkTurnRight,m_cfWalkTurningSpeed,m_cfWalkTurnRSpeed,m_cfWalkMinAngle);
+			pMonster->Motion.m_tParams.SetParams(eMotionWalkFwd,m_cfWalkSpeed,m_cfWalkRSpeed,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+			pMonster->Motion.m_tTurn.Set(eMotionWalkTurnLeft, eMotionWalkTurnRight,m_cfWalkTurningSpeed,m_cfWalkTurnRSpeed,m_cfWalkMinAngle);
 			break;
 		case ACTION_STAND:
-			pData->Motion.m_tParams.SetParams(eMotionStandIdle,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-			pData->Motion.m_tTurn.Clear();
+			pMonster->Motion.m_tParams.SetParams(eMotionStandIdle,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+			pMonster->Motion.m_tTurn.Clear();
 			break;
 		case ACTION_LIE:
-			pData->Motion.m_tParams.SetParams(eMotionLieIdle,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-			pData->Motion.m_tTurn.Clear();
+			pMonster->Motion.m_tParams.SetParams(eMotionLieIdle,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+			pMonster->Motion.m_tTurn.Clear();
 			break;
 		case ACTION_TURN:
-			pData->Motion.m_tParams.SetParams(eMotionStandTurnLeft,0,m_cfStandTurnRSpeed, 0, 0, MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-			pData->Motion.m_tTurn.Clear();
+			pMonster->Motion.m_tParams.SetParams(eMotionStandTurnLeft,0,m_cfStandTurnRSpeed, 0, 0, MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+			pMonster->Motion.m_tTurn.Clear();
 			break;
 	}
 }
 
-void CRest::Replanning()
+void CBitingRest::Replanning()
 {
+	// Test
+	Msg("_ Rest replanning _");
+
 	m_dwLastPlanTime = m_dwCurrentTime;	
 	u32		rand_val = ::Random.randI(100);
 	u32		dwMinRand = 0, dwMaxRand = 0;
@@ -310,11 +106,11 @@ void CRest::Replanning()
 		m_tAction = ACTION_WALK;
 
 		// ѕостроить путь обхода точек графа
-		pData->vfUpdateDetourPoint();	
-		pData->AI_Path.DestNode	= getAI().m_tpaGraph[pData->m_tNextGP].tNodeID;
-		pData->m_tPathType = ePathTypeStraight;
+		pMonster->vfUpdateDetourPoint();	
+		pMonster->AI_Path.DestNode	= getAI().m_tpaGraph[pMonster->m_tNextGP].tNodeID;
+		pMonster->m_tPathType = ePathTypeStraight;
 		
-		pData->vfChoosePointAndBuildPathAtOnce(0,0, false, 0);
+		pMonster->vfChoosePointAndBuildPathAtOnce(0,0, false, 0);
 
 		dwMinRand = 3000;
 		dwMaxRand = 5000;
@@ -328,9 +124,9 @@ void CRest::Replanning()
 	} else if (rand_val < 70) {	
 		m_tAction = ACTION_LIE;
 		// проверить лежит уже?
-		if (pData->m_tAnim != eMotionLieIdle) {
-			pData->Motion.m_tSeq.Add(eMotionLieDown,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-			pData->Motion.m_tSeq.Switch();
+		if (pMonster->m_tAnim != eMotionLieIdle) {
+			pMonster->Motion.m_tSeq.Add(eMotionLieDown,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+			pMonster->Motion.m_tSeq.Switch();
 		}
 
 		dwMinRand = 5000;
@@ -338,7 +134,7 @@ void CRest::Replanning()
 
 	} else  {	
 		m_tAction = ACTION_TURN;
-		pData->r_torso_target.yaw = angle_normalize(pData->r_torso_target.yaw + PI_DIV_2);
+		pMonster->r_torso_target.yaw = angle_normalize(pMonster->r_torso_target.yaw + PI_DIV_2);
 
 		dwMinRand = 800;
 		dwMaxRand = 900;
@@ -350,7 +146,7 @@ void CRest::Replanning()
 }
 
 
-TTime CRest::UnlockState(TTime cur_time)
+TTime CBitingRest::UnlockState(TTime cur_time)
 {
 	TTime dt = inherited::UnlockState(cur_time);
 
@@ -361,17 +157,18 @@ TTime CRest::UnlockState(TTime cur_time)
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
-// CAttack implementation
+// CBitingAttack implementation
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CAttack::CAttack(CAI_Biting *p)  
-	: IState(p) 
+CBitingAttack::CBitingAttack(CAI_Biting *p)  
 {
+	pMonster = p;
 	Reset();
+	SetHighPriority();
 }
 
 
-void CAttack::Reset()
+void CBitingAttack::Reset()
 {
 	IState::Reset();
 
@@ -385,13 +182,13 @@ void CAttack::Reset()
 
 }
 
-void CAttack::Init()
+void CBitingAttack::Init()
 {
 	IState::Init();
 
 	// ѕолучить врага
 	VisionElem ve;
-	if (!pData->SelectEnemy(ve)) R_ASSERT(false);
+	if (!pMonster->GetEnemyFromMem(ve,pMonster->Position())) R_ASSERT(false);
 	pEnemy = ve.obj;
 
 	// ќпределение класса врага
@@ -408,45 +205,44 @@ void CAttack::Init()
 		m_fDistMax = 3.8f;
 	}
 
+	// Test
+	Msg("_ Attack Init _");
 }
 
-void CAttack::Run()
+void CBitingAttack::Run()
 {
 	// ¬ыбор состо€ни€
 	bool bAttackMelee = (m_tAction == ACTION_ATTACK_MELEE);
 
-	if (bAttackMelee && (pEnemy->Position().distance_to(pData->Position()) < m_fDistMax)) 
+	if (bAttackMelee && (pEnemy->Position().distance_to(pMonster->Position()) < m_fDistMax)) 
 		m_tAction = ACTION_ATTACK_MELEE;
 	else 
-		m_tAction = ((pEnemy->Position().distance_to(pData->Position()) > m_fDistMin) ? ACTION_RUN : ACTION_ATTACK_MELEE);
+		m_tAction = ((pEnemy->Position().distance_to(pMonster->Position()) > m_fDistMin) ? ACTION_RUN : ACTION_ATTACK_MELEE);
 	
 	// ¬ыполнение состо€ни€
 	switch (m_tAction) {
-		case ACTION_RUN:
-			pData->AI_Path.DestNode = pEnemy->AI_NodeID;
-			pData->m_tPathType = ePathTypeStraight;
-			pData->vfChoosePointAndBuildPathAtOnce(0,&pEnemy->Position(), false, 0);
+		case ACTION_RUN:		// бежать на врага
+			pMonster->AI_Path.DestNode = pEnemy->AI_NodeID;
+			pMonster->m_tPathType = ePathTypeStraight;
+			pMonster->vfChoosePointAndBuildPath(0,&pEnemy->Position(), true, 0);
 
-			pData->Motion.m_tParams.SetParams(eMotionRun,m_cfRunAttackSpeed,m_cfRunRSpeed,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-			pData->Motion.m_tTurn.Set(eMotionRunTurnLeft,eMotionRunTurnRight, m_cfRunAttackTurnSpeed,m_cfRunAttackTurnRSpeed,m_cfRunAttackMinAngle);
-
-			SetNextThink(300);	// чем больше рассто€ние, тем больше SetNextThink
+			pMonster->Motion.m_tParams.SetParams(eMotionRun,m_cfRunAttackSpeed,m_cfRunRSpeed,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+			pMonster->Motion.m_tTurn.Set(eMotionRunTurnLeft,eMotionRunTurnRight, m_cfRunAttackTurnSpeed,m_cfRunAttackTurnRSpeed,m_cfRunAttackMinAngle);
 
 			break;
-		case ACTION_ATTACK_MELEE:
+		case ACTION_ATTACK_MELEE:		// атаковать вплотную
 			if (m_bAttackRat)
 
-				pData->Motion.m_tParams.SetParams(eMotionAttackRat,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+				pMonster->Motion.m_tParams.SetParams(eMotionAttackRat,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
 			else 
-				pData->Motion.m_tParams.SetParams(eMotionAttack,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);			
+				pMonster->Motion.m_tParams.SetParams(eMotionAttack,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);			
 				
-			pData->Motion.m_tTurn.Clear();
-			SetNextThink(400);
+			pMonster->Motion.m_tTurn.Clear();
 			break;
 	}
 }
 
-bool CAttack::CheckCompletion() 
+bool CBitingAttack::CheckCompletion() 
 {
 	// если враг убит
 	if (!pEnemy || !pEnemy->g_Alive()) return true;
@@ -455,125 +251,144 @@ bool CAttack::CheckCompletion()
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
-// CEat class
+// CBitingEat class
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CEat::CEat(CAI_Biting *p)  
-	: IState(p) 
+CBitingEat::CBitingEat(CAI_Biting *p)  
 {
+	pMonster = p;
 	Reset();
+	SetLowPriority();
 }
 
 
-void CEat::Reset()
+void CBitingEat::Reset()
 {
 	IState::Reset();
 
 	m_tAction			= ACTION_RUN;
 
 	pCorpse				= 0;
+
+	m_dwLastTimeEat		= 0;
+	m_dwEatInterval		= 1000;
 }
 
-void CEat::Init()
+void CBitingEat::Init()
 {
 	IState::Init();
 
 	// ѕолучить инфо о трупе
 	VisionElem ve;
-	if (!pData->SelectCorpse(ve)) R_ASSERT(false);
+	if (!pMonster->GetCorpseFromMem(ve,pMonster->Position())) R_ASSERT(false);
 	pCorpse = ve.obj;
 
 	CAI_Rat	*tpRat = dynamic_cast<CAI_Rat *>(pCorpse);
 	m_fDistToCorpse = ((tpRat)? 1.0f : 1.5f);
+
+	SetInertia(20000);
+	// Test
+	Msg("_ Eat Init _");
+
 }
 
-void CEat::Run()
+void CBitingEat::Run()
 {
 	bool bStartEating = (m_tAction == ACTION_RUN);
 
 	// ¬ыбор состо€ни€
-	if (pCorpse->Position().distance_to(pData->Position()) < m_fDistToCorpse) 
+	if (pCorpse->Position().distance_to(pMonster->Position()) < m_fDistToCorpse) 
 		m_tAction = ACTION_EAT;
 	else 
 		m_tAction = ACTION_RUN;
 
 	bStartEating = bStartEating && (m_tAction == ACTION_EAT);
-	if (bStartEating) {
-		pData->Motion.m_tSeq.Add(eMotionCheckCorpse,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-		pData->Motion.m_tSeq.Add(eMotionLieDownEat,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-		pData->Motion.m_tSeq.Switch();
+	if (bStartEating) {	// если монстр подбежал к трупу, необходимо отыграть проверку трупа и лечь
+		pMonster->Motion.m_tSeq.Add(eMotionCheckCorpse,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+		pMonster->Motion.m_tSeq.Add(eMotionLieDownEat,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+		pMonster->Motion.m_tSeq.Switch();
 	}
 
 	// ¬ыполнение состо€ни€
 	switch (m_tAction) {
 		case ACTION_RUN:
-			pData->AI_Path.DestNode = pCorpse->AI_NodeID;
-			pData->m_tPathType = ePathTypeStraight;
-			pData->vfChoosePointAndBuildPathAtOnce(0,&pCorpse->Position(), false, 0);
+			pMonster->AI_Path.DestNode = pCorpse->AI_NodeID;
+			pMonster->m_tPathType = ePathTypeStraight;
+			pMonster->vfChoosePointAndBuildPath(0,&pCorpse->Position(), false, 0);
 
-			pData->Motion.m_tParams.SetParams(eMotionRun,m_cfRunAttackSpeed,m_cfRunRSpeed,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-			pData->Motion.m_tTurn.Set(eMotionRunTurnLeft,eMotionRunTurnRight, m_cfRunAttackTurnSpeed,m_cfRunAttackTurnRSpeed,m_cfRunAttackMinAngle);
-
-			if (pCorpse->Position().distance_to(pData->Position()) > m_fDistToCorpse*5)
-				SetNextThink(300);	// чем больше рассто€ние, тем больше SetNextThink
+			pMonster->Motion.m_tParams.SetParams(eMotionRun,m_cfRunAttackSpeed,m_cfRunRSpeed,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+			pMonster->Motion.m_tTurn.Set(eMotionRunTurnLeft,eMotionRunTurnRight, m_cfRunAttackTurnSpeed,m_cfRunAttackTurnRSpeed,m_cfRunAttackMinAngle);
 
 			break;
 		case ACTION_EAT:
-			pData->Motion.m_tParams.SetParams(eMotionEat,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-			pData->Motion.m_tTurn.Clear();
+			pMonster->Motion.m_tParams.SetParams(eMotionEat,0,0,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+			pMonster->Motion.m_tTurn.Clear();
 
-			SetNextThink(400);
+			// съесть часть
+			if (m_dwLastTimeEat + m_dwEatInterval < m_dwCurrentTime) {
+				pCorpse->m_fFood -= pMonster->m_fHitPower/5.f;
+				m_dwLastTimeEat = m_dwCurrentTime;
+				Msg("Food = [%f]",pCorpse->m_fFood);
+			}
 			break;
 	}
 }
 
-bool CEat::CheckCompletion() 
+bool CBitingEat::CheckCompletion() 
 {
 	// если труп съеден || монстр достаточно сыт
+	if ((pCorpse->m_fFood <= 0.f) || (!IsInertia())) return true;
 	return false;
 }	
 
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
-// CHide class
+// CBitingHide class
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CHide::CHide(CAI_Biting *p)
-	: inherited(p) 
+CBitingHide::CBitingHide(CAI_Biting *p)
 {
+	pMonster = p;
 	Reset();
+	SetNormalPriority();
 }
 
-void CHide::Init()
+void CBitingHide::Init()
 {
 	inherited::Init();
 
-	if (!pData->SelectEnemy(m_tEnemy)) R_ASSERT(false);
-	pData->m_tSelectorCover.m_fMaxEnemyDistance = m_tEnemy.position.distance_to(pData->Position()) + pData->m_tSelectorCover.m_fSearchRange;
-	pData->m_tSelectorCover.m_fOptEnemyDistance = pData->m_tSelectorCover.m_fMaxEnemyDistance;
-	pData->m_tSelectorCover.m_fMinEnemyDistance = m_tEnemy.position.distance_to(pData->Position()) + 3.f;
+	if (!pMonster->GetEnemyFromMem(m_tEnemy,pMonster->Position())) R_ASSERT(false);
+	pMonster->m_tSelectorCover.m_fMaxEnemyDistance = m_tEnemy.position.distance_to(pMonster->Position()) + pMonster->m_tSelectorCover.m_fSearchRange;
+	pMonster->m_tSelectorCover.m_fOptEnemyDistance = pMonster->m_tSelectorCover.m_fMaxEnemyDistance;
+	pMonster->m_tSelectorCover.m_fMinEnemyDistance = m_tEnemy.position.distance_to(pMonster->Position()) + 3.f;
 
-	pData->m_tPathType = ePathTypeStraight;
+	pMonster->m_tPathType = ePathTypeStraight;
+
+	SetInertia(30000);
+
+	// Test
+	Msg("_ Hide Init _");
+
 }
 
-void CHide::Reset()
+void CBitingHide::Reset()
 {
 	inherited::Reset();
 
 	m_tEnemy.obj		= 0;
 }
 
-void CHide::Run()
+void CBitingHide::Run()
 {
-	pData->vfChoosePointAndBuildPath(&pData->m_tSelectorCover, 0, true, 0);
+	pMonster->vfChoosePointAndBuildPath(&pMonster->m_tSelectorCover, 0, true, 0);
 
 	// ”становить параметры движени€
-	pData->Motion.m_tParams.SetParams	(eMotionWalkFwd,m_cfWalkSpeed,m_cfWalkRSpeed,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-	pData->Motion.m_tTurn.Set			(eMotionWalkTurnLeft, eMotionWalkTurnRight,m_cfWalkTurningSpeed,m_cfWalkTurnRSpeed,m_cfWalkMinAngle);
+	pMonster->Motion.m_tParams.SetParams	(eMotionWalkFwd,m_cfWalkSpeed,m_cfWalkRSpeed,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+	pMonster->Motion.m_tTurn.Set			(eMotionWalkTurnLeft, eMotionWalkTurnRight,m_cfWalkTurningSpeed,m_cfWalkTurnRSpeed,m_cfWalkMinAngle);
 }
 
-bool CHide::CheckCompletion()
+bool CBitingHide::CheckCompletion()
 {	
 	// если больша€ дистанци€ || враг забыт
 	return false;
@@ -581,54 +396,119 @@ bool CHide::CheckCompletion()
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
-// CDetour class
+// CBitingDetour class
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CDetour::CDetour(CAI_Biting *p)
-		: inherited(p) 
+CBitingDetour::CBitingDetour(CAI_Biting *p)
 {
+	pMonster = p;
 	Reset();
+	SetNormalPriority();
 }
 
-void CDetour::Reset()
+void CBitingDetour::Reset()
 {
 	inherited::Reset();
 	m_tEnemy.obj		= 0;
 }
 
-void CDetour::Init()
+void CBitingDetour::Init()
 {
 	inherited::Init();
 
-	if (!pData->SelectEnemy(m_tEnemy)) R_ASSERT(false);
+	if (!pMonster->GetEnemyFromMem(m_tEnemy,pMonster->Position())) R_ASSERT(false);
+	pMonster->m_tPathType = ePathTypeStraight;
 
-	pData->m_tPathType = ePathTypeStraight;
+	SetInertia(10000);
+	// Test
+	Msg("_ Detour Init _");
+
 }
 
-void CDetour::Run()
+void CBitingDetour::Run()
 {
-	pData->vfUpdateDetourPoint();
-	pData->AI_Path.DestNode		= getAI().m_tpaGraph[pData->m_tNextGP].tNodeID;
+	Msg("--- DETOUR ---");
+
+	VisionElem tempEnemy;
+	if (pMonster->GetEnemyFromMem(tempEnemy,pMonster->Position())) {
+		m_tEnemy = tempEnemy;
+		SetInertia(10000);
+	}
+
+	pMonster->vfUpdateDetourPoint();
+	pMonster->AI_Path.DestNode		= getAI().m_tpaGraph[pMonster->m_tNextGP].tNodeID;
 	
-	pData->m_tSelectorCover.m_fMaxEnemyDistance = m_tEnemy.obj->Position().distance_to(pData->Position()) + pData->m_tSelectorCover.m_fSearchRange;
-	pData->m_tSelectorCover.m_fOptEnemyDistance = 15;
-	pData->m_tSelectorCover.m_fMinEnemyDistance = m_tEnemy.obj->Position().distance_to(pData->Position()) + 3.f;
+	pMonster->m_tSelectorCover.m_fMaxEnemyDistance = m_tEnemy.obj->Position().distance_to(pMonster->Position()) + pMonster->m_tSelectorCover.m_fSearchRange;
+	pMonster->m_tSelectorCover.m_fOptEnemyDistance = 15;
+	pMonster->m_tSelectorCover.m_fMinEnemyDistance = m_tEnemy.obj->Position().distance_to(pMonster->Position()) + 3.f;
 	
-	pData->vfChoosePointAndBuildPath(&pData->m_tSelectorCover, 0, false, 0);
+	pMonster->vfChoosePointAndBuildPath(&pMonster->m_tSelectorCover, 0, false, 0);
 
 	// ”становить параметры движени€
-	pData->Motion.m_tParams.SetParams	(eMotionWalkFwd,m_cfWalkSpeed,m_cfWalkRSpeed,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
-	pData->Motion.m_tTurn.Set			(eMotionWalkTurnLeft, eMotionWalkTurnRight,m_cfWalkTurningSpeed,m_cfWalkTurnRSpeed,m_cfWalkMinAngle);
+	pMonster->Motion.m_tParams.SetParams	(eMotionWalkFwd,m_cfWalkSpeed,m_cfWalkRSpeed,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+	pMonster->Motion.m_tTurn.Set			(eMotionWalkTurnLeft, eMotionWalkTurnRight,m_cfWalkTurningSpeed,m_cfWalkTurnRSpeed,m_cfWalkMinAngle);
 
 	SetNextThink(1000);
 }
 
-bool CDetour::CheckCompletion()
+bool CBitingDetour::CheckCompletion()
 {	
 	// если больша€ дистанци€ || враг забыт
+	if (!IsInertia()) return true;
 	return false;
 }
 
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////
+// CBitingPanic class
+///////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+CBitingPanic::CBitingPanic(CAI_Biting *p)
+{
+	pMonster = p;
+	Reset();
+	SetHighPriority();
+}
+
+void CBitingPanic::Reset()
+{
+	inherited::Reset();
+
+	m_tEnemy.obj = 0;
+}
+
+void CBitingPanic::Init()
+{
+	inherited::Init();
+
+	if (!pMonster->GetEnemyFromMem(m_tEnemy,pMonster->Position())) R_ASSERT(false);
+	pMonster->m_tPathType = ePathTypeStraight;
+
+	SetInertia(30000);
+
+	pMonster->m_tSelectorFreeHunting.m_fMaxEnemyDistance = m_tEnemy.position.distance_to(pMonster->Position()) + pMonster->m_tSelectorFreeHunting.m_fSearchRange;
+	pMonster->m_tSelectorFreeHunting.m_fOptEnemyDistance = pMonster->m_tSelectorFreeHunting.m_fMaxEnemyDistance;
+	pMonster->m_tSelectorFreeHunting.m_fMinEnemyDistance = m_tEnemy.position.distance_to(pMonster->Position()) + 3.f;
+
+	// Test
+	Msg("_ Panic Init _");
+
+}
+
+void CBitingPanic::Run()
+{
+	pMonster->vfChoosePointAndBuildPath(&pMonster->m_tSelectorFreeHunting, 0, false, 0);
+
+	pMonster->Motion.m_tParams.SetParams(eMotionRun,m_cfRunAttackSpeed,m_cfRunRSpeed,0,0,MASK_ANIM | MASK_SPEED | MASK_R_SPEED);
+	pMonster->Motion.m_tTurn.Set(eMotionRunTurnLeft,eMotionRunTurnRight, m_cfRunAttackTurnSpeed,m_cfRunAttackTurnRSpeed,m_cfRunAttackMinAngle);
+}
+
+bool CBitingPanic::CheckCompletion()
+{	
+	// если больша€ дистанци€ || враг забыт
+	if (!IsInertia()) return true;
+	return false;
+}
 
 //---------------------------------------------------------------------------------------------------------
 
@@ -637,9 +517,15 @@ bool CDetour::CheckCompletion()
 // CAI_Biting state-specific functions
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-void CAI_Biting::SetState(IState *pS)
+void CAI_Biting::SetState(IState *pS, bool bSkipInertiaCheck)
 {
 	if (CurrentState != pS) {
+		// проверка инерций
+		if (!bSkipInertiaCheck)
+			if (CurrentState->IsInertia()) {
+				if (CurrentState->GetPriority() >= pS->GetPriority()) return;
+			}
+
 		CurrentState->Reset();
 		CurrentState = pS;
 		CurrentState->Activate();
