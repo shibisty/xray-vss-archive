@@ -44,7 +44,7 @@ xr_token2					actions_token		[ ]={
 };
 
 
-EParticleAction* pCreateEAction(PAPI::PActionEnum type)
+EParticleAction* pCreateEActionImpl(PAPI::PActionEnum type)
 {
 	EParticleAction* pa	= 0;
     switch(type){
