@@ -18,7 +18,7 @@ struct STextureParams{
         tfRGBA,
 		tfNVHS,
 		tfNVHU,
-		ForceDWORD	= DWORD(-1)
+		tfForceDWORD	= DWORD(-1)
 	};
 	enum{
         dMIPFilterBox				= 0,
@@ -40,6 +40,7 @@ struct STextureParams{
 		flDitherColor		= (1<<8),
 		flDitherEachMIPLevel= (1<<9),
 		flGreyScale			= (1<<10),
+		flCubeMap			= (1<<11),
 		flImplicitLighted	= (1<<24),
 		flHasAlpha			= (1<<25)
 	};
@@ -55,11 +56,11 @@ struct STextureParams{
     STextureParams	()
 	{
 		ZeroMemory(this,sizeof(STextureParams));
-		flag	|=				flGenerateMipMaps;
-		flag	|=				flDitherColor;
-		mip_filter				= dMIPFilterBox;
-        width					= 0;
-        height					= 0;
+		flag		|=	flGenerateMipMaps;
+		flag		|=	flDitherColor;
+		mip_filter	= 	dMIPFilterBox;
+        width		= 	0;
+        height		= 	0;
 	}
     IC BOOL HasAlpha(){ // исходная текстура содержит альфа канал
     	return flag&flHasAlpha;
@@ -85,6 +86,7 @@ struct STextureParams{
 struct xr_token;
 extern xr_token	tparam_token[];
 extern xr_token	tfmt_token[];
+//extern xr_token	ttype_token[];
 
 //----------------------------------------------------
 #define THM_CURRENT_VERSION				0x0012
