@@ -3,7 +3,7 @@
 //	Created 	: 08.12.2004
 //  Modified 	: 08.12.2004
 //	Author		: Dmitriy Iassenev
-//	Description : Classic othello board do move implementation
+//	Description : Othello classic board do move implementation
 ////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
