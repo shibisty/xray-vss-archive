@@ -39,14 +39,7 @@ struct	ENGINE_API		CPass
 	SMatrixList*		M;
 	SConstantList*		C;
 
-	IC BOOL				equal	(CPass& P)	
-	{
-		if (dwStateBlock != P.dwStateBlock)	return FALSE;
-		if (T != P.T)						return FALSE;
-		if (M != P.M)						return FALSE;
-		if (C != P.C)						return FALSE;
-		return TRUE;
-	}
+	BOOL				equal	(CPass& P);
 };
 
 struct ENGINE_API		ShaderElement
@@ -60,30 +53,14 @@ public:
 		DWORD	bPixelShader:	1;
 	};
 public:
-	ShaderElement	()	{
-		ZeroMemory			(this,sizeof(*this));
-		Flags.iPriority		= 1;
-		Flags.bStrictB2F	= FALSE;
-		Flags.bLighting		= FALSE;
-		Flags.bPixelShader	= FALSE;
-	}
+	ShaderElement	();
 public:
 	DWORD					dwReference;
 	SFlags					Flags;
 	svector<CPass,8>		Passes;
 	
-	IC BOOL					equal	(ShaderElement& S)
-	{
-		if (Flags.iPriority != S.Flags.iPriority)	return FALSE;
-		if (Flags.bStrictB2F != S.Flags.bStrictB2F)	return FALSE;
-		if (Flags.bLighting	!= S.Flags.bLighting)	return FALSE;
-		if (Passes.size() != S.Passes.size())		return FALSE;
-		for (DWORD p=0; p<Passes.size(); p++)
-			if (!Passes[p].equal(S.Passes[p]))		return FALSE;
-			return TRUE;
-	}
-	IC BOOL					equal	(ShaderElement* S)
-	{	return	equal(*S);	}
+	BOOL					equal	(ShaderElement& S);
+	BOOL					equal	(ShaderElement* S);
 };
 
 struct ENGINE_API		Shader 
@@ -99,15 +76,8 @@ public:
 		ShaderElement*		E	[3];
 	};
 	
-	IC BOOL					equal	(Shader& S)
-	{
-		return 
-			lod0->equal(S.lod0) && 
-			lod1->equal(S.lod1) && 
-			lighting->equal(S.lighting);
-	}
-	IC BOOL					equal	(Shader* S)
-	{	return	equal(*S);	}
+	BOOL					equal	(Shader& S);
+	BOOL					equal	(Shader* S);
 };
 
 #endif // !defined(AFX_SHADER_H__9CBD70DD_E147_446B_B4EE_5DA321EB726F__INCLUDED_)

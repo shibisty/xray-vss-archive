@@ -19,3 +19,51 @@ DWORD	SimulatorStates::record	()
 	CHK_DX(HW.pDevice->EndStateBlock(&SB));
 	return SB;
 }
+
+void	SimulatorStates::set_RS	(DWORD a, DWORD b)
+{
+	// Search duplicates
+	for (int t=0; t<int(States.size()); t++)
+	{
+		State& S	= States[t];
+		if ((0==S.type)&&(a==S.v1)) {
+			States.erase(States.begin()+t);
+			break;
+		}
+	}
+
+	// Register
+	State		st;
+	st.set_RS	(a,b);
+	States.push_back(st);
+}
+
+void	SimulatorStates::set_TSS	(DWORD a, DWORD b, DWORD c)
+{
+	// Search duplicates
+	for (int t=0; t<int(States.size()); t++)
+	{
+		State& S	= States[t];
+		if ((1==S.type)&&(a==S.v1)&&(b==S.v2)) {
+			States.erase(States.begin()+t);
+			break;
+		}
+	}
+
+	// Register
+	State		st;
+	st.set_TSS	(a,b,c);
+	States.push_back(st);
+}
+
+BOOL	SimulatorStates::equal	(SimulatorStates& S)
+{
+	if (States.size()!=S.States.size())												return FALSE;
+	if (0!=memcmp(&*States.begin(),&*S.States.begin(),States.size()*sizeof(State))) return FALSE;
+	return TRUE;
+}
+
+void	SimulatorStates::clear	()
+{
+	States.clear();
+}
