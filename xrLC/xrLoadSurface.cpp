@@ -74,7 +74,7 @@ BOOL	Surface_Detect(LPSTR F, LPSTR N)
 #ifdef _EDITOR
 		strconcat(F,Engine.FS.m_Textures.m_Path,N,".",exts[i].c_str());
 #else
-		strconcat(F,"x:\\textures\\",N,".",exts[i].c_str());
+		strconcat(F,"\\\\x-ray\\stalkerdata$\\textures\\",N,".",exts[i].c_str());
 #endif
 		int h = _open(F,O_RDONLY|O_BINARY);
 		if (h>0)	{
