@@ -9,6 +9,7 @@
 #pragma once
 
 #include "..\\..\\CustomMonster.h"
+#include "..\\..\\inventory.h"
 
 class CAI_Idol : public CCustomMonster, public CInventoryOwner 
 {
