@@ -20,9 +20,11 @@ protected:
 	// variable
     Fcolor			LightColor;
 	float			fGradientDensity;
+	float			fGradientValue;
 
 	CPrimitive		P;
 
+	void			SetGradient	(float fMaxRadius, const char* tex_name);
     void			SetSource	(float fRadius, const char* tex_name);
     void			AddFlare	(float fRadius, float fOpacity, float fPosition, const char* tex_name);
 public:
@@ -50,6 +52,7 @@ public:
     // source
     SFlare			m_Source;
     // gradient
+    SFlare			m_Gradient;
     float			m_fGradientDensity;
     Shader*			CreateSourceShader(const char* tex_name);
     Shader*			CreateFlareShader(const char* tex_name);
@@ -62,7 +65,7 @@ public:
 
 	void			OnMove		( );
 	void			Load		( CInifile* pIni, LPSTR section );
-    void __fastcall	Render		( BOOL bSun, BOOL bFlares );
+    void __fastcall	Render		( BOOL bSun, BOOL bFlares, BOOL bGradient );
 	void			Update		( Fvector& sun_dir, Fcolor& color );
 };
 

@@ -93,7 +93,8 @@ void CLensFlare::OnDeviceCreate()
 	P.VB_Create(FVF_FlareVertex, MAX_Flares*4, D3DUSAGE_WRITEONLY|D3DUSAGE_DYNAMIC);
 	P.IB_Create(0, MAX_Flares*2*3, D3DUSAGE_WRITEONLY, Indices);
 	// shaders
-	m_Source.hShader = CreateSourceShader(m_Source.texture);
+	m_Gradient.hShader	= CreateFlareShader(m_Gradient.texture);
+	m_Source.hShader	= CreateSourceShader(m_Source.texture);
     for (FlareIt it=m_Flares.begin(); it!=m_Flares.end(); it++) it->hShader = CreateFlareShader(it->texture);
 }
 
@@ -102,7 +103,8 @@ void CLensFlare::OnDeviceDestroy()
 	P.IB_Destroy();
 	P.VB_Destroy();
 	// shaders
-	if (m_Source.hShader) Device.Shader.Delete(m_Source.hShader);
+	if (m_Gradient.hShader) Device.Shader.Delete(m_Gradient.hShader);
+	if (m_Source.hShader)	Device.Shader.Delete(m_Source.hShader);
     for (FlareIt it=m_Flares.begin(); it!=m_Flares.end(); it++) if (it->hShader) Device.Shader.Delete(it->hShader);
 }
 
@@ -121,6 +123,13 @@ void CLensFlare::SetSource(float fRadius, const char* tex_name)
 	m_Source.fRadius	= fRadius;
 	m_Source.hShader	= CreateSourceShader(tex_name);
     strcpy(m_Source.texture,tex_name);
+}
+
+void CLensFlare::SetGradient(float fMaxRadius, const char* tex_name)
+{
+	m_Gradient.fRadius	= fMaxRadius;
+	m_Gradient.hShader	= CreateFlareShader(tex_name);
+    strcpy(m_Gradient.texture,tex_name);
 }
 
 void CLensFlare::AddFlare(float fRadius, float fOpacity, float fPosition, const char* tex_name)
@@ -161,8 +170,12 @@ void CLensFlare::Load( CInifile* pIni, LPSTR section )
 		}
 	}
 	m_Flags.bGradient = pIni->ReadTOKEN( section, "gradient", BOOL_token );
-	if (m_Flags.bGradient)
+	if (m_Flags.bGradient){
 		fGradientDensity = pIni->ReadFLOAT( section, "gradient_density");
+		T = pIni->ReadSTRING ( section,"source_texture" );
+		r = pIni->ReadFLOAT	 ( section,"source_radius" );
+		SetGradient(r*100.f,T);
+	}
 	bInit			= false;
 }
 
@@ -251,18 +264,18 @@ void CLensFlare::OnMove()
 		
 		if (fabsf(scr_pos.x) > sun_blend)	kx = ((sun_max - (float)fabsf(scr_pos.x))) / (sun_max - sun_blend);
 		if (fabsf(scr_pos.y) > sun_blend)	ky = ((sun_max - (float)fabsf(scr_pos.y))) / (sun_max - sun_blend);
-		float    cl			= kx * ky * fGradientDensity * 0.3f * fBlend;
+		fGradientValue		= kx * ky * fGradientDensity * 0.3f * fBlend;
 		
 		if (!((fabsf(scr_pos.x) > sun_max) || (fabsf(scr_pos.y) > sun_max)))
 #ifdef _LEVEL_EDITOR
-			UI.SetGradient(cl);
+			UI.SetGradient(fGradientValue);
 #else
-			pCreator->Environment.SetGradient(cl);
+			pCreator->Environment.SetGradient(fGradientValue);
 #endif
 	}
 }
 
-void CLensFlare::Render(BOOL bSun, BOOL bFlares)
+void CLensFlare::Render(BOOL bSun, BOOL bFlares, BOOL bGradient)
 {
 	VERIFY(bInit);
 	if (!bRender) return;
@@ -279,40 +292,56 @@ void CLensFlare::Render(BOOL bSun, BOOL bFlares)
 	
 	float 	fDistance	= FAR_DIST*0.75f;
 	
-	if (m_Flags.bSource){
+	if (m_Flags.bSource&&bSun){
 		vecSx.mul(vecX, m_Source.fRadius*fDistance);
 		vecSy.mul(vecY, m_Source.fRadius*fDistance);
-		
+
 		color.set		( dwLight );
-		
-		if (bSun){
+
+		DWORD c = color.get();
+		pv->set(vecLight.x+vecSx.x-vecSy.x, vecLight.y+vecSx.y-vecSy.y, vecLight.z+vecSx.z-vecSy.z, c, 1, 1); pv++;
+		pv->set(vecLight.x+vecSx.x+vecSy.x, vecLight.y+vecSx.y+vecSy.y, vecLight.z+vecSx.z+vecSy.z, c, 0, 1); pv++;
+		pv->set(vecLight.x-vecSx.x+vecSy.x, vecLight.y-vecSx.y+vecSy.y, vecLight.z-vecSx.z+vecSy.z, c, 0, 0); pv++;
+		pv->set(vecLight.x-vecSx.x-vecSy.x, vecLight.y-vecSx.y-vecSy.y, vecLight.z-vecSx.z-vecSy.z, c, 1, 0); pv++;
+		rlist.push_back(&m_Source);
+	}
+	
+	if (fBlend>=EPS_L){
+		if(bFlares&&m_Flags.bFlare){
+			vecDx.normalize(vecAxis);
+			vecDy.crossproduct(vecDx, vecDir);
+			for (FlareIt it=m_Flares.begin(); it!=m_Flares.end(); it++){
+				SFlare&	F		= *it;
+				vec.mul(vecAxis, F.fPosition);
+				vec.add(vecCenter);
+				vecSx.mul(vecDx, F.fRadius*fDistance);
+				vecSy.mul(vecDy, F.fRadius*fDistance);
+				float    cl		= F.fOpacity * fBlend;
+				color.set		( dwLight );
+				color.mul_rgb	( cl );
+				DWORD c=color.get();
+				pv->set(vec.x+vecSx.x-vecSy.x, vec.y+vecSx.y-vecSy.y, vec.z+vecSx.z-vecSy.z, c, 1, 1); pv++;
+				pv->set(vec.x+vecSx.x+vecSy.x, vec.y+vecSx.y+vecSy.y, vec.z+vecSx.z+vecSy.z, c, 0, 1); pv++;
+				pv->set(vec.x-vecSx.x+vecSy.x, vec.y-vecSx.y+vecSy.y, vec.z-vecSx.z+vecSy.z, c, 0, 0); pv++;
+				pv->set(vec.x-vecSx.x-vecSy.x, vec.y-vecSx.y-vecSy.y, vec.z-vecSx.z-vecSy.z, c, 1, 0); pv++;
+				rlist.push_back(it);
+			}
+		}
+
+		// gradient
+		if (bGradient&&m_Flags.bGradient&&(fGradientValue>=EPS_L)){
+			vecSx.mul(vecX, m_Gradient.fRadius*fGradientValue*fDistance);
+			vecSy.mul(vecY, m_Gradient.fRadius*fGradientValue*fDistance);
+
+			color.set		( dwLight );
+			color.mul_rgba	( fGradientValue );
+
 			DWORD c = color.get();
 			pv->set(vecLight.x+vecSx.x-vecSy.x, vecLight.y+vecSx.y-vecSy.y, vecLight.z+vecSx.z-vecSy.z, c, 1, 1); pv++;
 			pv->set(vecLight.x+vecSx.x+vecSy.x, vecLight.y+vecSx.y+vecSy.y, vecLight.z+vecSx.z+vecSy.z, c, 0, 1); pv++;
 			pv->set(vecLight.x-vecSx.x+vecSy.x, vecLight.y-vecSx.y+vecSy.y, vecLight.z-vecSx.z+vecSy.z, c, 0, 0); pv++;
 			pv->set(vecLight.x-vecSx.x-vecSy.x, vecLight.y-vecSx.y-vecSy.y, vecLight.z-vecSx.z-vecSy.z, c, 1, 0); pv++;
-			rlist.push_back(&m_Source);
-		}
-	}
-	
-	if ((fBlend>=EPS_L)&&bFlares&&m_Flags.bFlare){
-		vecDx.normalize(vecAxis);
-		vecDy.crossproduct(vecDx, vecDir);
-		for (FlareIt it=m_Flares.begin(); it!=m_Flares.end(); it++){
-			SFlare&	F		= *it;
-			vec.mul(vecAxis, F.fPosition);
-			vec.add(vecCenter);
-			vecSx.mul(vecDx, F.fRadius*fDistance);
-			vecSy.mul(vecDy, F.fRadius*fDistance);
-			float    cl		= F.fOpacity * fBlend;
-			color.set		( dwLight );
-			color.mul_rgb	( cl );
-			DWORD c=color.get();
-			pv->set(vec.x+vecSx.x-vecSy.x, vec.y+vecSx.y-vecSy.y, vec.z+vecSx.z-vecSy.z, c, 1, 1); pv++;
-			pv->set(vec.x+vecSx.x+vecSy.x, vec.y+vecSx.y+vecSy.y, vec.z+vecSx.z+vecSy.z, c, 0, 1); pv++;
-			pv->set(vec.x-vecSx.x+vecSy.x, vec.y-vecSx.y+vecSy.y, vec.z-vecSx.z+vecSy.z, c, 0, 0); pv++;
-			pv->set(vec.x-vecSx.x-vecSy.x, vec.y-vecSx.y-vecSy.y, vec.z-vecSx.z-vecSy.z, c, 1, 0); pv++;
-			rlist.push_back(it);
+			rlist.push_back(&m_Gradient);
 		}
 	}
 	
