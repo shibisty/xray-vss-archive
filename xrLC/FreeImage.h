@@ -42,8 +42,7 @@
 #define DLL_CALLCONV
 #else
 #define WIN32_LEAN_AND_MEAN
-//#define DLL_CALLCONV __stdcall
-#define DLL_CALLCONV __cdecl
+#define DLL_CALLCONV __stdcall
 #ifdef FREEIMAGE_EXPORTS
 #define FI_DLL_API __declspec(dllexport)
 #else
