@@ -1,8 +1,6 @@
-// Stats.cpp: implementation of the CStats class.
-//
-//////////////////////////////////////////////////////////////////////
-
 #include "stdafx.h"
+#pragma hdrstop
+
 #include "Stats.h"
 #include "hw.h"
 #include "x_ray.h"
