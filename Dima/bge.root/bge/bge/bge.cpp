@@ -7,11 +7,9 @@
 ////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
-#include "cpu.h"
-#include "fpu.h"
+#include "hardware.h"
 
 void main(char *argc, char *argv[])
 {
-	CPU::init	();
-	FPU::init	();
+	Hardware::detect();
 }
