@@ -121,12 +121,28 @@ void __fastcall TfrmShaderProperties::AddConstant(TElTreeItem* parent, LPSTR nam
     AddItem(parent,BPID_WAVE,	"A",				(LPDWORD)&C->_A);
 }
 
-LPCSTR GetToken(xr_token* token_list, int id){
+LPCSTR GetToken2(xr_token* token_list, int id)
+{
 	for(int i=0; token_list[i].name; i++)
     	if (token_list[i].id==id) return token_list[i].name;
     return 0;
 }
 
+
+BP_TOKEN::Item& GetTokenItem(BP_TOKEN* p, int idx)
+{
+    R_ASSERT(p&&(idx>=0)&&(idx<p->Count));
+    return *(BP_TOKEN::Item*)(LPBYTE(p) + sizeof(BP_TOKEN)+sizeof(BP_TOKEN::Item)*idx);
+}
+
+LPCSTR GetToken(BP_TOKEN* p, int id)
+{
+	for(int i=0; p->Count; i++){
+		BP_TOKEN::Item& I = GetTokenItem(p,i);
+    	if (I.ID==id) return I.str;
+    }
+    return 0;
+}
 
 TElTreeItem* __fastcall TfrmShaderProperties::AddItem(TElTreeItem* parent, DWORD type, LPCSTR key, LPDWORD value, LPDWORD param){
 	TElTreeItem* TI     = tvProperties->Items->AddChildObject(parent,key,(TObject*)value);
@@ -140,7 +156,7 @@ TElTreeItem* __fastcall TfrmShaderProperties::AddItem(TElTreeItem* parent, DWORD
     case BPID_WAVE:		CS->CellType = sftUndef;	TI->ColumnText->Add ("[Wave]");	CS->Style = ElhsOwnerDraw; break;
     case BPID_BOOL2:	CS->CellType = sftUndef;	TI->ColumnText->Add (BOOLString[*value]);	CS->Style = ElhsOwnerDraw; break;
     case BPID_FLAG:		CS->CellType = sftUndef;	TI->ColumnText->AddObject (BOOLString[!!((*value)&(DWORD)param)],(TObject*)param);	CS->Style = ElhsOwnerDraw; break;
-    case BPID_TOKEN2:	CS->CellType = sftUndef;	TI->ColumnText->AddObject (GetToken((xr_token*)param,*value),(TObject*)param);	CS->Style = ElhsOwnerDraw; break;
+    case BPID_TOKEN2:	CS->CellType = sftUndef;	TI->ColumnText->AddObject (GetToken2((xr_token*)param,*value),(TObject*)param);	CS->Style = ElhsOwnerDraw; break;
     case BPID_MARKER:	CS->CellType = sftUndef;	break;
     case BPID_MATRIX:
     	CS->CellType = sftUndef;
@@ -159,7 +175,7 @@ TElTreeItem* __fastcall TfrmShaderProperties::AddItem(TElTreeItem* parent, DWORD
     case BPID_FLOAT:	CS->CellType = sftFloating; TI->ColumnText->Add	(AnsiString(double(iFloor(double(((BP_Float*)value)->value)*10000))/10000)); break;
     case BPID_FLOAT2:	CS->CellType = sftFloating; TI->ColumnText->Add	(AnsiString(double(iFloor(double(*(float*)value)*10000))/10000));  break;
     case BPID_BOOL: 	CS->CellType = sftUndef;    TI->ColumnText->Add	(BOOLString[((BP_BOOL*)value)->value]); CS->Style = ElhsOwnerDraw; break;
-//    case BPID_TOKEN:{	CS->CellType = sftUndef;	BP_TOKEN* T = (BP_TOKEN*)value; TI->ColumnText->Add	(T->elements[T->IDselected]); CS->Style = ElhsOwnerDraw; }break;
+    case BPID_TOKEN:	CS->CellType = sftUndef; 	TI->ColumnText->Add	(GetToken((BP_TOKEN*)value,((BP_TOKEN*)value)->IDselected));	break;
 	default: THROW2("BPID_????");
     }
     return TI;
@@ -302,7 +318,7 @@ void __fastcall TfrmShaderProperties::tvPropertiesMouseDown(TObject *Sender,
             BP_TOKEN* tokens = (BP_TOKEN*)item->Data;
             for (DWORD i=0; i<tokens->Count; i++){
                 TMenuItem* mi = new TMenuItem(0);
-//                mi->Caption = tokens->elements[i];
+                mi->Caption = GetTokenItem(tokens,i).str;
                 mi->OnClick = PMItemClick;
                 pmEnum->Items->Add(mi);
             }
@@ -387,13 +403,14 @@ void __fastcall TfrmShaderProperties::PMItemClick(TObject *Sender)
 				SHTools.Modified();
             }
         }break;
-		case BPID_TOKEN:
-        	if (((BP_TOKEN*)item->Data)->IDselected != mi->MenuIndex){
-	            item->ColumnText->Strings[0] 		= mi->Caption;
-    	        ((BP_TOKEN*)item->Data)->IDselected = mi->MenuIndex;
+		case BPID_TOKEN:{
+        	BP_TOKEN* token_list			= (BP_TOKEN*)item->Data;
+        	if (token_list->IDselected != GetTokenItem(token_list,mi->MenuIndex).ID){
+	            item->ColumnText->Strings[0]= mi->Caption;
+    	        token_list->IDselected 		= GetTokenItem(token_list,mi->MenuIndex).ID;
 				SHTools.Modified();
             }
-        break;
+        }break;
 		case BPID_TOKEN2:{
             xr_token* token_list 	   		= (xr_token*)item->ColumnText->Objects[0];
             if ((DWORD)(item->Data)	!= token_list[mi->MenuIndex].id){
@@ -488,13 +505,14 @@ void __fastcall TfrmShaderProperties::InitProperties(){
                     data.RstringZ(key);
                     switch(type){
                     case BPID_MARKER:	break;
-                    case BPID_TOKEN: 	break;
+                    case BPID_TOKEN: 	sz=sizeof(BP_TOKEN)+sizeof(BP_TOKEN::Item)*(((BP_TOKEN*)data.Pointer())->Count); break;
                     case BPID_MATRIX:	sz=sizeof(string64);	break;
                     case BPID_CONSTANT:	sz=sizeof(string64); 	break;
                     case BPID_TEXTURE: 	sz=sizeof(string64); 	break;
                     case BPID_INTEGER: 	sz=sizeof(BP_Integer);	break;
                     case BPID_FLOAT: 	sz=sizeof(BP_Float); 	break;
                     case BPID_BOOL: 	sz=sizeof(BP_BOOL); 	break;
+			        default: THROW2("BPID_????");
                     }
                     if (type==BPID_MARKER) marker_node = 0;
                     node = form->AddItem(marker_node,type,key,(LPDWORD)data.Pointer());
