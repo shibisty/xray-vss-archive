@@ -1,30 +1,51 @@
 #include "stdafx.h"
 #include "ai_bloodsucker_effector.h" 
 
-CBloodsuckerEffector::CBloodsuckerEffector(float time) 
-					 : CEffector(cefHit, time, FALSE)
+CBloodsuckerEffector::CBloodsuckerEffector(float time, float amp, float periods, float power) 
+					 : CEffector(EEffectorType(BLOODSUCKER_EFFECTOR_TYPE_ID), time, FALSE)
 {
-	total = time;
+	total			= time;
+	
+	max_amp			= amp * power;
+	period_number	= periods;
+	this->power		= power;
 }
 
 BOOL CBloodsuckerEffector::Process(Fvector &p, Fvector &d, Fvector &n, float& fFov, float& fFar, float& fAspect)
 {
-	float start_fov = PI_DIV_2;
-	float max_fov = 5 * PI_DIV_6;
+	fLifeTime -= Device.fTimeDelta; if(fLifeTime<0) return FALSE;
 
-	float factor;
+	// процент оставшегося времени
+	float time_left_perc = fLifeTime / total;
 	
-//	if ()
+	// Инициализация
+	Fmatrix	Mdef;
+	Mdef.identity		();
+	Mdef.j.set			(n);
+	Mdef.k.set			(d);
+	Mdef.i.crossproduct	(n,d);
+	Mdef.c.set			(p);
 
+	float period_all	= period_number * PI_MUL_2;		// макс. значение цикла
+	float k				= 1 - time_left_perc + EPS_L + (1 - power);
+	float cur_amp		= max_amp * (PI / 180) / (10 * k * k);
 
-	fFov = start_fov + (max_fov - start_fov) * factor;
+	Fvector dangle; 
+	dangle.x = cur_amp		* _sin(period_all	* (1.0f - time_left_perc));
+	dangle.y = cur_amp		* _cos(period_all/2 * (1.0f - time_left_perc));
+	dangle.z = cur_amp/4	* _sin(period_all/4	* (1.0f - time_left_perc));
 	
-	//	(max_fov - cur_fov) * (total - fLifeTime) / total;
 	
+	// Установить углы смещения
+	Fmatrix		R;
+	R.setHPB	(dangle.x,dangle.y,dangle.z);
 	
-	//fFov = cur_fov + delta_fov;
-	
+	Fmatrix		mR;
+	mR.mul		(Mdef,R);
 
+	d.set		(mR.k);
+	n.set		(mR.j);
+	
 	return TRUE;
 }
 
