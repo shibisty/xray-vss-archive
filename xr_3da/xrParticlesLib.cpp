@@ -16,16 +16,16 @@ void psLibrary_Sort(PS::PSVec &LIB)
 
 BOOL psLibrary_Load(const char *Name, PS::PSVec &LIB)
 {
-	LIB.clear();
-    CCompressedStream F(Name,PS_LIB_SIGN);
+	LIB.clear			();
+    CCompressedStream F	(Name,PS_LIB_SIGN);
     WORD version = F.Rword();
     if (version!=PARTICLESYSTEM_VERSION) return false;
     DWORD count = F.Rdword();
     if (count){
-        LIB.resize(count);
-        F.Read(LIB.begin(), count*sizeof(PS::SDef));
+        LIB.resize		(count);
+        F.Read			(LIB.begin(), count*sizeof(PS::SDef));
     }
-    psLibrary_Sort(LIB);
+    psLibrary_Sort		(LIB);
     return true;
 }
 
