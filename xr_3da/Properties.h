@@ -7,7 +7,7 @@
 // Parameter/Property specifications
 
 // *** FORMAT ***
-// DWORD	type
+// u32	type
 // stringZ	name
 // []		data
 
@@ -25,7 +25,7 @@ enum	xrProperties
 	xrPID_OBJECT,		// really only name(stringZ) is written into stream
 	xrPID_STRING,		// really only name(stringZ) is written into stream
 	xrPID_MARKER_TEMPLATE,
-	xrPID_FORCEDWORD=DWORD(-1)
+	xrPID_FORCEDWORD=u32(-1)
 };
 
 struct	xrP_Integer
@@ -55,12 +55,12 @@ struct	xrP_BOOL
 struct	xrP_TOKEN
 {
 	struct Item {
-		DWORD		ID;
+		u32		ID;
 		string64	str;
 	};
 
-	DWORD				IDselected;
-	DWORD				Count;
+	u32				IDselected;
+	u32				Count;
 	
 	//--- elements:		(ID,string64)
 
@@ -70,7 +70,7 @@ struct	xrP_TOKEN
 struct	xrP_CLSID
 {
 	CLASS_ID			Selected;
-	DWORD				Count;
+	u32				Count;
 	//--- elements:		(...)
 
 	xrP_CLSID()	: Selected(0), Count(0)			{}
@@ -78,8 +78,8 @@ struct	xrP_CLSID
 
 struct	xrP_Template
 {
-	DWORD				Type;
-	DWORD				Limit;
+	u32				Type;
+	u32				Limit;
 };
 
 // Base class
@@ -96,7 +96,7 @@ public:
 };
 
 // Writers
-IC void		xrPWRITE		(CFS_Base& FS, DWORD ID, LPCSTR name, LPCVOID data, DWORD size )
+IC void		xrPWRITE		(CFS_Base& FS, u32 ID, LPCSTR name, LPCVOID data, u32 size )
 {
 	FS.Wdword	(ID);
 	FS.WstringZ	(name);
@@ -113,9 +113,9 @@ IC void		xrPWRITE_MARKER	(CFS_Base& FS, LPCSTR name)
 }
 
 // Readers
-IC DWORD	xrPREAD			(CStream& FS)
+IC u32	xrPREAD			(CStream& FS)
 {
-	DWORD T		= FS.Rdword();
+	u32 T		= FS.Rdword();
 	FS.SkipStringZ	();
 	return		T;
 }
@@ -135,13 +135,13 @@ IC void		xrPREAD_MARKER	(CStream& FS)
 }
 
 //template <class T>
-//IC void		xrPWRITE_PROP	(CFS_Base& FS, LPCSTR name, DWORD ID, T& data)
+//IC void		xrPWRITE_PROP	(CFS_Base& FS, LPCSTR name, u32 ID, T& data)
 //{
 //	xrPWRITE	(FS,ID,name,&data,sizeof(data));
 //}
 
 //template <class T>
-//IC void		xrPREAD_PROP	(CStream& FS, DWORD ID, T& data)
+//IC void		xrPREAD_PROP	(CStream& FS, u32 ID, T& data)
 //{
 //	R_ASSERT(ID==xrPREAD(FS)); FS.Read(&data,sizeof(data));
 //	switch (ID)

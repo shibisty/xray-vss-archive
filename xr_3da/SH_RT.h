@@ -11,13 +11,13 @@ public:
 	IDirect3DSurface8*	pRT;
 	CTexture*			pTexture;
 	
-	DWORD				dwReference;
-	DWORD				dwWidth;
-	DWORD				dwHeight;
+	u32				dwReference;
+	u32				dwWidth;
+	u32				dwHeight;
 
 	CRT					(){	ZeroMemory(this,sizeof(CRT));}
 
-	void				Create	(LPCSTR Name, DWORD w, DWORD h);
+	void				Create	(LPCSTR Name, u32 w, u32 h);
 	void				Destroy	();
 	IC BOOL				Valid	()	{ return 0!=pTexture; }
 };

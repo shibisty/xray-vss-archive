@@ -6,10 +6,10 @@
 
 class ENGINE_API CSimulatorTSS
 {
-	DWORD	cache		[8][30];
+	u32	cache		[8][30];
 public:
 	IC void	Invalidate	()	{ memset(cache,0xff,sizeof(cache)); }
-	IC void Set			(SimulatorStates& container, DWORD S, DWORD N, DWORD V) 
+	IC void Set			(SimulatorStates& container, u32 S, u32 N, u32 V) 
 	{
 		R_ASSERT(S<8 && N<30);
 		if (cache[S][N] != V) 
@@ -18,7 +18,7 @@ public:
 			container.set_TSS(S,N,V);
 		}
 	}
-	IC void SetColor	(SimulatorStates& container, DWORD S, DWORD A1, DWORD OP, DWORD A2)
+	IC void SetColor	(SimulatorStates& container, u32 S, u32 A1, u32 OP, u32 A2)
 	{
 		Set(container,S,D3DTSS_COLOROP,	OP);
 		switch (OP)
@@ -37,12 +37,12 @@ public:
 			break;
 		}
 	}
-	IC void SetColor3	(SimulatorStates& container, DWORD S, DWORD A1, DWORD OP, DWORD A2, DWORD A3)
+	IC void SetColor3	(SimulatorStates& container, u32 S, u32 A1, u32 OP, u32 A2, u32 A3)
 	{
 		SetColor		(container,S,A1,OP,A2);
 		Set				(container,S,D3DTSS_COLORARG0,A3);
 	}
-	IC void SetAlpha	(SimulatorStates& container, DWORD S, DWORD A1, DWORD OP, DWORD A2)
+	IC void SetAlpha	(SimulatorStates& container, u32 S, u32 A1, u32 OP, u32 A2)
 	{
 		Set(container,S,D3DTSS_ALPHAOP,	OP);
 		switch (OP)
@@ -61,7 +61,7 @@ public:
 			break;
 		}
 	}
-	IC void SetAlpha3	(SimulatorStates& container, DWORD S, DWORD A1, DWORD OP, DWORD A2, DWORD A3)
+	IC void SetAlpha3	(SimulatorStates& container, u32 S, u32 A1, u32 OP, u32 A2, u32 A3)
 	{
 		SetAlpha		(container,S,A1,OP,A2);
 		Set				(container,S,D3DTSS_ALPHAARG0,A3);
@@ -70,10 +70,10 @@ public:
 
 class ENGINE_API CSimulatorRS
 {
-	DWORD	cache		[256];
+	u32	cache		[256];
 public:
 	IC void	Invalidate	()	{ memset(cache,0xff,sizeof(cache)); }
-	IC void Set			(SimulatorStates& container, DWORD N, DWORD V)	
+	IC void Set			(SimulatorStates& container, u32 N, u32 V)	
 	{
 		R_ASSERT(N<256);
 		if (cache[N] != V)
@@ -93,12 +93,12 @@ public:
 public:
 						CSimulator	()							{ Invalidate(); }
 	IC void				Invalidate	()							{ TSS.Invalidate(); RS.Invalidate(); container.clear(); }
-	IC void				SetTSS		(DWORD S, DWORD N, DWORD V) { TSS.Set(container,S,N,V);	}
-	IC void				SetColor	(DWORD S, DWORD a, DWORD b, DWORD c)			{TSS.SetColor(container,S,a,b,c);}
-	IC void				SetColor3	(DWORD S, DWORD a, DWORD b, DWORD c, DWORD d)	{TSS.SetColor3(container,S,a,b,c,d);}
-	IC void				SetAlpha	(DWORD S, DWORD a, DWORD b, DWORD c)			{TSS.SetAlpha(container,S,a,b,c);}
-	IC void				SetAlpha3	(DWORD S, DWORD a, DWORD b, DWORD c, DWORD d)	{TSS.SetAlpha3(container,S,a,b,c,d);}
-	IC void				SetRS		(DWORD N, DWORD V)			{ RS.Set(container,N,V);	}
+	IC void				SetTSS		(u32 S, u32 N, u32 V) { TSS.Set(container,S,N,V);	}
+	IC void				SetColor	(u32 S, u32 a, u32 b, u32 c)			{TSS.SetColor(container,S,a,b,c);}
+	IC void				SetColor3	(u32 S, u32 a, u32 b, u32 c, u32 d)	{TSS.SetColor3(container,S,a,b,c,d);}
+	IC void				SetAlpha	(u32 S, u32 a, u32 b, u32 c)			{TSS.SetAlpha(container,S,a,b,c);}
+	IC void				SetAlpha3	(u32 S, u32 a, u32 b, u32 c, u32 d)	{TSS.SetAlpha3(container,S,a,b,c,d);}
+	IC void				SetRS		(u32 N, u32 V)			{ RS.Set(container,N,V);	}
 	IC SimulatorStates&	GetContainer()							{ return container; }
 };
 

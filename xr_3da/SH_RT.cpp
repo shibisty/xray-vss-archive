@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #pragma hdrstop
 
-void CRT::Create	(LPCSTR Name, DWORD w, DWORD h)
+void CRT::Create	(LPCSTR Name, u32 w, u32 h)
 {
 	R_ASSERT	(HW.pDevice && Name && Name[0] && w && h);
 	HRESULT		_hr;

@@ -5,7 +5,7 @@
 #include "ParticleSystem.h"
 
 void				psLibrary_Sort			(PS::PSVec &LIB);
-DWORD				psLibrary_GetCount		(const char* Name);
+u32				psLibrary_GetCount		(const char* Name);
 BOOL				psLibrary_Load			(const char* Name, PS::PSVec &LIB);
 void				psLibrary_Save			(const char* Name, PS::PSVec &LIB);
 PS::SDef* 			psLibrary_FindUnsorted	(const char* Name, PS::PSVec &LIB);

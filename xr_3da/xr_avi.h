@@ -5,7 +5,7 @@
 class ENGINE_API		CAviPlayerCustom
 {
 public:
-	DWORD				dwBufferSize;
+	u32				dwBufferSize;
 	void				*pBuffer;
 
 	PAVISTREAM			aviStream;
@@ -14,19 +14,19 @@ public:
 	BITMAPINFOHEADER	aviInFormat;
 
 	float				fRate;
-	DWORD				dwFrameTotal;
-	DWORD				dwFrameCurrent;
+	u32				dwFrameTotal;
+	u32				dwFrameCurrent;
 
-	DWORD				dwWidth,dwHeight;
+	u32				dwWidth,dwHeight;
 
-	DWORD				CalcFrame()
+	u32				CalcFrame()
 	{	return iFloor(Device.fTimeGlobal*fRate)%dwFrameTotal; }
 public:
 						CAviPlayerCustom	( );
 						~CAviPlayerCustom	( );
 
 	BOOL				Load				( char* fn     );
-	BOOL				DecompressFrame		( DWORD* pDest );
+	BOOL				DecompressFrame		( u32* pDest );
 
 	IC BOOL				NeedUpdate			() { return CalcFrame()!=dwFrameCurrent; }
 };

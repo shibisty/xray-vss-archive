@@ -13,11 +13,11 @@ public:
 	enum { modeProgrammable=0, modeWaveForm	};
 public:
 	Fcolor			const_float;
-	DWORD			const_dword;
+	u32			const_dword;
 
-	DWORD			dwReference;
-	DWORD			dwFrame;
-	DWORD			dwMode;
+	u32			dwReference;
+	u32			dwFrame;
+	u32			dwMode;
 	WaveForm		_R;
 	WaveForm		_G;
 	WaveForm		_B;
@@ -34,7 +34,7 @@ public:
 		const_float.set	(c);
 		const_dword		= const_float.get();
 	}
-	IC void			set_dword	(DWORD c)
+	IC void			set_dword	(u32 c)
 	{
 		const_float.set(c);
 		const_dword		= c;
