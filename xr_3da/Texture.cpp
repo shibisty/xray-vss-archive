@@ -391,11 +391,22 @@ ENGINE_API void	TUSelectFMT_LM(D3DFORMAT *fmt)
 	}
 }
 
-IC DWORD GetPowerOf2Plus1(DWORD v)
+IC DWORD GetPowerOf2Plus1	(DWORD v)
 {
         DWORD cnt=0;
         while (v) {v>>=1; cnt++; };
         return cnt;
+}
+IC void	Reduce				(int& w, int& h, int& l, int& skip)
+{
+	while ((l>1) && skip)
+	{
+		w /= 2;
+		h /= 2;
+		l -= 1;
+
+		skip--;
+	}
 }
 
 ENGINE_API IDirect3DTexture8*	TWLoader2D(
@@ -441,34 +452,67 @@ ENGINE_API IDirect3DTexture8*	TWLoader2D(
  	return 0;
 
 _DDS:
-	Log("* FS: Texture: ",fn);
 	{
-		D3DXIMAGE_INFO IMG;
-		
-		CStream* S	= Engine.FS.Open	(fn);
-		R_ASSERT	(S);
-		R_CHK(D3DXGetImageInfoFromFileInMemory	(S->Pointer(),S->Length(),&IMG));
-		R_CHK(D3DXCreateTextureFromFileInMemoryEx(
+		Log						("* FS: Texture: ",fn);
+
+		// Load and get header
+		D3DXIMAGE_INFO			IMG;
+		CStream* S				= Engine.FS.Open	(fn);
+		R_ASSERT				(S);
+		R_CHK					(D3DXGetImageInfoFromFileInMemory	(S->Pointer(),S->Length(),&IMG));
+
+		// Load   SYS-MEM-surface, bound to device restrictions
+		IDirect3DTexture8*		T_sysmem;
+		R_CHK(D3DXCreateTextureFromFileInMemoryEx( 
 			HW.pDevice,
 			S->Pointer(),S->Length(),
 			D3DX_DEFAULT,D3DX_DEFAULT,
-			IMG.MipLevels,
-			0,
-			D3DFMT_UNKNOWN,
-			D3DPOOL_MANAGED,
+			IMG.MipLevels,0,
+			IMG.Format,
+			D3DPOOL_SYSTEMMEM,
 			D3DX_DEFAULT,
 			D3DX_DEFAULT,
-			0,
-			&IMG,
-			0,
-			&pTexture
+			0,&IMG,0,
+			&T_sysmem
 			));
-		
+		Engine.FS.Close			(S);
+
+		// Calculate levels & dimensions
+		D3DSURFACE_DESC			T_sysmem_desc0;
+		R_CHK					(T_sysmem->GetLevelDesc	(0,&desc));
+		int levels_2_skip		= psTextureLOD;
+		int levels_exist		= T_sysmem_desc0.MipLevels;
+		int top_width			= T_sysmem_desc0.Width;
+		int top_height			= T_sysmem_desc0.Height;
+		D3DFORMAT F				= T_sysmem_desc0.Format;
+		Reduce					(top_width,top_height,levels_exist,levels_2_skip);
+
+		// Create HW-surface
+		R_CHK(D3DXCreateTexture(
+			HW.pDevice,
+			top_width,top_height,
+			levels_exist,0,F,
+			D3DPOOL_MANAGED,&pTexture
+			));
+
+		// Skip 
+		int		start			= -1;
+		for (int level=0; level<T_sysmem->GetLevelCount(); level++)
+		{
+			D3DSURFACE_DESC	desc;
+			R_CHK			(T_sysmem->GetLevelDesc	(level,&desc));
+			if				((desc.Width==top_width) && (desc.Height==top_height))
+				start		= level;
+		}
+		R_ASSERT				(start>=0);
+
+		// Copy surfaces
+
+		// Destroy temporary
 		dwWidth		= IMG.Width;
 		dwHeight	= IMG.Height;
 		fmt			= IMG.Format;
 
-		Engine.FS.Close(S);
 
 		return		pTexture;
 	}
