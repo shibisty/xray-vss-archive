@@ -9,7 +9,7 @@ public:
 	struct		caps_Geometry
 	{
 		DWORD	dwVersion	: 8;
-		DWORD	dwRegisters	: 8;
+		DWORD	dwRegisters	: 16;
 		DWORD	bSoftware	: 1;
 		DWORD	bPointSprites:1;
 		DWORD	bMPS		: 1;		// matrix-palette-skinning
@@ -18,6 +18,7 @@ public:
 	struct		caps_Texturing
 	{
 		DWORD	dwVersion	: 8;		// pixel shader version
+		DWORD	dwRegisters	: 16;
 		DWORD	dwStages	: 8;		// number of tex-stages
 		DWORD	bNonPow2	: 1;
 		DWORD	bCubemap	: 1;
