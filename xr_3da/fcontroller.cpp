@@ -25,9 +25,9 @@ void	CController::iGetLastMouseDelta			(Ipoint& p)
 void CController::OnInputDeactivate			(void)
 {
 	int i;
-	for (i = 0; i < COUNT_KB_BUTTONS; i++ )
+	for (i = 0; i < CInput::COUNT_KB_BUTTONS; i++ )
 		OnKeyboardRelease( i );
-	for (i = 0; i < COUNT_MOUSE_BUTTONS; i++ )
+	for (i = 0; i < CInput::COUNT_MOUSE_BUTTONS; i++ )
 		OnMouseRelease( i );
 	OnMouseStop	( DIMOFS_X, 0 );
 	OnMouseStop	( DIMOFS_Y, 0 );
