@@ -52,12 +52,11 @@ void	CPrimitive::IB_SetBase	(DWORD dwBaseVert)
 {
 	dwBaseVertex=dwBaseVert;
 }
-void	CPrimitive::IB_Attach	(DWORD dwBaseVert, IDirect3DIndexBuffer8* IB)
+void	CPrimitive::IB_Attach	(IDirect3DIndexBuffer8* IB)
 {
 	_RELEASE(pIndices);
 	pIndices	= IB;
 	pIndices->AddRef();
-	dwBaseVertex=dwBaseVert;
 }
 void	CPrimitive::IB_Replicate(CPrimitive& P)
 {

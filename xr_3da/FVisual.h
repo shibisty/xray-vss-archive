@@ -11,16 +11,21 @@
 class ENGINE_API Fvisual : public CVisual
 {
 protected:
-	CPrimitive				P;
-	DWORD					dwVertCount;
-	DWORD					dwPrimsCount;
-public:
-	virtual CVisual*		CreateInstance(void);
+	IDirect3DVertexBuffer8*		pVertices;
+	DWORD						vBase;
+	DWORD						vCount;
+	DWORD						vShader;
+	DWORD						vSize;
 
-	virtual void Render		(float LOD);		// LOD - Level Of Detail  [0.0f - min, 1.0f - max], Ignored
-	virtual void Load		(const char* N, CStream *data,DWORD dwFlags);
-	virtual void Copy		(CVisual *pFrom);
-	virtual void Release	();
+	IDirect3DIndexBuffer8*		pIndices;
+	DWORD						iBase;
+	DWORD						iCount;
+	DWORD						dwPrimitives;
+public:
+	virtual void Render			(float LOD		);									// LOD - Level Of Detail  [0.0f - min, 1.0f - max], Ignored
+	virtual void Load			(const char* N, CStream *data,DWORD dwFlags);
+	virtual void Copy			(CVisual *pFrom	);
+	virtual void Release		();
 
 	Fvisual();
 	virtual ~Fvisual();
