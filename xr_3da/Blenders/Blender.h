@@ -49,6 +49,7 @@ public:
 	CBlender_DESC&			getDescription	()	{return description;}
 	virtual 	LPCSTR		getName			()	{return description.cName;}
 	virtual		LPCSTR		getComment		()	= 0;
+	virtual		BOOL		canBeDetailed()	{ return FALSE; }
 	
 	virtual		void		Save			(CFS_Base&  FS);
 	virtual		void		Load			(CStream&	FS, WORD version);

@@ -50,7 +50,7 @@ void	CBlender_default::Compile(CBlender_Compile& C)
 		if (C.bLighting)	
 		{
 			// Lighting only
-			C.PassBegin		();
+			C.PassBegin			();
 			{
 				C.PassSET_ZB			(TRUE,TRUE);
 				C.PassSET_Blend_SET		();

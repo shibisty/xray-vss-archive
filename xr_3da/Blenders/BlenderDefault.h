@@ -12,6 +12,7 @@ class ENGINE_API CBlender_default : public CBlender
 {
 public:
 	virtual		LPCSTR		getComment()	{ return "LEVEL: lmap*base (default)";	}
+	virtual		BOOL		canBeDetailed()	{ return TRUE; }
 
 	virtual		void		Save			(CFS_Base&  FS);
 	virtual		void		Load			(CStream&	FS, WORD version);

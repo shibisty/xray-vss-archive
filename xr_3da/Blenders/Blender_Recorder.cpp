@@ -23,6 +23,7 @@ void	CBlender_Compile::Compile		(ShaderElement* _SH)
 	SH =			_SH;
 	RS.Invalidate	();
 	BT->Compile		(*this);
+	if (bDetail && (!bEditor) && BT->canBeDetailed())		PassTemplate_Detail(BT->oT_Name);
 }
 void	CBlender_Compile::SetParams		(int iPriority, bool bStrictB2F, bool bLighting, bool bPixelShader)
 {
@@ -54,6 +55,37 @@ void	CBlender_Compile::PassEnd			()
 	P.M				= Device.Shader._CreateMatrixList	(passMatrices);
 	P.C				= Device.Shader._CreateConstantList	(passConstants);
 	SH->Passes.push_back(P);
+}
+
+void	CBlender_Compile::PassTemplate_Detail(LPCSTR Base)
+{
+	LPCSTR		T,M;
+	if (!Device.Shader._GetDetailTexture(Base,T,M))	return;
+
+	// Detail
+	PassBegin		();
+	{
+		PassSET_ZB				(TRUE,FALSE);
+		PassSET_Blend_MUL2X		();
+		PassSET_LightFog		(FALSE,FALSE);
+
+		// Stage0 - Detail
+		StageBegin				();
+		StageSET_Color			(D3DTA_TEXTURE,	  D3DTOP_SELECTARG1,	D3DTA_DIFFUSE);
+		StageSET_Alpha			(D3DTA_TEXTURE,	  D3DTOP_SELECTARG1,	D3DTA_DIFFUSE);
+		StageSET_TMC			(T,M,"$null",0);
+		StageSET_XForm			(D3DTTFF_COUNT2,D3DTSS_TCI_PASSTHRU|0);
+		StageEnd				();
+
+		// Stage0 - Detail
+		StageBegin				();
+		StageSET_Address		(D3DTADDRESS_CLAMP);
+		StageSET_Color			(D3DTA_TEXTURE,	  D3DTOP_BLENDTEXTUREALPHA,	D3DTA_CURRENT);
+		StageSET_Alpha			(D3DTA_TEXTURE,	  D3DTOP_SELECTARG2,		D3DTA_CURRENT);
+		StageSET_TMC			("project","$user$detail","$null",1);
+		StageEnd				();
+	}
+	C.PassEnd			();
 }
 
 void	CBlender_Compile::PassSET_ZB		(BOOL bZTest, BOOL bZWrite)

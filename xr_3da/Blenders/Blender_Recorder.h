@@ -17,6 +17,7 @@ public:
 	sh_list				L_matrices;
 	BOOL				bEditor;
 	BOOL				bLighting;
+	BOOL				bDetail;
 	int					iLayers;
 	int					iLOD;
 
@@ -47,6 +48,7 @@ public:
 	void				PassSET_Blend_MUL	()	{ PassSET_Blend	(TRUE, D3DBLEND_DESTCOLOR,D3DBLEND_ZERO,FALSE,0);		}
 	void				PassSET_Blend_MUL2X	()	{ PassSET_Blend	(TRUE, D3DBLEND_DESTCOLOR,D3DBLEND_SRCCOLOR,FALSE,0);	}
 	void				PassEnd				();
+	void				PassTemplate_Detail	(LPCSTR T);
 
 	void				StageBegin			();
 	DWORD				Stage				()	{ return dwStage; }
