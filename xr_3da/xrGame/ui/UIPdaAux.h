@@ -3,7 +3,7 @@
 //	Created by Roman E. Marchenko, vortex@gsc-game.kiev.ua
 //	Copyright 2004. GSC Game World
 //	---------------------------------------------------------------------------
-//  Некоторые определения которые обзие для всех диалогов ПДА
+//  Некоторые определения которые общие для всех диалогов ПДА
 //=============================================================================
 
 #ifndef UI_PDA_AUX_H_
@@ -22,5 +22,7 @@ enum EPdaSections
 	epsEncyclopedia,
 	epsDiaryArticle
 };
+
+extern const char * const ALL_PDA_HEADER_PREFIX;
 
 #endif	//UI_PDA_AUX_H_
