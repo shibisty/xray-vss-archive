@@ -9,8 +9,7 @@ class CStateMonsterAttackRun : public CState<_Object> {
 	TTime				m_time_path_rebuild;
 
 public:
-						CStateMonsterAttackRun	(_Object *obj);
-	virtual				~CStateMonsterAttackRun	();
+	IC					CStateMonsterAttackRun	(_Object *obj) : inherited(obj) {}
 
 	virtual void		initialize				();
 	virtual	void		execute					();
