@@ -1,7 +1,7 @@
 #pragma once
 #include "fhierrarhyvisual.h"
 
-class ENGINE_API FLOD	:	public FHierrarhyVisual
+class	FLOD	:	public FHierrarhyVisual
 {
 	typedef FHierrarhyVisual inherited;
 public:
