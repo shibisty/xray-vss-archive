@@ -127,7 +127,7 @@ void ConvertVertices(DWORD dwTypeDest, void *pDest, DWORD dwTypeSrc, void *pSour
 		}
 	} else {
 		if (dwTSrc==0) {
-			R_ASSERT(0=="Source vertex format doesn't has texture coords at all");
+			R_ASSERT2(0,"Source vertex format doesn't has texture coords at all");
 		}
 		// Copy real TC
 		DWORD dwStage0TC = tmPosSrc;
