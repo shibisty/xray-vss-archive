@@ -22,9 +22,9 @@ FHierrarhyVisual::FHierrarhyVisual()  : CVisual()
 FHierrarhyVisual::~FHierrarhyVisual()
 {
 	if (!bDontDelete) {
-		for (DWORD i=0; i<chields.size(); i++)	_DELETE(chields[i]);
+		for (DWORD i=0; i<children.size(); i++)	_DELETE(children[i]);
 	}
-	chields.clear();
+	children.clear();
 }
 
 void FHierrarhyVisual::Load(const char* N, CStream *data, DWORD dwFlags)
@@ -32,13 +32,13 @@ void FHierrarhyVisual::Load(const char* N, CStream *data, DWORD dwFlags)
 	CVisual::Load(N,data,dwFlags);
 	if (data->FindChunk(OGF_CHIELDS_L)) {
 		DWORD cnt = data->Rdword();
-		chields.resize(cnt);
+		children.resize(cnt);
 		for (DWORD i=0; i<cnt; i++) {
 #ifdef _EDITOR
 			THROW;
 #else
 			DWORD ID	= data->Rdword();
-			chields[i]	= ::Render->getVisual(ID);
+			children[i]	= ::Render->getVisual(ID);
 #endif
 		}
 		bDontDelete = TRUE;
@@ -49,9 +49,9 @@ void FHierrarhyVisual::Load(const char* N, CStream *data, DWORD dwFlags)
                 CStream* O = OBJ->OpenChunk(0);
                 for (int count=1; O; count++) {
 #ifdef _EDITOR
-                    chields.push_back	(::Device.Models.Create(O));
+                    children.push_back	(::Device.Models.Create(O));
 #else
-					chields.push_back	(::Render->model_Create(O));
+					children.push_back	(::Render->model_Create(O));
 #endif
                     O->Close();
                     O = OBJ->OpenChunk(count);
@@ -66,14 +66,14 @@ void FHierrarhyVisual::Load(const char* N, CStream *data, DWORD dwFlags)
                 string256	fn,fn_full;
                 _splitpath	(N,c_drv,c_dir,0,0);
                 int			cnt = data->Rdword();
-                chields.reserve(cnt);
+                children.reserve(cnt);
                 for (int i=0; i<cnt; i++) {
                     data->RstringZ		(fn);
                     strconcat			(fn_full,c_drv,c_dir,fn);
 #ifdef _EDITOR
-                    chields.push_back	(::Device.Models.Create(fn_full));
+                    children.push_back	(::Device.Models.Create(fn_full));
 #else
-                    chields.push_back	(::Render->model_Create(fn_full));
+                    children.push_back	(::Render->model_Create(fn_full));
 #endif
                 }
                 bDontDelete = FALSE;
@@ -90,15 +90,15 @@ void	FHierrarhyVisual::Copy(CVisual *pSrc)
 
 	FHierrarhyVisual	*pFrom = (FHierrarhyVisual *)pSrc;
 
-	chields.clear	();
-	chields.reserve	(pFrom->chields.size());
-	for (DWORD i=0; i<pFrom->chields.size(); i++) {
+	children.clear	();
+	children.reserve(pFrom->children.size());
+	for (DWORD i=0; i<pFrom->children.size(); i++) {
 #ifdef _EDITOR
-		CVisual *p = ::Device.Models.Instance_Duplicate(pFrom->chields[i]);
+		CVisual *p = ::Device.Models.Instance_Duplicate(pFrom->children[i]);
 #else
-		CVisual *p = ::Render->model_Duplicate	(pFrom->chields[i]);
+		CVisual *p = ::Render->model_Duplicate	(pFrom->children[i]);
 #endif
-		chields.push_back(p);
+		children.push_back(p);
 	}
 	bDontDelete = FALSE;
 }
