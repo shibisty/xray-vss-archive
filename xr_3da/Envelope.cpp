@@ -3,15 +3,22 @@
 
 #include "envelope.h"
 
-CEnvelope::~CEnvelope(){
+CEnvelope::~CEnvelope()
+{
 	for (KeyIt k_it=keys.begin(); k_it!=keys.end(); k_it++)
     	_DELETE(*k_it);
 }
-CEnvelope::CEnvelope(CEnvelope* source){
+CEnvelope::CEnvelope(CEnvelope* source)
+{
 	*this 		= *source;
 	for (DWORD i=0; i<source->keys.size(); i++)
     	keys[i]	= new st_Key(*source->keys[i]);
 }
+
+void CEnvelope::RotateKeys(float h, float p, float b)
+{
+}
+
 
 extern float evalEnvelope( CEnvelope *env, float time );
 float CEnvelope::Evaluate(float time){
