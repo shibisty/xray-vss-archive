@@ -18,7 +18,7 @@ function ph_on_hit:update(delta)
 end
 
 function ph_on_hit:hit_callback(obj, amount, local_direction, who, bone_index)
-	printf("_bp: motivator_binder:hit_callback: obj='%s', amount=%d, who='%s'", obj:name(), amount,
+	printf("_bp: ph_on_hit:hit_callback: obj='%s', amount=%d, who='%s'", obj:name(), amount,
 		if_then_else(who ~= nil, who:name(), "nil"))
 	if db.storage[self.object:id()].active_scheme then
 		if xr_logic.try_switch_to_another_section(obj, self.st, db.actor) then
@@ -39,10 +39,13 @@ function set_scheme(npc, ini, scheme, section, gulag_name)
 	local st = xr_logic.assign_storage_and_bind(npc, ini, scheme, section)
 	st.logic = xr_logic.cfg_get_switch_conditions(ini, section, npc)
 	npc:set_callback(callback.hit, st.action.hit_callback, st.action)
+	--npc:set_nonscript_usable(false)
+	--npc:set_callback(callback.use_object, st.action.hit_callback, st.action)
 end
 
 function disable_scheme(npc, scheme)
 	npc:set_callback(callback.hit, nil)
+	--npc:set_callback(callback.use_object, nil)
 end
 
 
