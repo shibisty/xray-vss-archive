@@ -133,7 +133,7 @@ int CKinematics::LL_PartID		(LPCSTR B)
 CMotionDef*	CKinematics::ID_Cycle	(LPCSTR  N)
 {
 	mdef::iterator I = m_cycle->find(LPSTR(N));
-	R_ASSERT(I!=m_cycle->end());
+	if (I==m_cycle->end())	{ Device.Fatal("! MODEL: can't find cycle: %s", N); return 0; }
 	return &I->second;
 }
 CMotionDef*	CKinematics::ID_Cycle_Safe(LPCSTR  N)
@@ -146,17 +146,14 @@ CBlend*	CKinematics::PlayCycle		(LPCSTR  N, BOOL bMixIn, PlayCallback Callback, 
 {
 	mdef::iterator I = m_cycle->find(LPSTR(N));
 	if (I!=m_cycle->end())	return I->second.PlayCycle(this,bMixIn,Callback,CallbackParam);
-	else {
-		Msg("ANIM::Cycle '%s' not found.",N);
-		return NULL;
-	}
+	else					{ Device.Fatal("! MODEL: can't find cycle: %s", N); return 0; }
 }
 
 // fx'es
 CMotionDef*	CKinematics::ID_FX			(LPCSTR  N)
 {
 	mdef::iterator I = m_fx->find(LPSTR(N));
-	R_ASSERT(I!=m_fx->end());
+	if (I==m_fx->end())		{ Device.Fatal("! MODEL: can't find FX: %s", N); return 0; }
 	return &I->second;
 }
 CMotionDef*	CKinematics::ID_FX_Safe		(LPCSTR  N)
@@ -169,10 +166,7 @@ CBlend*	CKinematics::PlayFX			(LPCSTR  N)
 {
 	mdef::iterator I = m_fx->find(LPSTR(N));
 	if (I!=m_fx->end())		return I->second.PlayFX(this);
-	else {
-		Msg("ANIM::FX '%s' not found.",N);
-		return NULL;
-	}
+	else					{ Device.Fatal("! MODEL: can't find FX: %s", N); return 0; }
 }
 
 CBlend*	CKinematics::LL_PlayFX(int bone, int motion, float blendAccrue, float blendFalloff, float Speed, float Power)
