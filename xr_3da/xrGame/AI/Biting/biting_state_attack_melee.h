@@ -15,10 +15,7 @@ class CStateBitingAttackMelee : public CStateBase<CAI_Biting> {
 public:
 						CStateBitingAttackMelee	(LPCSTR state_name);
 	virtual				~CStateBitingAttackMelee();
-			void		Init					();
-	virtual	void		Load					(LPCSTR section);
-	virtual	void		reinit					(CAI_Biting *object);
-	virtual	void		reload					(LPCSTR section);
+
 	virtual	void		initialize				();
 	virtual	void		execute					();
 	virtual	void		finalize				();
