@@ -1,0 +1,13 @@
+[logic]
+active = heli_move@start
+
+[heli_move@start]
+path_move = val_stairs_heli_walk
+path_look = val_stairs_heli_look
+on_signal = start_victim1 | %+val_stairs_victim1_start%
+on_info = {+val_stairs_victim1_dead} heli_move@roket ;, {+val_stairs_victim2_start} heli_move@roket
+
+[heli_move@roket]
+path_move = val_stairs_heli_roket_walk
+path_look = val_stairs_heli_roket_look
+on_time = 5000 | nil
