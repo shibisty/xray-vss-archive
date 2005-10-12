@@ -40,7 +40,9 @@ public:
 	void						r_close			(IReader* &S);
 
 	IWriter*					w_open			(LPCSTR initial, LPCSTR N);
+	IWriter*					w_open_ex		(LPCSTR initial, LPCSTR N);
 	IC IWriter*					w_open			(LPCSTR N){return w_open(0,N);}
+	IC IWriter*					w_open_ex		(LPCSTR N){return w_open_ex(0,N);}
 	void						w_close			(IWriter* &S);
 
 	BOOL						exist			(LPCSTR N);
