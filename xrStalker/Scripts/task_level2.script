@@ -73,7 +73,6 @@ function main ()
         -- Помочь Кроту
         db.actor:give_info_portion ("agr_help_krot_start")
         db.actor:give_info_portion ("agr_help_krot_done")
-        db.actor:give_info_portion ("agr_help_krot_done")
 -------------------------------------------------------------------------------
 -- Основная задача для связки 2 (Документы из лаборатории DarkValley Underground)
 -------------------------------------------------------------------------------
