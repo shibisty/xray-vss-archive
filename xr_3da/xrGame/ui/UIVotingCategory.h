@@ -6,6 +6,7 @@ class CUIStatic;
 class CUI3tButton;
 class CUIKickPlayer;
 class CUIChangeMap;
+class CUIChangeWeather;
 class CUIXml;
 
 class CUIVotingCategory : public CUIDialogWnd {
@@ -30,7 +31,8 @@ protected:
 	CUIStatic*		bkgrnd;
 	CUI3tButton*	btn_cancel;
 
-	CUIKickPlayer*	kick;
-	CUIChangeMap*	change_map;
-	CUIXml*			xml_doc;
+	CUIKickPlayer*		kick;
+	CUIChangeMap*		change_map;
+	CUIChangeWeather*	change_weather;
+	CUIXml*				xml_doc;
 };
