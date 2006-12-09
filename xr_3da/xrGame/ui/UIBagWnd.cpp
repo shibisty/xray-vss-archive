@@ -12,12 +12,8 @@
 #include "../xrServer_Objects_ALife_Items.h"
 #include "../game_cl_Deathmatch.h"
 
-CRestrictions g_mp_restrictions;
-
 CUIBagWnd::CUIBagWnd()
 {
-	g_mp_restrictions.InitGroups	();
-
 	m_mlCurrLevel					= mlRoot;
 
 	for (int i = 0; i < NUMBER_OF_GROUPS; i++)
@@ -193,7 +189,8 @@ bool CUIBagWnd::IsBlueTeamItem(CUICellItem* itm)
 int CUIBagWnd::GetItemRank(CUICellItem* itm)
 {
 	CInventoryItem* iitm		= (CInventoryItem*)itm->m_pData;
-    return g_mp_restrictions.GetItemRank(iitm->object().cNameSect());
+	return get_rank				(iitm->object().cNameSect());
+//.    return g_mp_restrictions.GetItemRank(iitm->object().cNameSect());
 }
 
 bool CUIBagWnd::UpdatePrice(CUICellItem* pItem, int index)
@@ -238,10 +235,8 @@ void CUIBagWnd::InitWpnSectStorage()
 {
 	WPN_SECT_NAMES		wpnOneType;
 	string64			wpnSection;
-	shared_str			iconName;
 	string1024			wpnNames, wpnSingleName;
-	// Номер секции с арморами
-	const int			armorSectionIndex = 5;
+
 
 	// Поле strSectionName должно содержать имя секции
 	R_ASSERT			(m_sectionName != "");
@@ -267,18 +262,11 @@ void CUIBagWnd::InitWpnSectStorage()
 		{
 			_GetItem				(wpnNames, j, wpnSingleName);
 			wpnOneType.push_back	(wpnSingleName);
-
-			// Для арморов дополнительно инициализируем таблицу соответсвия армора и 
-			// и иконки персонажа в этом арморе
-			if (armorSectionIndex == i)
-			{
-				iconName			= pSettings->r_string(m_sectionName, wpnSingleName);
-				m_ConformityTable.push_back(std::make_pair<shared_str, shared_str>(wpnSingleName, iconName));
-			}
 		}
 
-		if (!wpnOneType.empty())
+		if (!wpnOneType.empty()){
 			m_wpnSectStorage.push_back(wpnOneType);
+		}
 	}
 
 	wpnOneType.clear();
@@ -295,8 +283,9 @@ void CUIBagWnd::InitWpnSectStorage()
 			wpnOneType.push_back((*it).first.c_str());			//
 		}	
 	}
-	if (!wpnOneType.empty())
+	if (!wpnOneType.empty()){
 			m_wpnSectStorage.push_back(wpnOneType);
+	}
 }
 
 void CUIBagWnd::FillUpGroups()
@@ -369,7 +358,7 @@ void	CUIBagWnd::ReloadItemsPrices	()
 			m_info[itm->m_index].price	= pSettings->r_u32(m_sectionPrice, ItemCostStr);
 
 
-		for (int i=1; i<=g_mp_restrictions.GetRank(); i++)
+		for (u32 i=1; i<=g_mp_restrictions.GetRank(); ++i)
 		{
 			sprintf						(RankStr, "rank_%d", i);
 			if (!pSettings->line_exist	(RankStr, ItemCostStr))	continue;

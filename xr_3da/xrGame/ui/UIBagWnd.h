@@ -176,12 +176,6 @@ IC	bool			UpdatePrice			(CUICellItem* pItem, int index);
 	xr_vector<CUICellItem*>				m_allItems;
 	xr_vector<ItmInfo>					m_info;
 
-	// “аблица соответсви€ имени армора с именами моделей персонажей. «аполн€етс€ на этапе считывани€ 
-	// информации из ltx файла соответствующего типу сетевой игры
-	typedef xr_vector<std::pair<shared_str, shared_str> >	CONFORMITY_TABLE;
-	typedef CONFORMITY_TABLE::iterator						CONFORMITY_TABLE_it;
-	CONFORMITY_TABLE										m_ConformityTable;
-
 	CUIDragDropListEx					m_groups[NUMBER_OF_GROUPS];
 	int subSection_group3				[4];
 };
