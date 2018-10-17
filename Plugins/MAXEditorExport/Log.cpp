@@ -11,21 +11,30 @@
 	#include "splash.h"
 	#include "ui_main.h"
 #endif
+#ifdef _LW_PLUGIN
+	#include <lwhost.h>
+	extern "C" LWMessageFuncs	*g_msg;
+#endif
+#ifdef _MAX_EXPORT
+	#include "NetDeviceLog.h"
+#endif
 //----------------------------------------------------
 
-CLog ELog;
-BOOL CLog::bReady = false;
-char CLog::m_FileName[MAX_PATH];
+bool g_ErrorMode=false;
 
+CLog ELog;
 void Log	(const char *msg){ ELog.Msg(mtInformation,msg); }
 void Log	(const char *msg, const char*	dop){ ELog.Msg(mtInformation,"%s%s",msg,dop); }
-void Log	(const char *msg, DWORD			dop){ ELog.Msg(mtInformation,"%s%d",msg,dop); }
+void Log	(const char *msg, u32			dop){ ELog.Msg(mtInformation,"%s%d",msg,dop); }
 void Log	(const char *msg, int  			dop){ ELog.Msg(mtInformation,"%s%d",msg,dop); }
 void Log	(const char *msg, float			dop){ ELog.Msg(mtInformation,"%s%f",msg,dop); }
-void Log	(const char *msg, const Fvector& dop){ ELog.Msg(mtInformation,"%s [%f,%f,%f]",msg,dop); }
+void Log	(const char *msg, const Fvector& dop){ ELog.Msg(mtInformation,"%s [%f,%f,%f]",msg,dop.x,dop.y,dop.z); }
 void Log	(const char *msg, const Fmatrix& dop){
-	ELog.Msg(mtInformation,"%s [%f,%f,%f,%f]\n[%f,%f,%f,%f]\n[%f,%f,%f,%f]\n[%f,%f,%f,%f]\n",msg,
-	dop.i.x,dop.i.y,dop.i.z,dop._14_, dop.k.x,dop.k.y,dop.k.z,dop._34_,dop.c.x,dop.c.y,dop.c.z,dop._44_);
+	ELog.Msg(mtInformation,"%s\n[%f,%f,%f,%f]\n[%f,%f,%f,%f]\n[%f,%f,%f,%f]\n[%f,%f,%f,%f]\n",msg
+																				,dop.i.x,dop.i.y,dop.i.z,dop._14_
+																				,dop.j.x,dop.j.y,dop.j.z,dop._24_
+																				,dop.k.x,dop.k.y,dop.k.z,dop._34_
+																				,dop.c.x,dop.c.y,dop.c.z,dop._44_);
 }
 
 void __cdecl Msg	(LPCSTR format, ...){
@@ -40,22 +49,18 @@ void __cdecl Msg	(LPCSTR format, ...){
     ELog.Msg(mtInformation,buf);
 }
 //----------------------------------------------------
-void CLog::Create(LPCSTR _FileName){
+void CLog::Create(LPCSTR _FileName, bool bContinue){
 	VERIFY(!bReady);
-    char f_path[1024];
-    char _ExeName[1024];
-    GetModuleFileName( GetModuleHandle(0), _ExeName, 1024 );
-	_splitpath( _ExeName, f_path, 0, 0, 0 );
-	_splitpath( _ExeName, 0, f_path+strlen(f_path), 0, 0 );
-
-	VERIFY( _FileName );
-    sprintf( m_FileName, "%s%s",f_path,_FileName );
-	int hf = open( m_FileName, _O_WRONLY|_O_CREAT|_O_TRUNC| _O_BINARY, _S_IREAD | _S_IWRITE );
+    strcpy( m_FileName, _FileName );
+    int hf=-1;
+    if (bContinue) 	hf = open( m_FileName, _O_WRONLY|_O_CREAT|_O_APPEND|_O_BINARY );
+	else			hf = open( m_FileName, _O_WRONLY|_O_CREAT|_O_TRUNC| _O_BINARY, _S_IREAD | _S_IWRITE );
 	_close( hf );
     bReady = TRUE;
 }
 
-int CLog::DlgMsg (TMsgDlgType mt, TMsgDlgButtons btn, LPCSTR _Format, ...){
+int CLog::DlgMsg (TMsgDlgType mt, TMsgDlgButtons btn, LPCSTR _Format, ...)
+{
 	if(!bReady) return -1;
     g_ErrorMode = true;
 	char buf[4096];
@@ -68,6 +73,28 @@ int CLog::DlgMsg (TMsgDlgType mt, TMsgDlgButtons btn, LPCSTR _Format, ...){
     UI.Command(COMMAND_RENDER_FOCUS);
 
     res=MessageDlg(buf, mt, btn, 0);
+    if (mtConfirmation==mt){
+        switch (res){
+        case mrYes: 	strcat(buf," - Yes."); 	break;
+        case mrNo: 		strcat(buf," - No."); 	break;
+        case mrCancel:  strcat(buf," - Cancel.");	break;
+        default: strcat(buf," - Something.");
+        }
+    }
+#endif
+#ifdef _LW_PLUGIN
+	switch(mt){
+	case mtError:		g_msg->error(buf,0);	break;
+	case mtInformation: g_msg->info(buf,0);		break;
+	default:			g_msg->info(buf,0);		break;
+	}
+#endif
+#ifdef _MAX_PLUGIN
+	switch(mt){
+	case mtError:		MessageBox(0,buf,"Error",		MB_OK|MB_ICONERROR);		break;
+	case mtInformation: MessageBox(0,buf,"Information",	MB_OK|MB_ICONINFORMATION);	break;
+	default:			MessageBox(0,buf,"Information",	MB_OK|MB_ICONINFORMATION);	break;
+	}
 #endif
 
     Msg(mt, buf);
@@ -89,12 +116,34 @@ int CLog::DlgMsg (TMsgDlgType mt, LPCSTR _Format, ...){
 #ifdef _EDITOR
     UI.Command(COMMAND_RENDER_FOCUS);
 
-    if (mt==mtConfirmation)	res=MessageDlg(buf, mt, TMsgDlgButtons() << mbYes << mbNo << mbCancel, 0);
+    if (mtConfirmation==mt)	res=MessageDlg(buf, mt, TMsgDlgButtons() << mbYes << mbNo << mbCancel, 0);
     else                   	res=MessageDlg(buf, mt, TMsgDlgButtons() << mbOK, 0);
+
+    if (mtConfirmation==mt){
+        switch (res){
+        case mrYes: 	strcat(buf," - Yes."); 	break;
+        case mrNo: 		strcat(buf," - No."); 	break;
+        case mrCancel:  strcat(buf," - Cancel.");	break;
+        default: strcat(buf," - Something.");
+        }
+    }
+#endif
+#ifdef _LW_PLUGIN
+	switch(mt){
+	case mtError:		g_msg->error(buf,0);	break;
+	case mtInformation: g_msg->info(buf,0);		break;
+	default:			g_msg->info(buf,0);		break;
+	}
+#endif
+#ifdef _MAX_PLUGIN
+	switch(mt){
+	case mtError:		MessageBox(0,buf,"Error",		MB_OK|MB_ICONERROR);		break;
+	case mtInformation: MessageBox(0,buf,"Information",	MB_OK|MB_ICONINFORMATION);	break;
+	default:			MessageBox(0,buf,"Information",	MB_OK|MB_ICONINFORMATION);	break;
+	}
 #endif
 
     Msg(mt,buf);
-	strcat( buf, "\r\n" );
     g_ErrorMode = false;
     return res;
 }
@@ -109,6 +158,12 @@ void CLog::Msg(TMsgDlgType mt, LPCSTR _Format, ...){
 #ifdef _EDITOR
     if (frmSplash) frmSplash->SetStatus(buf);
     TfrmLog::AddMessage(mt,AnsiString(buf));
+#endif
+#ifdef _MAX_EXPORT
+	EConsole.print(mt,buf);
+#endif
+#ifdef _LW_PLUGIN
+	g_msg->info(buf,0);
 #endif
 
 	strcat( buf, "\r\n" );

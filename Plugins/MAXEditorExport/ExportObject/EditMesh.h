@@ -1,85 +1,168 @@
 //----------------------------------------------------
 // file: StaticMesh.h
 //----------------------------------------------------
-#ifndef _INCDEF_EditableMesh_H_
-#define _INCDEF_EditableMesh_H_
+#ifndef EditMeshH
+#define EditMeshH
 
 //----------------------------------------------------
-#ifdef _EDITOR
-//	#include "cl_rapid.h"
-#endif
-#include "SceneClassList.h"
-
 // refs
-class CSurface;
-struct SRayPickInfo;
+class 	CSurface;
+struct 	SRayPickInfo;
 //struct CFrustum;
-struct FSChunkDef;
+struct 	FSChunkDef;
+class 	CExporter;
+class	CCustomObject;
+
+#ifdef _EDITOR
+#	include "pick_defs.h"
+#endif
+
+#include "bone.h"
 
 #pragma pack( push,1 )
-enum EVMType{
-	vmtUV=0,
-    vmtWeight,
-    vmt_force_byte = 0xff
-};
+const u8	vmtUV		= 0;
+const u8	vmtWeight	= 1;
 
-struct st_VMapPt{
+struct ECORE_API st_WB{                       
+	u16 	bone;
+	float 	weight;
+			st_WB	():bone(BI_NONE),weight(0.f){;}
+			st_WB	(u16 b, float w):bone(b),weight(w){;}
+	void	set		(u16 b, float w){bone=b;weight=w;}
+};
+DEFINE_VECTOR(st_WB,WBVec,WBIt);
+struct ECORE_API st_VertexWB:public WBVec{
+protected:
+	static bool compare_by_weight(const st_WB& a, const st_WB& b)
+	{
+		return a.weight > b.weight; // отсортировать по убыванию
+	}
+	static bool compare_by_bone(const st_WB& a, const st_WB& b)
+	{
+		return a.bone < b.bone; // отсортировать по возрастанию
+	}
+public:
+	void sort_by_bone()
+	{
+		std::sort(begin(),end(),compare_by_bone);
+	}
+	void sort_by_weight()
+	{
+		std::sort(begin(),end(),compare_by_weight);
+	}
+	void prepare_weights(u32 max_influence)
+	{
+        sort_by_weight	();
+        // delete >max_influence weights
+        if (size()>max_influence) erase(begin()+max_influence,end()); 
+		// accumulate weights
+        float sum_weight=0;
+        WBIt it;
+        for (it=begin(); it!=end(); it++) sum_weight+=it->weight;
+        // normalize weights
+        for (it=begin(); it!=end(); it++) it->weight/=sum_weight;
+//		sort_by_bone	(); // need only for export (before add vertex sort_by_bone)
+	}
+};
+DEFINE_VECTOR(st_VertexWB,VWBVec,VWBIt);
+
+struct ECORE_API st_VMapPt{
 	int				vmap_index;	// ссылка на мапу
-	int				index;		// индекс в мапе на uv
+	int				index;		// индекс в V-мапе на uv/w
+	st_VMapPt(){vmap_index=-1;index=-1;}
 };
 // uv's
-class st_VMap{
+class ECORE_API st_VMap{
     FloatVec    	vm;			// u,v - координаты или weight
 public:
-	char			name[MAX_OBJ_NAME];	// vertex uv map name
-    BYTE			dim;
-    EVMType			type;
+	shared_str		name;		// vertex uv map name
+    struct{
+        u8			type	:2;
+        u8			polymap	:1;
+        u8			dim		:2;
+        u8			reserved:3;
+    };
+	IntVec			vindices;
+	IntVec			pindices;
 public:
-				    st_VMap		()						{ name[0]=0; type=vmtUV; dim=2; }
-				    st_VMap		(EVMType t)				{ name[0]=0; type=t; if (t==vmtUV) dim=2; else dim=1;}
+	st_VMap			(LPCSTR nm=0, u8 t=vmtUV, bool pm=false)
+    {
+		type		= t;
+		polymap		= pm;
+		name		= nm;
+		if (t==vmtUV) dim=2; else dim=1;
+	}
     IC Fvector2&	getUV		(int idx)				{VERIFY(type==vmtUV);		return (Fvector2&)vm[idx*dim];}
     IC float&		getW		(int idx)				{VERIFY(type==vmtWeight);	return vm[idx];}
-    IC FloatVec&	getvm		()						{return vm;}
-    IC float*		getdata		()						{return vm.begin();}
-    IC float*		getdata		(int start)				{return vm.begin()+start*dim;}
-    IC int			datasize	()						{return vm.size()*sizeof(float);}
+    IC FloatVec&	getVM		()						{return vm;}
+	IC float*		getVMdata	()						{return &*vm.begin();}
+    IC float*		getVMdata	(int start)				{return &*(vm.begin()+start*dim);}
+    IC int			VMdatasize	()						{return vm.size()*sizeof(float);}
+    IC int*			getVIdata	()						{return &*vindices.begin();}
+    IC int			VIdatasize	()						{return vindices.size()*sizeof(int);}
+    IC int*			getPIdata	()						{return &*pindices.begin();}
+    IC int			PIdatasize	()						{return pindices.size()*sizeof(int);}
     IC int			size		()						{return vm.size()/dim;}
-    IC void			resize		(int cnt)				{vm.resize(cnt*dim);}
+    IC void			resize		(int cnt)				{vm.resize(cnt*dim);vindices.resize(cnt);if (polymap) pindices.resize(cnt); }
 	IC void			appendUV	(float u, float v)		{vm.push_back(u);vm.push_back(v);}
 	IC void			appendUV	(Fvector2& uv)			{appendUV(uv.x,uv.y);}
 	IC void			appendW		(float w)				{vm.push_back(w);}
-    IC void			copyfrom	(float* src, int cnt)	{resize(cnt); CopyMemory(vm.begin(),src,cnt*dim*4);}
+	IC void			appendVI	(int vi)				{vindices.push_back(vi);}
+	IC void			appendPI	(int pi)				{VERIFY(polymap); pindices.push_back(pi);}
+    IC void			copyfrom	(float* src, int cnt)	{resize(cnt); CopyMemory(&*vm.begin(),src,cnt*dim*4);}
 };
-DEFINE_SVECTOR		(st_VMapPt,8,VMapPtSVec,VMapPtIt);
-DEFINE_VECTOR		(VMapPtSVec,VMRefsVec,VMRefsIt);
 
-struct st_SVert{
+struct st_VMapPtLst{
+	u8				count;
+	st_VMapPt*		pts;
+};
+DEFINE_VECTOR		(st_VMapPtLst,VMRefsVec,VMRefsIt);
+
+struct ECORE_API st_SVert{
 	Fvector			offs;
     Fvector			norm;
-    int				bone;
+    Fvector2		uv;
+    struct bone{
+    public:
+    	float		w;
+        u16			id;
+        bone		(){w=0.f;id=BI_NONE;}
+        bool		similar		(const bone& b){return (id==b.id) && fsimilar(w,b.w,EPS_L);}
+    };
+    svector<bone,4> bones;
+    protected:
+        static bool compare_by_weight(const bone& a, const bone& b)
+        {
+            return a.w > b.w; // отсортировать по убыванию
+        }
+        static bool compare_by_bone(const bone& a, const bone& b)
+        {
+            return a.id < b.id; // отсортировать по возрастанию
+        }
+    public:
+    	void		sort_by_weight	()	{std::sort(bones.begin(),bones.end(),compare_by_weight);}
+    	void		sort_by_bone	()	{std::sort(bones.begin(),bones.end(),compare_by_bone);	}
 };
 // faces
-struct st_FaceVert{
+struct ECORE_API st_FaceVert{
 	int 			pindex;		// point index in PointList
-    int				vmref;		// vm index
+    int				vmref;		// vm-ref index 
 };
-struct st_Face{
+struct ECORE_API st_Face{
     st_FaceVert		pv[3];		// face vertices (P->P...)
 };
 
 // mesh options
-struct st_MeshOptions{
+struct ECORE_API st_MeshOptions{
 	int 			m_Reserved0;
 	int 			m_Reserved1;
     st_MeshOptions	(){m_Reserved0=0;m_Reserved1=0;}
 };
 #pragma pack( pop )
 
-DEFINE_VECTOR		(INTVec,AdjVec,AdjIt);
-DEFINE_VECTOR		(st_VMap,VMapVec,VMapIt);
-DEFINE_VECTOR		(st_Face,FaceVec,FaceIt);
-DEFINE_MAP			(CSurface*,INTVec,SurfFaces,SurfFacesPairIt);
-DEFINE_VECTOR		(st_SVert,SVertVec,SVertIt);
+DEFINE_VECTOR		(IntVec,AdjVec,AdjIt);
+DEFINE_VECTOR		(st_VMap*,VMapVec,VMapIt);
+DEFINE_MAP			(CSurface*,IntVec,SurfFaces,SurfFacesPairIt);
 
 //refs
 struct st_RenderBuffer;
@@ -87,136 +170,182 @@ class CSurface;
 class CSector;
 
 #ifdef _EDITOR
-	struct st_RenderBuffer{
-		DWORD			dwStartVertex;
-	    DWORD			dwNumVertex;
-		BYTE* 			buffer;
-		DWORD			buffer_size;
-	    CVertexStream*	stream;
-		st_RenderBuffer	(DWORD sv, DWORD nv):dwStartVertex(sv),dwNumVertex(nv),buffer(0),buffer_size(0){;}
+	struct ECORE_API st_RenderBuffer{
+		u32			dwStartVertex;
+	    u32			dwNumVertex;
+        ref_geom 	pGeom;
+		st_RenderBuffer	(u32 sv, u32 nv):dwStartVertex(sv),dwNumVertex(nv),pGeom(0){;}
 	};
 	DEFINE_VECTOR(st_RenderBuffer,RBVector,RBVecIt);
 	DEFINE_MAP(CSurface*,RBVector,RBMap,RBMapPairIt);
 #endif
 
-#define EMESH_LS_CF_MODEL	0x0001
-#define EMESH_LS_FNORMALS 	0x0002
-#define EMESH_LS_PNORMALS 	0x0004
-#define EMESH_LS_SVERTICES 	0x0008
-
-class CEditableMesh {
+class ECORE_API CEditableMesh {
 	friend class MeshExpUtility;
 	friend class CEditableObject;
     friend class CSectorItem;
     friend class CSector;
     friend class CPortalUtils;
     friend class SceneBuilder;
-    friend class CDetail;
+    friend class CExportSkeleton;
+    friend class CExportObjectOGF;
+    friend class TfrmEditLibrary;
+	friend class CExporter;
+	friend class CXRayObjectExport;
+	friend class CXRaySkinExport;
 
-	char m_Name[MAX_OBJ_NAME];
+	shared_str			m_Name;
 
     CEditableObject*	m_Parent;
 
-#ifdef _EDITOR
-    RAPID::Model*	m_CFModel;
-    RBMap			m_RenderBuffers;
-#endif
-
     void            GenerateCFModel		();
-    void 			GenerateFNormals	();
-    void 			GeneratePNormals	();
-    void            GenerateSVertices	();
+	void 			GenerateRenderBuffers();
     void			UnloadCForm     	();
-    void			UnloadFNormals   	();
-    void			UnloadPNormals   	();
-    void			UnloadSVertices  	();
+#ifdef _EDITOR
+	void 			UnloadRenderBuffers	();
+#endif
+public:
+    void 			GenerateFNormals	();
+    void 			GenerateVNormals	();
+    void            GenerateSVertices	(u32 influence);
+	void 			GenerateAdjacency	();
 
+    bool			IsGeneratedSVertices(u32 influence){return (m_SVertices && (m_SVertInfl==influence));}
+    
+    void			UnloadFNormals   	(bool force=false);
+    void			UnloadVNormals   	(bool force=false);
+    void			UnloadSVertices  	(bool force=false);
+    void			UnloadAdjacency  	(bool force=false);
+private:
     // internal variables
-    BYTE			m_Visible;
-    BYTE			m_Locked;
+	enum{
+		flVisible	= (1<<0),
+		flLocked	= (1<<1),
+		flSGMask	= (1<<2),
+	};
+	Flags8			m_Flags;
 public:
 	st_MeshOptions	m_Ops;
-    DWORD 			m_LoadState;
-
 protected:
 	Fbox			m_Box;
-    FvectorVec		m_Points;	// |
-    SVertVec		m_SVertices;// |
-    AdjVec			m_Adjs;     // + some array size!!!
-    SurfFaces		m_SurfFaces;
-    FvectorVec		m_PNormals;	// |*3
-    FvectorVec		m_FNormals;	// |
-    FaceVec			m_Faces;    // + some array size!!!
-    VMapVec			m_VMaps;
-    VMRefsVec		m_VMRefs;
 
-    void			UpdateRenderBuffers		();
-	void 			FillRenderBuffer		(INTVec& face_lst, int start_face, int num_face, const CSurface* surf, LPBYTE& data);
-    void 			ClearRenderBuffers		();
+	int				m_FNormalsRefs;
+	int				m_VNormalsRefs;
+	int				m_AdjsRefs;
+	int				m_SVertRefs;
+
+    u32 			m_SVertInfl;
+    
+    u32				m_VertCount;
+    u32				m_FaceCount;
+    
+    Fvector*	    m_Verts;	// |
+    AdjVec*			m_Adjs;    	// + some array size!!!
+	u32*			m_SGs;		// |
+    Fvector*		m_FNormals;	// |
+    Fvector*		m_VNormals;	// | *3
+    st_SVert*		m_SVertices;// | *3
+    st_Face*	    m_Faces;    // + some array size!!!
+    SurfFaces	    m_SurfFaces;
+    VMapVec		    m_VMaps;
+    VMRefsVec	    m_VMRefs;
+
+#ifdef _EDITOR
+    CDB::MODEL*		m_CFModel;
+	RBMap*			m_RenderBuffers;
+#endif
+
+	void 			FillRenderBuffer		(IntVec& face_lst, int start_face, int num_face, const CSurface* surf, LPBYTE& data);
 
 	void 			RecurseTri				(int id);
 
-    void			RecomputeBBox			();
 
 	// mesh optimize routine
 	bool 			OptimizeFace			(st_Face& face);
-	void 			Optimize				(BOOL NoOpt);
-	bool 			UpdateAdjacency			();
 public:
-	                CEditableMesh				(CEditableObject* parent){m_Parent=parent;Construct();}
-	                CEditableMesh				(CEditableMesh* source,CEditableObject* parent){m_Parent=parent;Construct();CloneFrom(source);}
-	virtual         ~CEditableMesh				();
+	void			RecomputeBBox			();
+	void 			Optimize				(BOOL NoOpt);
+public:
+	                CEditableMesh			(CEditableObject* parent){m_Parent=parent;Construct();}
+	                CEditableMesh			(CEditableMesh* source,CEditableObject* parent){m_Parent=parent;Construct();CloneFrom(source);}
+	virtual         ~CEditableMesh			();
 	void			Construct				();
     void			Clear					();
 
-	IC char*		GetName					(){return m_Name;}
+	IC void			SetName					(LPCSTR name){m_Name=name;}
+	IC shared_str	Name					(){return m_Name;}
 	void            GetBox					(Fbox& box){box.set(m_Box);}
-	CSurface*		GetSurfaceByFaceID		(int fid);
-	CSurface*		GetFaceTC				(int fid, const Fvector2* tc[3]);
-	CSurface*		GetFacePT				(int fid, const Fvector* pt[3]);
-	IC BOOL 		Visible					(){return m_Visible; }
-	IC void 		Show					(bool bVisible){m_Visible=bVisible;}
+	CSurface*		GetSurfaceByFaceID		(u32 fid);
+	void			GetFaceTC				(u32 fid, const Fvector2* tc[3]);
+	void			GetFacePT				(u32 fid, const Fvector* pt[3]);
+	IC BOOL 		Visible					(){return m_Flags.is(flVisible); }
+	IC void 		Show					(BOOL bVisible){m_Flags.set(flVisible,bVisible);}
 
     // mesh modify routine
 	void            CloneFrom				(CEditableMesh *source);
 	void            Transform				(const Fmatrix& parent);
 
+	IC CEditableObject*	Parent				(){ return m_Parent;	}
+    IC u32				GetFCount			(){ return m_FaceCount;	}
+    IC const st_Face*	GetFaces			(){ return m_Faces;		}
+	IC const u32*		GetSGs				(){ return m_SGs;		}
+    IC const Fvector*	GetVerts			(){ return m_Verts;		}
+    IC u32				GetVCount			(){ return m_VertCount;	}
+	IC const VMapVec&	GetVMaps			(){ return m_VMaps;		}
+	IC const VMRefsVec&	GetVMRefs			(){ return m_VMRefs;	}
+	IC const SurfFaces&	GetSurfFaces		(){ return m_SurfFaces;	}
+    IC const Fvector*	GetFNormals			(){ VERIFY(0!=m_FNormals); return m_FNormals;	}
+    IC const Fvector*	GetVNormals			(){ VERIFY(0!=m_VNormals); return m_VNormals;	}
+    IC const st_SVert*	GetSVertices		(){ VERIFY(0!=m_SVertices);return m_SVertices;	}
+	    
     // pick routine
-	bool            RayPick					(float& dist, Fvector& start, Fvector& dir, Fmatrix& parent, SRayPickInfo* pinf = NULL);
-#ifdef _LEVEL_EDITOR
-    void 			BoxPick					(const Fbox& box, Fmatrix& parent, SBoxPickInfoVec& pinf);
+	bool            RayPick					(float& dist, const Fvector& start, const Fvector& dir, const Fmatrix& inv_parent, SRayPickInfo* pinf = NULL);
+#ifdef _EDITOR
+	void            RayQuery				(SPickQuery& pinf);
+	void            RayQuery				(const Fmatrix& parent, const Fmatrix& inv_parent, SPickQuery& pinf);
+	void            BoxQuery				(const Fmatrix& parent, const Fmatrix& inv_parent, SPickQuery& pinf);
+    bool 			BoxPick					(const Fbox& box, const Fmatrix& inv_parent, SBoxPickInfoVec& pinf);
 	bool            FrustumPick				(const CFrustum& frustum, const Fmatrix& parent);
-    void            FrustumPickFaces		(const CFrustum& frustum, Fmatrix& parent, DWORDVec& fl);
-    bool			CHullPickMesh			(PlaneVec& pl, Fmatrix& parent);
-	void 			GetTiesFaces			(int start_id, DWORDVec& fl, float fSoftAngle, bool bRecursive);
+    void            FrustumPickFaces		(const CFrustum& frustum, const Fmatrix& parent, U32Vec& fl);
+    bool			CHullPickMesh			(PlaneVec& pl, const Fmatrix& parent);
+	void 			GetTiesFaces			(int start_id, U32Vec& fl, float fSoftAngle, bool bRecursive);
 #endif
 
     // render routine
 	void 			Render					(const Fmatrix& parent, CSurface* S);
-	void            RenderList				(const Fmatrix& parent, DWORD color, bool bEdge, DWORDVec& fl);
-	void 			RenderEdge				(Fmatrix& parent, DWORD color);
-	void 			RenderSelection			(Fmatrix& parent, DWORD color);
+	void 			RenderSkeleton			(const Fmatrix& parent, CSurface* S);
+	void            RenderList				(const Fmatrix& parent, u32 color, bool bEdge, IntVec& fl);
+	void 			RenderSelection			(const Fmatrix& parent, CSurface* s, u32 color);
+	void 			RenderEdge				(const Fmatrix& parent, CSurface* s, u32 color);
 
     // statistics methods
     int 			GetFaceCount			(bool bMatch2Sided=true);
-	int 			GetVertexCount			(){return m_Points.size();}
+	int 			GetVertexCount			(){return m_VertCount;}
     int 			GetSurfFaceCount		(CSurface* surf, bool bMatch2Sided=true);
+    float			CalculateSurfaceArea	(CSurface* surf, bool bMatch2Sided);
+    float			CalculateSurfacePixelArea(CSurface* surf, bool bMatch2Sided);
 
     // IO - routine
-    void			SaveMesh				(CFS_Base&);
-	bool 			LoadMesh				(CStream&);
+    void			SaveMesh				(IWriter&);
+	bool 			LoadMesh				(IReader&);
 
     // debug
     void			DumpAdjacency			();
 
-#ifdef MAX_EXPORT
 	// convert
+#ifdef _MAX_EXPORT
     void			FlipFaces				();
 	TriObject*		ExtractTriObject		(INode *node, int &deleteIt);
-	bool			ExtractTexName			(char *dest, Texmap *map);
-	bool			ExtractMaterial			(CSurface *surf, StdMat *smtl);
 	bool			Convert					(INode *node);
+	bool			Convert					(CExporter* exporter);
 #endif
+
+	int				FindSimilarUV			(st_VMap* vmap, Fvector2& _uv);
+	int				FindSimilarWeight		(st_VMap* vmap, float _w);
+	int				FindVMapByName			(VMapVec& vmaps, const char* name, u8 t, bool polymap);
+	void			RebuildVMaps			();
+
+    bool			Validate				();
 };
 //----------------------------------------------------
 #endif /*_INCDEF_EditableMesh_H_*/

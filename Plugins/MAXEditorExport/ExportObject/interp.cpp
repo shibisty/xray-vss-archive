@@ -32,7 +32,7 @@ static float range( float v, float lo, float hi, int *i ){
       if ( i ) *i = 0;
       return lo;
    }
-   v2 = lo + v - r * ( float ) floor(( double ) v / r );
+   v2 = lo + v - r * ( float ) floor(( float ) v / r );
    if ( i ) *i = -( int )(( v2 - v ) / r + ( v2 > v ? 0.5 : -0.5 ));
    return v2;
 }
@@ -88,7 +88,7 @@ static float bez2_time( float x0, float x1, float x2, float x3, float time, floa
 
    t = *t0 + ( *t1 - *t0 ) * 0.5f;
    v = bezier( x0, x1, x2, x3, t );
-   if ( fabs( time - v ) > .0001f ) {
+   if ( _abs( time - v ) > .0001f ) {
       if ( v > time )
          *t1 = t;
       else
@@ -167,7 +167,7 @@ static float outgoing( st_Key *key0p, st_Key *key0, st_Key *key1 ){
 
       case SHAPE_BEZ2:
          out = key0->param[ 3 ] * ( key1->time - key0->time );
-         if ( fabs( key0->param[ 2 ] ) > 1e-5f )
+         if ( _abs( key0->param[ 2 ] ) > 1e-5f )
             out /= key0->param[ 2 ];
          else
             out *= 1e5f;
@@ -224,7 +224,7 @@ static float incoming( st_Key *key0, st_Key *key1, st_Key *key1n ){
 
       case SHAPE_BEZ2:
          in = key1->param[ 1 ] * ( key1->time - key0->time );
-         if ( fabs( key1->param[ 0 ] ) > 1e-5f )
+         if ( _abs( key1->param[ 0 ] ) > 1e-5f )
             in /= key1->param[ 0 ];
          else
             in *= 1e5f;
@@ -244,7 +244,7 @@ static float incoming( st_Key *key0, st_Key *key1, st_Key *key1n ){
 //======================================================================
 //evalEnvelope()
 //
-//Given a list of keys and a time, returns the interpolated value of the
+//Given a _list_ of keys and a time, returns the interpolated value of the
 //envelope at that time.
 //======================================================================
 float evalEnvelope( CEnvelope *env, float time ){
@@ -313,9 +313,9 @@ float evalEnvelope( CEnvelope *env, float time ){
    	}
    	// get the endpoints of the interval being evaluated
     int k=0;
-    while (time>env->keys[k+1]->time) k++;    
+    while (time>env->keys[k+1]->time) k++;
     VERIFY((k+1)<sz);
-    
+
     key1 = env->keys[k+1];
 	key0 = env->keys[k];
     if (k>0)  		key0_p = env->keys[k-1];

@@ -6,276 +6,269 @@
 
 #include "EditObject.h"
 
+#ifdef _EDITOR
+	#include "ui_main.h"
+#endif
+
 #include "motion.h"
 #include "bone.h"
+#include "EditMesh.h"
 
-#ifdef _EDITOR
-#include "ui_main.h"
-#include "BottomBar.h"
-#endif
 //----------------------------------------------------
 class fBoneNameEQ {
-	AnsiString	name;
+	shared_str	name;
 public:
-	fBoneNameEQ(const char *N) : name(N) {};
-	IC bool operator() (CBone* B) { return (stricmp(B->Name(),name.c_str())==0); }
+	fBoneNameEQ(shared_str N) : name(N) {};
+	IC bool operator() (CBone* B) { return (xr_strcmp(B->Name(),name)==0); }
 };
 class fBoneWMNameEQ {
-	AnsiString	wm_name;
+	shared_str	wm_name;
 public:
-	fBoneWMNameEQ(const char *N) : wm_name(N) {};
-	IC bool operator() (CBone* B) { return (stricmp(B->WMap(),wm_name.c_str())==0); }
+	fBoneWMNameEQ(shared_str N) : wm_name(N) {};
+	IC bool operator() (CBone* B) { return (xr_strcmp(B->WMap(),wm_name)==0); }
 };
 //----------------------------------------------------
-void st_AnimParam::Set(CCustomMotion* M){
-	t=0;
-    min_t=(float)M->FrameStart()/M->FPS();
-    max_t=(float)M->FrameEnd()/M->FPS();
-}
-void st_AnimParam::Update(float dt){
-	t+=dt;
-    if (t>max_t){ 
 #ifdef _EDITOR
-		if (fraBottomBar->miObjectLoopedAnimation->Checked) t=min_t; 
-		else 
-#endif
-			t=max_t; 
-	}
-}
-
-void CEditableObject::RTL_Update( float dT ){
-    if (IsOMotionActive()){
-///    	ELog.DlgMsg(mtError,"TODO: CEditableObject::RTL_Update");
-/*        Fvector R,T,r;
-        m_ActiveOMotion->Evaluate(m_OMParam.Frame(),T,r);
-        R.set(r.y,r.x,r.z);
-        T.add(vPosition);
-        R.add(vRotate);
-        UpdateTransform(T, R, vScale);
-        m_OMParam.Update(dT);
-*/
-    }
-}
-
-void CEditableObject::ResetAnimation(bool upd_t){
-	SetActiveOMotion(0,false);
-	SetActiveSMotion(0);
-}
-
-//----------------------------------------------------
-// Object motion
-//----------------------------------------------------
-void CEditableObject::SetActiveOMotion(COMotion* mot, bool upd_t){
-	m_ActiveOMotion=mot;
-    if (m_ActiveOMotion) m_OMParam.Set(m_ActiveOMotion);
-#ifdef _EDITOR
-    UI.RedrawScene();
-#endif
-}
-
-COMotion* CEditableObject::FindOMotionByName	(const char* name, const COMotion* Ignore){
-    OMotionVec& lst = m_OMotions;
-    for(OMotionIt m=lst.begin(); m!=lst.end(); m++)
-        if ((Ignore!=(*m))&&(stricmp((*m)->Name(),name)==0)) return (*m);
-    return 0;
-}
-
-void CEditableObject::RemoveOMotion(const char* name){
-    OMotionVec& lst = m_OMotions;
-    for(OMotionIt m=lst.begin(); m!=lst.end(); m++)
-        if ((stricmp((*m)->Name(),name)==0)){
-        	if (m_ActiveOMotion==*m) SetActiveOMotion(0);
-            _DELETE(*m);
-        	lst.erase(m);
-            break;
+void CEditableObject::OnFrame()
+{
+	if (IsSkeleton()){
+		BoneVec& lst = m_Bones;
+    	if (IsSMotionActive()){
+            Fvector R,T;
+            int i=0;
+            for(BoneIt b_it=lst.begin(); b_it!=lst.end(); b_it++, i++){
+	            m_ActiveSMotion->_Evaluate(i,m_SMParam.Frame(),T,R);
+                (*b_it)->_Update(T,R);
+            }
+            m_SMParam.Update(Device.fTimeDelta,m_ActiveSMotion->fSpeed,!m_ActiveSMotion->m_Flags.is(esmStopAtEnd));
+        }else{
+		    //for (BoneIt b_it=lst.begin(); b_it!=lst.end(); b_it++) (*b_it)->Reset();
         }
-}
-
-bool CEditableObject::RenameOMotion(const char* old_name, const char* new_name){
-	if (stricmp(old_name,new_name)==0) return true;
-    if (FindOMotionByName(new_name)) return false;
-	COMotion* M = FindOMotionByName(old_name); VERIFY(M);
-    M->SetName(new_name);
-    return true;
-}
-
-void CEditableObject::GenerateOMotionName(char* buffer, const char* start_name, const COMotion* M){
-	strcpy(buffer,start_name);
-    int idx = 0;
-	while(FindOMotionByName(buffer,M)){
-		sprintf( buffer, "%s_%d", start_name, idx );
-    	idx++;
+        CalculateAnimation(m_ActiveSMotion);
     }
-    strlwr(buffer);
+}
+#endif
+
+void CEditableObject::OnBindTransformChange()
+{
+    for(EditMeshIt mesh_it=FirstMesh();mesh_it!=LastMesh();mesh_it++){
+        CEditableMesh* MESH = *mesh_it;
+        MESH->UnloadSVertices(true);
+    }
 }
 
-COMotion* CEditableObject::AppendOMotion(const char* fname){
-	COMotion* M = LoadOMotion(fname);
-    if (M) m_OMotions.push_back(M);
+void CEditableObject::GotoBindPose()
+{
+    BoneVec& lst = m_Bones;
+    for (BoneIt b_it=lst.begin(); b_it!=lst.end(); b_it++) (*b_it)->Reset();
+    CalculateAnimation(0);
+#ifdef _EDITOR
+    UI->RedrawScene();
+#endif
+}
+
+CSMotion* CEditableObject::ResetSAnimation(bool bGotoBindPose)
+{
+	CSMotion* M=m_ActiveSMotion;
+	SetActiveSMotion(0);
+    if (bGotoBindPose) GotoBindPose();
     return M;
-}
-
-void CEditableObject::ClearOMotions(){
-	SetActiveOMotion(0);
-    for(OMotionIt m_it=m_OMotions.begin(); m_it!=m_OMotions.end();m_it++)_DELETE(*m_it);
-    m_OMotions.clear();
-}
-
-void CEditableObject::LoadOMotions(const char* fname){
-	CFileStream F(fname);
-    // object motions
-    m_OMotions.resize(F.Rdword());
-	SetActiveOMotion(0);
-    for (OMotionIt m_it=m_OMotions.begin(); m_it!=m_OMotions.end(); m_it++){
-        *m_it = new COMotion();
-        (*m_it)->Load(F);
-    }
-}
-
-void CEditableObject::SaveOMotions(const char* fname){
-	CFS_Memory F;
-    F.Wdword		(m_OMotions.size());
-    for (OMotionIt m_it=m_OMotions.begin(); m_it!=m_OMotions.end(); m_it++) (*m_it)->Save(F);
-    F.SaveTo		(fname,0);
 }
 
 //----------------------------------------------------
 // Skeletal motion
 //----------------------------------------------------
-void CEditableObject::CalculateAnimation(bool bGenInvMat){
-    for(BoneIt b_it=m_Bones.begin(); b_it!=m_Bones.end(); b_it++){
-        DWORD flag=0;
-        if (m_ActiveSMotion) flag = m_ActiveSMotion->GetMotionFlag(b_it-m_Bones.begin());
-//        else if (bGenInvMat) flag = m_SMotions[0]->GetMotionFlag(b_it-m_Bones.begin());
-        Fmatrix M,R;
-        Fmatrix& parent = ((*b_it)->ParentIndex()>-1)?m_Bones[(*b_it)->ParentIndex()]->LTransform():precalc_identity;
-        const Fvector& r = (*b_it)->Rotate();
-        if (flag&WORLD_ORIENTATION){
-	        R.setHPB(-r.x,-r.y,r.z);
-            M.identity();
-    	    M.c.set((*b_it)->Offset());
-			M.mul2(parent);
-            M.i.set(R.i);
-            M.j.set(R.j);
-            M.k.set(R.k);
-        }else{
-            M.setHPB(-r.x,-r.y,r.z);
-            M.c.set((*b_it)->Offset());
-            M.mul2(parent);
-        }
-/*
-        {
-            ELog.Msg(mtInformation,"A: [%3.2f, %3.2f, %3.2f, %3.2f], [%3.2f, %3.2f, %3.2f, %3.2f], [%3.2f, %3.2f, %3.2f, %3.2f], [%3.2f, %3.2f, %3.2f, %3.2f]",
-                        M.i.x,M.i.y,M.i.z,M._14_,
-                        M.j.x,M.j.y,M.j.z,M._24_,
-                        M.k.x,M.k.y,M.k.z,M._34_,
-                        M.c.x,M.c.y,M.c.z,M._44_);
-        }
-        if (m_ActiveSMotion){
-			GetBoneWorldTransform(b_it-m_Bones.begin(),m_SMParam.Frame(),m_ActiveSMotion,M);
-    	    {
-        	    ELog.Msg(mtInformation,"B: [%3.2f, %3.2f, %3.2f, %3.2f], [%3.2f, %3.2f, %3.2f, %3.2f], [%3.2f, %3.2f, %3.2f, %3.2f], [%3.2f, %3.2f, %3.2f, %3.2f]",
-            	            M.i.x,M.i.y,M.i.z,M._14_,
-                	        M.j.x,M.j.y,M.j.z,M._24_,
-                    	    M.k.x,M.k.y,M.k.z,M._34_,
-                        	M.c.x,M.c.y,M.c.z,M._44_);
-	        }
-        }
-*/
-        (*b_it)->LTransform().set(M);
-        if (bGenInvMat) (*b_it)->LITransform().invert((*b_it)->LTransform());
+static void CalculateAnim(CBone* bone, CSMotion* motion, Fmatrix& parent)
+{
+    Flags8 flags; flags.zero();
+    if (motion) flags 	= motion->GetMotionFlags(bone->SelfID);
+
+    Fmatrix& M 		= bone->_MTransform();
+    Fmatrix& L 		= bone->_LTransform();
+    
+    const Fvector& r = bone->_Rotate();
+    if (flags.is(st_BoneMotion::flWorldOrient)){
+        M.setXYZi	(r.x,r.y,r.z);
+        M.c.set		(bone->_Offset());
+        L.mul		(parent,M);
+        L.i.set		(M.i);
+        L.j.set		(M.j);
+        L.k.set		(M.k);
+
+        Fmatrix		 LI; LI.invert(parent);
+        M.mulA_43	(LI);
+    }else{
+        M.setXYZi	(r.x,r.y,r.z);
+        M.c.set		(bone->_Offset());
+        L.mul		(parent,M);
     }
+	bone->_RenderTransform().mul_43(bone->_LTransform(),bone->_RITransform());
+    
+    // Calculate children
+    for (BoneIt b_it=bone->children.begin(); b_it!=bone->children.end(); b_it++)
+    	CalculateAnim	(*b_it,motion,bone->_LTransform());
+}
+static void CalculateRest(CBone* bone, Fmatrix& parent)
+{
+    Fmatrix& R	= bone->_RTransform();
+    R.setXYZi	(bone->_RestRotate());
+    R.c.set		(bone->_RestOffset());
+    R.mulA_43	(parent);
+    bone->_RITransform().invert(bone->_RTransform());
+
+    // Calculate children
+    for (BoneIt b_it=bone->children.begin(); b_it!=bone->children.end(); b_it++)
+    	CalculateRest	(*b_it,bone->_RTransform());
 }
 
-void CEditableObject::SetActiveSMotion(CSMotion* mot){
+void CEditableObject::CalculateAnimation(CSMotion* motion)
+{
+	if (!m_Bones.empty())
+		CalculateAnim(m_Bones.front(),motion,Fidentity);
+}
+
+void CEditableObject::CalculateBindPose()
+{
+	if (!m_Bones.empty())
+		CalculateRest(m_Bones.front(),Fidentity);
+}
+
+void CEditableObject::SetActiveSMotion(CSMotion* mot)
+{
 	m_ActiveSMotion=mot;
-    if (m_ActiveSMotion) m_SMParam.Set(m_ActiveSMotion);
-    BoneVec& lst = m_Bones;
-    for (BoneIt b_it=lst.begin(); b_it!=lst.end(); b_it++) (*b_it)->Reset();
-	CalculateAnimation();
-#ifdef _EDITOR
-    UI.RedrawScene();
-#endif
+	if (m_ActiveSMotion) m_SMParam.Set(m_ActiveSMotion);
 }
 
-void CEditableObject::RemoveSMotion(const char* name){
+bool CEditableObject::RemoveSMotion(const char* name)
+{
     SMotionVec& lst = m_SMotions;
     for(SMotionIt m=lst.begin(); m!=lst.end(); m++)
         if ((stricmp((*m)->Name(),name)==0)){
         	if (m_ActiveSMotion==*m) SetActiveSMotion(0);
-            _DELETE(*m);
+            xr_delete(*m);
         	lst.erase(m);
-            break;
-        }
-}
-
-CSMotion* CEditableObject::AppendSMotion(const char* fname){
-	VERIFY(IsSkeleton());
-	CSMotion* M = LoadSMotion(fname);
-    if (M){
-	  	if (CheckBoneCompliance(M)){
-	     	m_SMotions.push_back(M);
-        }else{
-        	ELog.DlgMsg(mtError,"Motion file '%s' has different bone names. Append failed.",fname);
-	    	_DELETE(M);
-        }
-    }else{
-		ELog.DlgMsg(mtError,"Motion '%s' can't load. Append failed.",fname);
-    }
-    return M;
-}
-
-bool CEditableObject::ReloadSMotion(CSMotion* src, const char* fname){
-	VERIFY(IsSkeleton());
-	CSMotion* M = LoadSMotion(fname);
-    if (M){
-	  	if (CheckBoneCompliance(M)){
-        	src->CopyMotion(M);
             return true;
-        }else                        ELog.DlgMsg(mtError,"Motion file '%s' has different bone names. Reload failed.",fname);
-		_DELETE(M);
-    }else{
-		ELog.DlgMsg(mtError,"Motion '%s' can't load. Append failed.",fname);
-    }
+        }
     return false;
-}
+}                         
 
-void CEditableObject::ClearSMotions(){
-	SetActiveSMotion(0);
-    for(SMotionIt m_it=m_SMotions.begin(); m_it!=m_SMotions.end();m_it++)_DELETE(*m_it);
-    m_SMotions.clear();
-}
-
-void CEditableObject::LoadSMotions(const char* fname){
-	CFileStream F(fname);
+//---------------------------------------------------------------------------
+/*
+bool CEditableObject::LoadSMotions(const char* fname)
+{
+	IReader* F	= FS.r_open(fname);
+    ClearSMotions();
     // object motions
-    m_SMotions.resize(F.Rdword());
+    m_SMotions.resize(F->r_u32());
 	SetActiveSMotion(0);
     for (SMotionIt m_it=m_SMotions.begin(); m_it!=m_SMotions.end(); m_it++){
-        *m_it = new CSMotion();
-        if (!(*m_it)->Load(F)){
+        *m_it = xr_new<CSMotion>();
+        if (!(*m_it)->Load(*F)){
             ELog.DlgMsg(mtError,"Motions has different version. Load failed.");
-            _DELETE(*m_it);
+            xr_delete(*m_it);
             m_SMotions.clear();
-            break;
+            FS.r_close(F);
+            return false;
         }
 	  	if (!CheckBoneCompliance(*m_it)){
         	ClearSMotions();
-            ELog.DlgMsg(mtError,"Motions file '%s' has different bone names. Load failed.",fname);
-            _DELETE(m_it);
-            return;
+            ELog.DlgMsg(mtError,"Load failed.",fname);
+            xr_delete(&*m_it);
+            FS.r_close(F);
+            return false;
         }
     }
+	FS.r_close(F);
+	return true;
+}
+*/
+bool CEditableObject::AppendSMotion(LPCSTR fname, SMotionVec* inserted)
+{
+	VERIFY(IsSkeleton());
+
+    bool bRes	= true;
+    
+	LPCSTR ext	= strext(fname);
+    if (0==stricmp(ext,".skl")){
+        CSMotion* M = xr_new<CSMotion>();
+        if (!M->LoadMotion(fname)){
+            ELog.Msg(mtError,"Motion '%s' can't load. Append failed.",fname);
+            xr_delete(M);
+            bRes = false;
+        }else{
+        	string256 name;
+			_splitpath(fname,0,0,name,0);
+            if (CheckBoneCompliance(M)){
+                M->SortBonesBySkeleton(m_Bones);
+                string256 			m_name;
+                GenerateSMotionName	(m_name,name,M);
+                M->SetName			(m_name);
+                m_SMotions.push_back(M);
+                if (inserted)		inserted->push_back(M);
+                // optimize
+                M->Optimize			();
+            }else{
+                ELog.Msg(mtError,"Append failed.",fname);
+                xr_delete(M);
+	            bRes = false;
+            }
+        }
+    }else if (0==stricmp(ext,".skls")){
+        IReader* F	= FS.r_open(fname);
+        if (!F){ 
+        	ELog.Msg(mtError,"Can't open file '%s'.",fname);
+            bRes = false;
+    	}
+        if (bRes){
+            // object motions
+            int cnt 	= F->r_u32();
+            for (int k=0; k<cnt; k++){
+                CSMotion* M	= xr_new<CSMotion>();
+                if (!M->Load(*F)){
+                    ELog.Msg(mtError,"Motion '%s' has different version. Load failed.",M->Name());
+                    xr_delete(M);
+                    bRes = false;
+                    break;
+                }
+                if (!CheckBoneCompliance(M)){
+                    xr_delete(M);
+                    bRes = false;
+                    break;
+                }
+                if (bRes){
+                    M->SortBonesBySkeleton(m_Bones);
+                    string256 			m_name;
+                    GenerateSMotionName	(m_name,M->Name(),M);
+                    M->SetName			(m_name);
+                    m_SMotions.push_back(M);
+                    if (inserted)		inserted->push_back(M);
+                    // optimize
+                    M->Optimize			();
+                }
+            }
+        }
+        FS.r_close(F);
+    }
+    return bRes;
 }
 
-void CEditableObject::SaveSMotions(const char* fname){
-	CFS_Memory F;
-    F.Wdword		(m_SMotions.size());
+void CEditableObject::ClearSMotions()
+{
+	SetActiveSMotion(0);
+    for(SMotionIt m_it=m_SMotions.begin(); m_it!=m_SMotions.end();m_it++)xr_delete(*m_it);
+    m_SMotions.clear();
+}
+
+bool CEditableObject::SaveSMotions(const char* fname)
+{
+	CMemoryWriter F;
+    F.w_u32		(m_SMotions.size());
     for (SMotionIt m_it=m_SMotions.begin(); m_it!=m_SMotions.end(); m_it++) (*m_it)->Save(F);
-    F.SaveTo		(fname,0);
+    return 		F.save_to(fname);
 }
 
-bool CEditableObject::RenameSMotion(const char* old_name, const char* new_name){
+bool CEditableObject::RenameSMotion(const char* old_name, const char* new_name)
+{
 	if (stricmp(old_name,new_name)==0) return true;
     if (FindSMotionByName(new_name)) return false;
 	CSMotion* M = FindSMotionByName(old_name); VERIFY(M);
@@ -283,78 +276,185 @@ bool CEditableObject::RenameSMotion(const char* old_name, const char* new_name){
     return true;
 }
 
-CSMotion* CEditableObject::FindSMotionByName	(const char* name, const CSMotion* Ignore){
-    SMotionVec& lst = m_SMotions;
-    for(SMotionIt m=lst.begin(); m!=lst.end(); m++)
-        if ((Ignore!=(*m))&&(stricmp((*m)->Name(),name)==0)) return (*m);
+CSMotion* CEditableObject::FindSMotionByName	(const char* name, const CSMotion* Ignore)
+{
+	if (name&&name[0]){
+        SMotionVec& lst = m_SMotions;
+        for(SMotionIt m=lst.begin(); m!=lst.end(); m++)
+            if ((Ignore!=(*m))&&(stricmp((*m)->Name(),name)==0)) return (*m);
+    }
     return 0;
 }
 
-void CEditableObject::GenerateSMotionName(char* buffer, const char* start_name, const CSMotion* M){
+void CEditableObject::GenerateSMotionName(char* buffer, const char* start_name, const CSMotion* M)
+{
 	strcpy(buffer,start_name);
     int idx = 0;
 	while(FindSMotionByName(buffer,M)){
-		sprintf( buffer, "%s_%d", start_name, idx );
+		sprintf( buffer, "%s_%2d", start_name, idx );
     	idx++;
     }
     strlwr(buffer);
 }
 
-void CEditableObject::UpdateBoneParenting(){
-    // update parenting
+ICF bool pred_sort_B(CBone* A, CBone* B)	
+{
+	return (xr_strcmp(A->Name().c_str(),B->Name().c_str())<0);
+}
+ICF void fill_bones_by_parent(BoneVec& bones,CBone* start)
+{
+    bones.push_back		(start);
+    for (BoneIt b_it=start->children.begin(); b_it!=start->children.end(); b_it++)
+    	fill_bones_by_parent(bones,*b_it);
+}
+void CEditableObject::PrepareBones()
+{
+	if (m_Bones.empty())return;
+	CBone* PARENT		= 0;
+    // clear empty parent
     for (BoneIt b_it=m_Bones.begin(); b_it!=m_Bones.end(); b_it++){
-        BoneIt parent=std::find_if(m_Bones.begin(),m_Bones.end(),fBoneNameEQ((*b_it)->Parent()));
-        (*b_it)->ParentIndex()=(parent==m_Bones.end())?-1:parent-m_Bones.begin();
+        BoneIt parent	= std::find_if(m_Bones.begin(),m_Bones.end(),fBoneNameEQ((*b_it)->ParentName()));
+        if (parent==m_Bones.end()){ 
+        	(*b_it)->SetParentName("");
+            VERIFY2		(0==PARENT,"Invalid object. Have more than 1 parent.");
+            PARENT		= *b_it;
+        }else{
+            BoneIt parent	= std::find_if(m_Bones.begin(),m_Bones.end(),fBoneNameEQ((*b_it)->ParentName()));
+            (*b_it)->parent	= (parent==m_Bones.end())?0:*parent;
+        }
     }
+    // sort by name
+    std::sort(m_Bones.begin(),m_Bones.end(),pred_sort_B);
+    // fill children
+    for (b_it=m_Bones.begin(); b_it!=m_Bones.end(); b_it++){
+        BoneIt parent	= std::find_if(m_Bones.begin(),m_Bones.end(),fBoneNameEQ((*b_it)->ParentName()));
+        if (parent!=m_Bones.end()) (*parent)->children.push_back(*b_it);
+    }
+    // manual sort
+    u32 b_cnt			= m_Bones.size();
+    m_Bones.clear		();
+    fill_bones_by_parent(m_Bones,PARENT);
+    VERIFY				(b_cnt==m_Bones.size());
+    // update SelfID
+    for (b_it=m_Bones.begin(); b_it!=m_Bones.end(); b_it++)
+        (*b_it)->SelfID		= b_it-m_Bones.begin();
+    VERIFY(0==m_Bones.front()->parent);
+/*    
+    for (b_it=m_Bones.begin(); b_it!=m_Bones.end(); b_it++)
+    	Msg("%20s - %20s",(*b_it)->Name().c_str(),(*b_it)->ParentName().c_str());
+*/
+    CalculateBindPose		();
 }
 
-CBone* CEditableObject::FindBoneByName(const char* name){
-	BoneIt parent = std::find_if(m_Bones.begin(),m_Bones.end(),fBoneNameEQ(name));
-    return (parent==m_Bones.end())?0:*parent;
+BoneIt CEditableObject::FindBoneByNameIt(const char* name)
+{
+	return std::find_if(m_Bones.begin(),m_Bones.end(),fBoneNameEQ(name));
 }
 
-int	CEditableObject::GetBoneIndexByWMap(const char* wm_name){
+int CEditableObject::FindBoneByNameIdx(LPCSTR name)
+{
+	BoneIt b_it = FindBoneByNameIt(name);
+    return (b_it==m_Bones.end())?-1:b_it-m_Bones.begin();
+}
+
+CBone* CEditableObject::FindBoneByName(const char* name)
+{
+	BoneIt b_it = FindBoneByNameIt(name);
+    return (b_it==m_Bones.end())?0:*b_it;
+}
+
+int CEditableObject::GetRootBoneID()
+{
+    for (BoneIt b_it=m_Bones.begin(); b_it!=m_Bones.end(); b_it++)
+    	if ((*b_it)->IsRoot()) return b_it-m_Bones.begin();
+    THROW;
+    return -1;
+}
+
+int CEditableObject::PartIDByName(LPCSTR name)
+{
+	for (BPIt it=m_BoneParts.begin(); it!=m_BoneParts.end(); it++)
+    	if (it->alias==name) return it-m_BoneParts.begin();
+    return -1;
+} 
+
+shared_str CEditableObject::BoneNameByID(int id)
+{
+	VERIFY((id>=0)&&(id<(int)m_Bones.size()));
+    return m_Bones[id]->Name();
+}
+
+u16	CEditableObject::GetBoneIndexByWMap(const char* wm_name)
+{
 	BoneIt bone = std::find_if(m_Bones.begin(),m_Bones.end(),fBoneWMNameEQ(wm_name));
-    return (bone==m_Bones.end())?-1:bone-m_Bones.begin();
+    return (bone==m_Bones.end())?BI_NONE:(u16)(bone-m_Bones.begin());
 }
 
-void CEditableObject::GetBoneWorldTransform(DWORD bone_idx, float t, CSMotion* motion, Fmatrix& matrix){
+void CEditableObject::GetBoneWorldTransform(u32 bone_idx, float t, CSMotion* motion, Fmatrix& matrix)
+{
 	VERIFY(bone_idx<m_Bones.size());
     int idx	= bone_idx;
     matrix.identity();
-    INTVec lst;
-    do{ lst.push_back(idx); }while((idx=m_Bones[idx]->ParentIndex())>-1);
+    IntVec lst;
+    do{ lst.push_back(idx); }while((idx=m_Bones[idx]->Parent()?m_Bones[idx]->Parent()->SelfID:-1)>-1);
     for (int i=lst.size()-1; i>=0; i--){
     	idx = lst[i];
-	    DWORD flag	= motion->GetMotionFlag(idx);
+	    Flags8 flags	= motion->GetMotionFlags(idx);
     	Fvector T,R;
         Fmatrix rot, mat;
-        motion->Evaluate(idx,t,T,R);
-        if (flag&WORLD_ORIENTATION){
-            rot.setHPB(-R.x,-R.y,R.z);
+        motion->_Evaluate(idx,t,T,R);
+        if (flags.is(st_BoneMotion::flWorldOrient)){
+            rot.setXYZi(R.x,R.y,R.z);
             mat.identity();
             mat.c.set(T);
-            mat.mul2(matrix);
+            mat.mulA_43(matrix);
             mat.i.set(rot.i);
             mat.j.set(rot.j);
             mat.k.set(rot.k);
         }else{
-            mat.setHPB(-R.x,-R.y,R.z);
+            mat.setXYZi(R.x,R.y,R.z);
             mat.c.set(T);
-            mat.mul2(matrix);
+            mat.mulA_43(matrix);
         }
         matrix.set(mat);
     }
 }
 
-bool CEditableObject::CheckBoneCompliance(CSMotion* M){
+bool CEditableObject::CheckBoneCompliance(CSMotion* M)
+{
 	VERIFY(M);
+/*
     BoneMotionVec& lst = M->BoneMotions();
-	if (m_Bones.size()!=lst.size()) return false;
-    for(BoneMotionIt bm_it=lst.begin(); bm_it!=lst.end(); bm_it++){
-    	if (!FindBoneByName(bm_it->name)) return false;
+	if (m_Bones.size()!=lst.size()){
+		Log		("!Different bone count.\nObject has '%d' bones. Motion has '%d' bones.",m_Bones.size(),lst.size());
+    	return false;
     }
+    for(BoneMotionIt bm_it=lst.begin(); bm_it!=lst.end(); bm_it++)
+    	if (!FindBoneByName(*bm_it->name)){
+        	Log		("!Can't find bone '%s' in object.",bm_it->name);
+        	return false;
+        }
+*/
+    for(BoneIt b_it=m_Bones.begin(); b_it!=m_Bones.end(); b_it++)
+    	if (!M->FindBoneMotion((*b_it)->Name())){
+        	Log		("!Can't find bone '%s' in motion.",*(*b_it)->Name());
+        	return false;
+        }
     return true;
 }
 
-
+void CEditableObject::OptimizeSMotions()
+{
+#ifdef _EDITOR
+	SPBItem* pb				= UI->ProgressStart(m_SMotions.size(),"Motions optimizing...");
+#endif
+	for (SMotionIt s_it=m_SMotions.begin(); s_it!=m_SMotions.end(); s_it++){
+        (*s_it)->Optimize	();
+#ifdef _EDITOR
+		pb->Inc				();
+#endif
+	}
+#ifdef _EDITOR
+    UI->ProgressEnd				(pb);
+#endif
+}
