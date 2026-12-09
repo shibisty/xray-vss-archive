@@ -2,8 +2,8 @@
 
 | Segment | Commits | Messages | Tag text | Binary check |
 |---|---|---|---|---|
-| build-1097 | 739 | ✅ 2026-12-09 | ✅ | archive listing; build number = date formula |
-| build-1098 | 37 | — | — | — |
+| build-1097 | 739 | ✅ 2026-12-09 | ✅ | archive listing only (exe inside SFX) |
+| build-1098 | 37 | ✅ 2026-12-09 | ✅ | ✅ PE link time + string literals |
 | build-1114 | 2530 | — | — | — |
 | build-1096 | 311 | — | — | — |
 | build-1154 | 2106 | — | — | — |
