@@ -5,7 +5,7 @@
 | build-1097 | 739 | ✅ 2026-12-09 | ✅ | archive listing only (exe inside SFX) |
 | build-1098 | 37 | ✅ 2026-12-09 | ✅ | ✅ PE link time + string literals |
 | build-1114 | 2530 | ✅ 2026-12-09 | ✅ | ✅ PE link time + engine.log "build 1114" |
-| build-1096 | 311 | — | — | — |
+| build-1096 | 311 | ✅ 2026-12-09 | ✅ | ✅ PE link time |
 | build-1154 | 2106 | — | — | — |
 | build-1230 | 1800 | — | — | — |
 | build-1233 | 163 | — | — | — |
