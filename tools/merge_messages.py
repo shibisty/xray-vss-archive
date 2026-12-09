@@ -56,7 +56,7 @@ def main():
             if sha in drafts:
                 errors.append(f"{f.name}:{n}: duplicate {sha[:10]}")
             subj = d.get("subject", "").strip()
-            if not re.match(r"^[\w./!+-]+(?:[ /][\w./!+-]+)*: \S", subj) or "\n" in subj:
+            if not re.match(r"^[\w./!+-]+(?:(?:, |[ /])[\w./!+-]+)*: \S", subj) or "\n" in subj:
                 errors.append(f"{f.name}:{n}: {sha[:10]}: subject needs '<area>: ...': {subj!r}")
             if len(subj) > 72:
                 errors.append(f"{f.name}:{n}: {sha[:10]}: subject is {len(subj)} chars")

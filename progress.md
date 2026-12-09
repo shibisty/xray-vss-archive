@@ -2,7 +2,7 @@
 
 | Segment | Commits | Messages | Tag text | Binary check |
 |---|---|---|---|---|
-| build-1097 | 739 | — | — | — |
+| build-1097 | 739 | ✅ 2026-12-09 | ✅ | archive listing; build number = date formula |
 | build-1098 | 37 | — | — | — |
 | build-1114 | 2530 | — | — | — |
 | build-1096 | 311 | — | — | — |
