@@ -2,7 +2,11 @@
 """
 Assemble final messages of a segment from drafts.
 
-  python tools/merge_messages.py SEGMENT_DIR
+  python tools/merge_messages.py SEGMENT_DIR [--carry-to OTHER_SEGMENT_DIR]
+
+--carry-to: drafts whose sha is not in this segment (because a checkpoint was moved after the drafts were
+written) are appended to OTHER_SEGMENT_DIR/draft-carry.jsonl instead of failing; dump_segment.py --skip then
+leaves those commits out of the other segment's batches.
 
 SEGMENT_DIR holds segment.json (from dump_segment.py) and draft-*.jsonl, one object per commit:
   {"sha": "<original sha>", "subject": "<area>: <English subject>", "en": "<English body>", "ru": "<Russian>"}
@@ -38,6 +42,8 @@ def main():
     commits = {c["sha"]: c for c in seg["commits"]}
     drafts: dict[str, dict] = {}
     errors = []
+    carry_to = Path(sys.argv[sys.argv.index("--carry-to") + 1]) if "--carry-to" in sys.argv else None
+    carried: list[str] = []
     for f in sorted(sd.glob("draft-*.jsonl")):
         for n, line in enumerate(f.read_text("utf-8").splitlines(), 1):
             if not line.strip():
@@ -50,6 +56,9 @@ def main():
             sha = d.get("sha", "")
             full = [s for s in commits if s.startswith(sha)] if len(sha) >= 7 else []
             if len(full) != 1:
+                if carry_to is not None and len(sha) == 40:
+                    carried.append(line)  # belongs to another segment (checkpoint moved)
+                    continue
                 errors.append(f"{f.name}:{n}: sha {sha!r} is not a commit of {seg['tag']}")
                 continue
             sha = full[0]
@@ -78,6 +87,12 @@ def main():
             msg = build_message(drafts[c["sha"]], seg, c)
             f.write(json.dumps({"sha": c["sha"], "message": msg}, ensure_ascii=False) + "\n")
     print(f"{seg['tag']}: {len(commits)} messages -> {out}")
+    if carried:
+        carry_to.mkdir(parents=True, exist_ok=True)
+        cf = carry_to / "draft-carry.jsonl"
+        with open(cf, "a", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(carried) + "\n")
+        print(f"{len(carried)} drafts of other segments carried to {cf}")
 
 
 if __name__ == "__main__":

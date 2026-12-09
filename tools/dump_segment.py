@@ -57,19 +57,29 @@ def main():
     ap.add_argument("out", type=Path)
     ap.add_argument("--max-chars", type=int, default=120000)
     ap.add_argument("--diff-chars", type=int, default=5000)
+    ap.add_argument("--skip", type=Path, action="append", default=[],
+                    help="draft *.jsonl whose shas are already written: kept in segment.json, not in batches")
     a = ap.parse_args()
 
     seg = next(s for s in segments() if s["tag"] == a.tag)
     rng = f"{seg['prev_sha']}..{seg['sha']}" if seg["prev_sha"] else seg["sha"]
     shas = git(a.repo, "rev-list", "--reverse", rng).split()
     a.out.mkdir(parents=True, exist_ok=True)
+    skip = {json.loads(l)["sha"] for f in a.skip for l in f.read_text("utf-8").splitlines() if l.strip()}
 
     batches: list[list[str]] = [[]]
     size = 0
     commits = []
+    skipped = 0
     for sha in shas:
         meta = git(a.repo, "log", "-1", "--format=%an%x00%ad%x00%B", "--date=iso", sha).split("\x00")
         author, date, orig = meta[0], meta[1], fix_mojibake(meta[2].strip())
+        if sha in skip:
+            vss = "" if not orig or orig.startswith(SERVICE) else orig
+            commits.append({"sha": sha, "author": author, "date": date, "vss_comment": vss,
+                            "service": bool(orig) and orig.startswith(SERVICE[0])})
+            skipped += 1
+            continue
         stat = git(a.repo, "show", "--format=", "--stat=200", "--stat-graph-width=8", "--summary", sha).rstrip()
         nfiles = stat.count("\n")
         if nfiles > 40:  # bulk import: list directories, not the diff
@@ -100,7 +110,7 @@ def main():
         (a.out / f"batch-{i:03d}.txt").write_text("".join(b), "utf-8")
     (a.out / "segment.json").write_text(json.dumps(
         {**seg, "commits": commits, "batches": len(batches)}, ensure_ascii=False, indent=1), "utf-8")
-    print(f"{a.tag}: {len(shas)} commits, {len(batches)} batches -> {a.out}")
+    print(f"{a.tag}: {len(shas)} commits ({skipped} already drafted), {len(batches)} batches -> {a.out}")
 
 
 if __name__ == "__main__":
