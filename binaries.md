@@ -19,10 +19,18 @@ How a checkpoint is checked against a leaked build (binaries are only read, neve
 | 1154 | 2002-08-28 | Aug 28 2002 | XR_3DA.exe 15:11, xrCPU_Pipe 15:11, xrGame 21:52 (also xrCDB.dll 08-23 13:47, ODE.DLL 08-25 12:11) | `87d1103` (08-28 20:51) | confirmed: engine.log "build 1154"; the check-ins between 15:11 and 20:51 touch only xrGame (linked 21:52); none follow until the next day |
 | 1230 | 2002-11-12 | Nov 12 2002 | XR_3DA.exe 17:55, xrCPU_Pipe 17:13, xrGame 18:14 (xrCDB.dll 10-23) | `afa3923` (11-12 17:28) | confirmed: engine.log "build 1230"; no later check-ins that day |
 | 1233 | 2002-11-15 | Nov 15 2002 | XR_3DA.exe 12:08, xrCPU_Pipe 12:09, xrGame 12:10 | **moved** `d7658d7` (17:50) → `0a4ff2a` (11:57) | the README checkpoint was ~30 check-ins after the link time; literals of check-ins up to 11:02 present (`* MEMORY USAGE: %d K`), of 15:08 and 17:50 absent (`%.3f %.3f %.3f %8X…`, `g_team`, `Pursuit something`). See the time-zone note below |
+| 1265 | 2002-12-17 | Dec 17 2002 | XR_3DA.exe 08:04, xrCPU_Pipe 08:04, xrGame 08:06 (xrCDB.dll 11-26) | **moved** `7468426` (18:05) → `5e098db` (07:51) | the README checkpoint was ~45 check-ins after the build. The 07:58 check-in removed the only two occurrences of `"GameData\shaders.xr"` (device.h, Device_create.cpp), yet the exe still contains the string: the exe was compiled from sources taken before 07:58. At 07:51 Oles' Visual Studio .NET created a VSS probe file `~sak*.tmp`, i.e. the solution was opened for this build. `StalkerGameData$` (08:45–08:50) is absent too |
+| 1465 | 2003-03-05 | Mar 5 2003 (xrCore.dll) | xrCore 11:34, XR_3DA.exe 16:52, xrCPU_Pipe 16:52, xrGame 16:54 (xrCDB.dll 02-10) | `c0a5569` (03-05 15:48) | confirmed: last check-in of the day precedes the link time |
 
-### Time zone of the commit dates
+### Time zone of the commit dates (resolved by build 1265)
 
-Git stores the VSS dates with offset +0000, but VSS recorded the local time of the client machine, and GSC
+The commit dates are **UTC**, as stored. Build 1265 decides it: the exe linked at 08:04 UTC does not contain the
+change committed at 07:58, which would be impossible if the dates were Kyiv (UTC+2) or Moscow (UTC+3) time
+(the change would then be two or three hours older than the build). The rule therefore stays "last check-in
+before the link time", keeping in mind that a build is compiled from sources taken some minutes before linking,
+so check-ins made during compilation may be missing from it. For 1233 this confirms `0a4ff2a` (11:57).
+
+Earlier note, kept for the record: Git stores the VSS dates with offset +0000, but VSS recorded the local time of the client machine, and GSC
 worked in Kyiv (UTC+2 in winter, UTC+3 in summer). For builds 1098, 1114, 1096, 1154 and 1230 the result is the
 same whether the dates are UTC or Kyiv time. For 1233 it is not: taking the dates as UTC the last check-in
 before the link (12:08–12:10 UTC) is `0a4ff2a` at 11:57; taking them as Kyiv time it would be `a67368a`
