@@ -29,9 +29,25 @@ them the SHAs).
 
 A build's commit is the **last archive commit before midnight (UTC+3) that ends the xrCore build date**
 (the date comes from the archive name, i.e. the xrCore log line). This is approximate until checked against
-the exe/dll timestamps of the binaries. Builds whose number and date disagree (1096, 1833, 1842, 1850 vs
-1851, 2205/2215 vs 2212/2218, 2571 vs 2559, 2945 vs 2939) are placed by date. Builds 749, 756, 788 predate
-the archive, 3120 postdates it.
+the exe/dll timestamps of the binaries. Builds 749, 756, 788 predate the archive, 3120 postdates it.
+
+### Why build numbers are not in date order
+
+The build number is computed by the engine from the compile date (`__DATE__`), in `xr_3da/log.cpp`
+(later `xrCore`):
+
+```cpp
+for (mcnt=6; mcnt<mnum; mcnt++) build+=day_in_month[mcnt];   // counts days from July only
+build+=dnum;
+Msg("\"%s\" build %d\nCompilation date: %s\n", "XRay Engine", build+(ynum-1999)*365, __DATE__);
+```
+
+The loop starts at July, so from January to June the number is just *day of month + (year-1999)*365*:
+2 Feb 2002 gives 1097, 19 May 2002 gives 1114, **1 Jun 2002 gives 1096**, 28 Aug 2002 gives 31+28+1095 = 1154.
+Every January the counter falls back by ~180. The formula reproduces the number of every build in
+`builds.tsv` from its xrCore date (749 … 2945); 3120 (19 Aug 2007) no longer matches it. So the dates are
+authoritative and the checkpoints are ordered by date: 1097, 1098, 1114, **1096**, 1154, …; likewise 1851
+comes before 1828, 2212/2218 before 2205, 2571 before 2559, 2945 before 2939.
 
 ## Commit message format
 
