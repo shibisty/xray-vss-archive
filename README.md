@@ -97,3 +97,6 @@ Pristine tag objects are kept in `refs/original-tags/*`, so the tags can be re-d
 [![Patreon](https://c5.patreon.com/external/logo/become_a_patron_button.png)](https://www.patreon.com/cw/shibisty)
 
 If this project helps you, consider supporting its development on Patreon ❤️
+
+`drafts/<tag>-carry.jsonl`: drafts already written for commits that moved into that segment when a checkpoint
+was corrected; pass them to `dump_segment.py --skip` and copy them into the segment directory before merging.
