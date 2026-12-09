@@ -10,7 +10,7 @@
 | build-1230 | 1800 | ✅ 2026-12-09 | ✅ | ✅ PE link time + engine.log "build 1230" |
 | build-1233 | 134 | ✅ 2026-12-09 | ✅ | ⚠️ checkpoint moved by PE link time (see binaries.md) |
 | build-1265 | 1273 | ✅ 2026-12-09 | ✅ | ⚠️ checkpoint moved: exe built from sources at 07:51 (see binaries.md) |
-| build-1465 | 2974 | — | — | — |
+| build-1465 | 2974 | ✅ 2026-12-09 | ✅ | ✅ PE link time + log "xrCore build 1465"; imports d3d9.dll |
 | build-1469 | 2710 | — | — | — |
 | build-1472 | 113 | — | — | — |
 | build-1475 | 1914 | — | — | — |
