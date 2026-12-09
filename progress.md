@@ -7,8 +7,8 @@
 | build-1114 | 2530 | ✅ 2026-12-09 | ✅ | ✅ PE link time + engine.log "build 1114" |
 | build-1096 | 311 | ✅ 2026-12-09 | ✅ | ✅ PE link time |
 | build-1154 | 2106 | ✅ 2026-12-09 | ✅ | ✅ PE link time + engine.log "build 1154" |
-| build-1230 | 1800 | — | — | — |
-| build-1233 | 134 | — | — | — |
+| build-1230 | 1800 | ✅ 2026-12-09 | ✅ | ✅ PE link time + engine.log "build 1230" |
+| build-1233 | 134 | ✅ 2026-12-09 | ✅ | ⚠️ checkpoint moved by PE link time (see binaries.md) |
 | build-1265 | 1317 | — | — | — |
 | build-1465 | 2930 | — | — | — |
 | build-1469 | 2710 | — | — | — |
