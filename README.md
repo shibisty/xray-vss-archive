@@ -1,5 +1,11 @@
 # museum-notes: annotating the X-Ray VSS archive
 
+[![Patreon](https://c5.patreon.com/external/logo/become_a_patron_button.png)](https://www.patreon.com/cw/shibisty)
+
+Part of the X-Ray renderer museum: [blender-xray](https://github.com/shibisty/blender-xray) shows the
+original X-Ray renderers inside Blender. The messages and tags are written with
+[claude-commit-changer](https://github.com/shibisty/claude-commit-changer).
+
 *Notes branch of [`shibisty/xray-vss-archive`](https://github.com/shibisty/xray-vss-archive). It shares no
 history with `default` and contains no engine code.*
 
@@ -22,7 +28,10 @@ them the SHAs).
 |---|---|
 | `builds.tsv` | build → xrCore date → original commit, sorted by date; `commits_in_segment` = commits after the previous checkpoint |
 | `messages/build-<N>.jsonl` | new messages for the segment that ends at build N: `{"sha": "<original>", "message": "..."}` per line |
-| `builds/build-<N>.md` | tag text for build N: what is new since the previous build (bilingual) |
+| `builds/build-<N>.md` | tag text body for build N (Markdown, English then Russian): what is new since the previous build; first line = tag title |
+| `templates/header.md`, `templates/footer.md` | Patreon and project links added to every tag text |
+| `tags/build-<N>.md` | final tag texts = title + header + body + footer, made by `tools/render_tags.py` |
+| `tools/` | `dump_segment.py` (diffs of a segment in batches), `merge_messages.py` (checks drafts, adds trailers), `render_tags.py`, `WRITING_GUIDE.md` (rules for messages) |
 | `progress.md` | which segments are done |
 
 ## Checkpoints
@@ -64,3 +73,27 @@ VSS-Comment: <original VSS comment, decoded from cp1251, if there was one>
 
 `<area>` is the module (`xrCore`, `xr_3da`, `xrGame/AI`, `xrRender_R2`, `Editors/LevelEditor`, …). VSS
 service commits ("Temporary file created by Visual Studio .NET…") are labelled as such.
+
+## Workflow for one segment
+
+```powershell
+python tools/dump_segment.py ..\xray-vss-archive build-<N> <scratch>\seg-<N>    # batches of diffs
+# write <scratch>\seg-<N>\draft-*.jsonl following tools/WRITING_GUIDE.md
+python tools/merge_messages.py <scratch>\seg-<N>                                 # -> messages/build-<N>.jsonl
+# write builds/build-<N>.md, then
+python tools/render_tags.py                                                      # -> tags/
+python <claude-commit-changer>\rebuild.py ..\xray-vss-archive --source original/default --branch default `
+    --messages messages --tag-texts tags --tags "build-*" --apply
+```
+
+Pristine tag objects are kept in `refs/original-tags/*`, so the tags can be re-derived after every rebuild.
+
+## Links
+
+- [blender-xray](https://github.com/shibisty/blender-xray): the X-Ray renderer museum in Blender
+- [claude-commit-changer](https://github.com/shibisty/claude-commit-changer): the tool used to rewrite the messages (`rebuild.py`)
+- [ixray-team/xray-vss-archive](https://github.com/ixray-team/xray-vss-archive): the source archive
+
+[![Patreon](https://c5.patreon.com/external/logo/become_a_patron_button.png)](https://www.patreon.com/cw/shibisty)
+
+If this project helps you, consider supporting its development on Patreon ❤️
