@@ -14,7 +14,7 @@ FORK = "https://github.com/shibisty/xray-vss-archive"
 rows = [r for r in csv.DictReader(open(NOTES / "builds.tsv", encoding="utf-8"), delimiter="\t")
         if r["original_sha"] != "-"]
 done = set(re.findall(r"^\| build-(\d+) \| \d+ \| ✅", (NOTES / "progress.md").read_text("utf-8"), re.M))
-moved = {"1233", "1265", "1469", "1472", "1475", "1510", "1512", "1537", "1558", "1569", "1580"}
+moved = {"1233", "1265", "1469", "1472", "1475", "1510", "1512", "1537", "1558", "1569", "1580", "1610"}
 # numbers not in date order (see the formula note)
 order = [int(r["build"]) for r in rows]
 out_of_order = {str(b) for i, b in enumerate(order) if i > 0 and b < order[i - 1]}
@@ -84,7 +84,7 @@ an older R2 DLL from 11 July. For 1510 the archive holds only binaries of the ne
 the last check-in before the logged run of 1510, an upper bound. 1512 is the last check-in before its link at
 11:20 UTC. The binaries in the 1537 archive are the 1569 build with the date in xrCore.dll overwritten, so the 1537 tag stays on
 the last check-in of 15 September as an upper bound. 1558 matches its xrGame.dll (09:37 UTC): the tag is the last
-check-in before the first one missing from it. 1569 and 1580 are the last check-ins before their engine builds.
+check-in before the first one missing from it. 1569 and 1580 are the last check-ins before their engine builds; 1610 is the last check-in before the first one missing from its binaries.
 """
 
 RU = f"""## Билды X-Ray 1.0 времён разработки (план)
