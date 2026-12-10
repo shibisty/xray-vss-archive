@@ -15,8 +15,8 @@
 | build-1472 | 198 | ✅ 2026-12-10 | ✅ | ⚠️ checkpoint moved: day build, R2 relinked 12:04 (see binaries.md) |
 | build-1475 | 1879 | ✅ 2026-12-10 | ✅ | ⚠️ checkpoint moved: sources taken 05:54–07:49; R2 DLL from 07-11 (see binaries.md) |
 | build-1510 | 1039 | ✅ 2026-12-10 | ✅ | ⚠️ no binaries of the build; checkpoint = upper bound from the log (see binaries.md) |
-| build-1512 | 110 | — | — | — |
-| build-1537 | 761 | — | — | — |
+| build-1512 | 80 | ✅ 2026-12-10 | ✅ | moved to the last check-in before the link (see binaries.md) |
+| build-1537 | 791 | ✅ 2026-12-10 | ✅ | ⚠️ archive binaries are from mid-October; checkpoint kept as an upper bound (see binaries.md) |
 | build-1558 | 918 | — | — | — |
 | build-1569 | 622 | — | — | — |
 | build-1580 | 841 | — | — | — |

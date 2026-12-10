@@ -14,7 +14,7 @@ FORK = "https://github.com/shibisty/xray-vss-archive"
 rows = [r for r in csv.DictReader(open(NOTES / "builds.tsv", encoding="utf-8"), delimiter="\t")
         if r["original_sha"] != "-"]
 done = set(re.findall(r"^\| build-(\d+) \| \d+ \| ✅", (NOTES / "progress.md").read_text("utf-8"), re.M))
-moved = {"1233", "1265", "1469", "1472", "1475", "1510"}
+moved = {"1233", "1265", "1469", "1472", "1475", "1510", "1512", "1537"}
 # numbers not in date order (see the formula note)
 order = [int(r["build"]) for r in rows]
 out_of_order = {str(b) for i, b in enumerate(order) if i > 0 and b < order[i - 1]}
@@ -81,7 +81,9 @@ it was linked at 08:04 UTC. This build also shows that the commit dates are UTC.
 taken between 10:06 and 10:58 (strings of later check-ins are missing); for 1472 two archives hold the day build
 of 12 May, whose R2 DLL was relinked at 12:04, and one holds a night build of 11→12 May. 1475 was built from sources taken between 05:54 and 07:49 and ships
 an older R2 DLL from 11 July. For 1510 the archive holds only binaries of the next day (build 1511); the tag is
-the last check-in before the logged run of 1510, an upper bound.
+the last check-in before the logged run of 1510, an upper bound. 1512 is the last check-in before its link at
+11:20 UTC. The binaries in the 1537 archive are a mid-October build with a stale label, so the 1537 tag stays on
+the last check-in of 15 September as an upper bound.
 """
 
 RU = f"""## Билды X-Ray 1.0 времён разработки (план)
@@ -120,7 +122,9 @@ RU = f"""## Билды X-Ray 1.0 времён разработки (план)
 более поздних check-in'ов в нём нет); для 1472 два архива содержат дневную сборку 12 мая, DLL R2 которой
 пересобрана в 12:04, а один — ночную сборку 11→12 мая. 1475 собран из исходников, взятых между 05:54 и 07:49, а DLL R2 в нём
 старая, от 11 июля. Для 1510 в архиве только бинарники следующего дня (билд 1511); тег стоит на последнем
-check-in'е перед записанным в логе запуском 1510 — это верхняя граница.
+check-in'е перед записанным в логе запуском 1510 — это верхняя граница. 1512 — последний check-in перед
+линковкой в 11:20 UTC. Бинарники в архиве 1537 — сборка середины октября со старой пометкой, поэтому тег 1537
+остаётся на последнем check-in'е 15 сентября как верхняя граница.
 """
 
 
