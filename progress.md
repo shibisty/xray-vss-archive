@@ -12,7 +12,7 @@
 | build-1265 | 1273 | ✅ 2026-12-09 | ✅ | ⚠️ checkpoint moved: exe built from sources at 07:51 (see binaries.md) |
 | build-1465 | 2974 | ✅ 2026-12-09 | ✅ | ✅ PE link time + log "xrCore build 1465"; imports d3d9.dll |
 | build-1469 | 2616 | — | — | — |
-| build-1472 | 198 | — | — | — |
+| build-1472 | 198 | ✅ 2026-12-10 | ✅ | ⚠️ checkpoint moved: day build, R2 relinked 12:04 (see binaries.md) |
 | build-1475 | 1914 | — | — | — |
 | build-1510 | 999 | — | — | — |
 | build-1512 | 106 | — | — | — |
