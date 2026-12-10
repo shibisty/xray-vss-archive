@@ -28,11 +28,11 @@
 | build-1851 | 1648 | ✅ 2026-12-10 | ✅ | moved to last check-in before the 17:43 core link |
 | build-1828 | 799 | ✅ 2026-12-11 | ✅ | moved to last check-in before the 13:28 core link |
 | build-1829 | 110 | ✅ 2026-12-11 | ✅ | moved to last check-in before the 17:11 core link |
-| build-1834 | 402 | — | — | — |
-| build-1835 | 142 | — | — | — |
-| build-1844 | 993 | — | — | — |
-| build-1849 | 302 | — | — | — |
-| build-1833 | 5147 | — | — | — |
+| build-1834 | 347 | ✅ 2026-12-11 | ✅ | moved to last check-in before the later (13:59) core link |
+| build-1835 | 139 | ✅ 2026-12-11 | ✅ | moved to last check-in before the 13:15 core link |
+| build-1844 | 978 | ✅ 2026-12-11 | ✅ | moved to last check-in before the 13:18 core link |
+| build-1849 | 352 | ✅ 2026-12-11 | ✅ | moved to last check-in before the later (09:48) core link |
+| build-1833 | 5170 | — | — | — |
 | build-1842 | 2293 | — | — | — |
 | build-1850 | 612 | — | — | — |
 | build-1865 | 2880 | — | — | — |
