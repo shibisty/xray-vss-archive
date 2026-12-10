@@ -23,9 +23,9 @@
 | build-1610 | 1517 | ✅ 2026-12-10 | ✅ | moved to last check-in before 10:54 (R1/xrGame strings absent) |
 | build-1616 | 599 | ✅ 2026-12-10 | ✅ | kept: last check-in before the 21:17 core link |
 | build-1623 | 393 | ✅ 2026-12-10 | ✅ | moved to last check-in before the 14:22 core link |
-| build-1629 | 200 | — | — | — |
-| build-1632 | 118 | — | — | — |
-| build-1851 | 1628 | — | — | — |
+| build-1629 | 171 | ✅ 2026-12-10 | ✅ | moved to last check-in before the 14:48 core link |
+| build-1632 | 126 | ✅ 2026-12-10 | ✅ | moved to last check-in before the 12:29 core link |
+| build-1851 | 1649 | — | — | — |
 | build-1828 | 833 | — | — | — |
 | build-1829 | 93 | — | — | — |
 | build-1834 | 384 | — | — | — |
