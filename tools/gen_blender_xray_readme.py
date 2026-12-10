@@ -14,7 +14,7 @@ FORK = "https://github.com/shibisty/xray-vss-archive"
 rows = [r for r in csv.DictReader(open(NOTES / "builds.tsv", encoding="utf-8"), delimiter="\t")
         if r["original_sha"] != "-"]
 done = set(re.findall(r"^\| build-(\d+) \| \d+ \| ✅", (NOTES / "progress.md").read_text("utf-8"), re.M))
-moved = {"1233", "1265", "1469", "1472", "1475"}
+moved = {"1233", "1265", "1469", "1472", "1475", "1510"}
 # numbers not in date order (see the formula note)
 order = [int(r["build"]) for r in rows]
 out_of_order = {str(b) for i, b in enumerate(order) if i > 0 and b < order[i - 1]}
