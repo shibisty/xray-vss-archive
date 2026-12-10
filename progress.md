@@ -25,8 +25,8 @@
 | build-1623 | 393 | ✅ 2026-12-10 | ✅ | moved to last check-in before the 14:22 core link |
 | build-1629 | 171 | ✅ 2026-12-10 | ✅ | moved to last check-in before the 14:48 core link |
 | build-1632 | 126 | ✅ 2026-12-10 | ✅ | moved to last check-in before the 12:29 core link |
-| build-1851 | 1649 | — | — | — |
-| build-1828 | 833 | — | — | — |
+| build-1851 | 1648 | ✅ 2026-12-10 | ✅ | moved to last check-in before the 17:43 core link |
+| build-1828 | 834 | — | — | — |
 | build-1829 | 93 | — | — | — |
 | build-1834 | 384 | — | — | — |
 | build-1835 | 142 | — | — | — |
