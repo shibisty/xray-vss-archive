@@ -18,9 +18,9 @@
 | build-1512 | 80 | ✅ 2026-12-10 | ✅ | moved to the last check-in before the link (see binaries.md) |
 | build-1537 | 791 | ✅ 2026-12-10 | ✅ | ⚠️ archive binaries are from mid-October; checkpoint kept as an upper bound (see binaries.md) |
 | build-1558 | 886 | ✅ 2026-12-10 | ✅ | moved to the last check-in before 09:27 (see binaries.md) |
-| build-1569 | 654 | — | — | — |
-| build-1580 | 841 | — | — | — |
-| build-1610 | 1577 | — | — | — |
+| build-1569 | 618 | ✅ 2026-12-10 | ✅ | moved to the last check-in before 11:08 (see binaries.md) |
+| build-1580 | 867 | ✅ 2026-12-10 | ✅ | moved to the last check-in before the link (see binaries.md) |
+| build-1610 | 1587 | — | — | — |
 | build-1616 | 529 | — | — | — |
 | build-1623 | 407 | — | — | — |
 | build-1629 | 186 | — | — | — |
