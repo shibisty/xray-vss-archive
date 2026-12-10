@@ -21,9 +21,9 @@
 | build-1569 | 618 | ✅ 2026-12-10 | ✅ | moved to the last check-in before 11:08 (see binaries.md) |
 | build-1580 | 867 | ✅ 2026-12-10 | ✅ | moved to the last check-in before the link (see binaries.md) |
 | build-1610 | 1517 | ✅ 2026-12-10 | ✅ | moved to last check-in before 10:54 (R1/xrGame strings absent) |
-| build-1616 | 599 | — | — | — |
-| build-1623 | 407 | — | — | — |
-| build-1629 | 186 | — | — | — |
+| build-1616 | 599 | ✅ 2026-12-10 | ✅ | kept: last check-in before the 21:17 core link |
+| build-1623 | 393 | ✅ 2026-12-10 | ✅ | moved to last check-in before the 14:22 core link |
+| build-1629 | 200 | — | — | — |
 | build-1632 | 118 | — | — | — |
 | build-1851 | 1628 | — | — | — |
 | build-1828 | 833 | — | — | — |
