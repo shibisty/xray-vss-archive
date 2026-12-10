@@ -2,8 +2,8 @@ X-Ray 1.0 build 1851 (xrCore 2004-01-26)
 
 ## English
 
-Five weeks after build 1632, over the New Year. This is the first build after a change in how the engine counts
-build numbers, so 1851 comes before 1828 in time. R2's deferred pipeline gets shadowed point and spot lights,
+Five weeks after build 1632, over the New Year. Build numbers are not in date order here: 1851 is older than
+build 1828. R2's deferred pipeline gets shadowed point and spot lights,
 an encoded G-buffer and new decompression paths. R1 gets per-pixel point lights and glows. Stalker AI is
 rebuilt on manager classes and a templated state machine. Physics objects can sleep and are synced over the
 network. Weapons get shell ejection, smoke and a shared shooting/explosion code path.
@@ -58,8 +58,8 @@ archive also holds the editors' C++Builder DLLs (01-27) and older `xrGame1/2/3/_
 
 ## Русский
 
-Пять недель после билда 1632, через Новый год. Это первый билд после смены способа подсчёта номеров сборок,
-поэтому по времени 1851 идёт раньше 1828. Отложенный конвейер R2 получает точечные и прожекторные источники с
+Пять недель после билда 1632, через Новый год. Номера сборок здесь идут не по порядку дат: 1851 старше
+билда 1828. Отложенный конвейер R2 получает точечные и прожекторные источники с
 тенями, закодированный G-буфер и новые пути распаковки. R1 получает попиксельные точечные источники и ореолы
 (glow). ИИ сталкеров перестроен на классах-менеджерах и шаблонном автомате состояний. Физические объекты умеют
 «засыпать» и синхронизируются по сети. У оружия появились выброс гильз, дым и общий код стрельбы и взрывов.
