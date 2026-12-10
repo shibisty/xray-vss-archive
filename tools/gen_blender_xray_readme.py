@@ -80,7 +80,8 @@ from 749 to 2945, so the dates are authoritative and the table is in date order.
 it was linked at 08:04 UTC. This build also shows that the commit dates are UTC. 1469 was built from sources
 taken between 10:06 and 10:58 (strings of later check-ins are missing); for 1472 two archives hold the day build
 of 12 May, whose R2 DLL was relinked at 12:04, and one holds a night build of 11→12 May. 1475 was built from sources taken between 05:54 and 07:49 and ships
-an older R2 DLL from 11 July.
+an older R2 DLL from 11 July. For 1510 the archive holds only binaries of the next day (build 1511); the tag is
+the last check-in before the logged run of 1510, an upper bound.
 """
 
 RU = f"""## Билды X-Ray 1.0 времён разработки (план)
@@ -118,7 +119,8 @@ RU = f"""## Билды X-Ray 1.0 времён разработки (план)
 Этот же билд показывает, что даты коммитов — UTC. 1469 собран из исходников, взятых между 10:06 и 10:58 (строк
 более поздних check-in'ов в нём нет); для 1472 два архива содержат дневную сборку 12 мая, DLL R2 которой
 пересобрана в 12:04, а один — ночную сборку 11→12 мая. 1475 собран из исходников, взятых между 05:54 и 07:49, а DLL R2 в нём
-старая, от 11 июля.
+старая, от 11 июля. Для 1510 в архиве только бинарники следующего дня (билд 1511); тег стоит на последнем
+check-in'е перед записанным в логе запуском 1510 — это верхняя граница.
 """
 
 
