@@ -20,7 +20,9 @@ Dandy 83, Slipch 75, Alexmx 33, Koan 22, Andrew 1.
 `'xrCore' build 1537, Sep 15 2003`, but every binary was linked between 2003-10-15 and 10-17 UTC, and they
 contain 789 strings added after 15 September, the newest from 2003-10-16. The archive's 15 September file dates
 and its `xray_dandy.log` (run on an ATI Mobility Radeon HD 3400, a GPU from 2008) were made much later with the
-clock set back. No other trace of build 1537 exists, so the tag stays on the last check-in of 15 September
+clock set back. They are in fact the files of build 1569: identical byte for byte except the `__DATE__` string
+in `xrCore.dll`, overwritten from "Oct 17" to "Sep 15" (and the header of `XR_3DA.exe`). No other trace of build 1537
+exists, so the tag stays on the last check-in of 15 September
 (15:40 UTC), an upper bound.
 
 ### What appeared in this segment
@@ -55,7 +57,8 @@ Dandy 83, Slipch 75, Alexmx 33, Koan 22, Andrew 1.
 `'xrCore' build 1537, Sep 15 2003`, но все бинарники слинкованы 15–17 октября 2003 UTC и содержат 789 строк,
 добавленных после 15 сентября, самая новая — от 2003-10-16. Даты файлов 15 сентября и `xray_dandy.log` (запуск
 на ATI Mobility Radeon HD 3400 — видеокарте 2008 года) сделаны гораздо позже с переведёнными назад часами.
-Других следов билда 1537 нет, поэтому тег остаётся на последнем check-in'е 15 сентября (15:40 UTC) — это
+На самом деле это файлы билда 1569: они совпадают байт в байт, кроме строки `__DATE__` в `xrCore.dll`, переписанной
+с "Oct 17" на "Sep 15" (и заголовка `XR_3DA.exe`). Других следов билда 1537 нет, поэтому тег остаётся на последнем check-in'е 15 сентября (15:40 UTC) — это
 верхняя граница.
 
 ### Что появилось в этом сегменте
