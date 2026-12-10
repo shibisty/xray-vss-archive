@@ -1,0 +1,127 @@
+"""Usage: python tools/gen_blender_xray_readme.py [path-to-blender-xray]
+
+Regenerate the 'X-Ray 1.0 development builds' section of blender-xray README.md / README.ru.md
+from museum-notes builds.tsv and progress.md."""
+import csv
+import re
+import sys
+from pathlib import Path
+
+NOTES = Path(__file__).resolve().parent.parent
+BX = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"C:/OSPanel6/home/blender/blender-xray")
+FORK = "https://github.com/shibisty/xray-vss-archive"
+
+rows = [r for r in csv.DictReader(open(NOTES / "builds.tsv", encoding="utf-8"), delimiter="\t")
+        if r["original_sha"] != "-"]
+done = set(re.findall(r"^\| build-(\d+) \| \d+ \| ✅", (NOTES / "progress.md").read_text("utf-8"), re.M))
+moved = {"1233", "1265", "1469", "1472"}
+# numbers not in date order (see the formula note)
+order = [int(r["build"]) for r in rows]
+out_of_order = {str(b) for i, b in enumerate(order) if i > 0 and b < order[i - 1]}
+
+REN = {"DX8-exe": ("R1 inside the exe (DX8)", "R1 в exe (DX8)"),
+       "DX9-exe": ("R1 inside the exe (DX9)", "R1 в exe (DX9)"),
+       "DX9-dll": ("R1, R2 as DLLs (DX9)", "R1, R2 — DLL (DX9)")}
+
+
+def table(lang):
+    en = lang == "en"
+    head = ("| Build | xrCore build date | Tag in `shibisty/xray-vss-archive` | Renderer | Commits described | Status |"
+            if en else
+            "| Билд | Дата сборки xrCore | Тег в `shibisty/xray-vss-archive` | Рендер | Коммиты описаны | Состояние |")
+    lines = [head, "|---|---|---|---|---|---|"]
+    for r in rows:
+        b = r["build"]
+        mark = (" ¹" if b in out_of_order else "") + (" ²" if b in moved else "")
+        tag = f"[`build-{b}`]({FORK}/releases/tag/build-{b})"
+        ren = REN[r["renderer"]][0 if en else 1]
+        if r["build"] == "1465":
+            ren = ("R1 inside the exe (**DX9**, first), `xrCore.dll`" if en
+                   else "R1 в exe (**DX9**, первый), `xrCore.dll`")
+        desc = ("✅ " + r["commits_in_segment"]) if b in done else "—"
+        status = "planned" if en else "планируется"
+        lines.append(f"| {b}{mark} | {r['xrcore_date']} | {tag} | {ren} | {desc} | {status} |")
+    return "\n".join(lines)
+
+
+EN = f"""## X-Ray 1.0 development builds (planned)
+
+Sources: the fork [`shibisty/xray-vss-archive`]({FORK}) of
+[`ixray-team/xray-vss-archive`](https://github.com/ixray-team/xray-vss-archive) (formerly `ugozapad/gitxray`):
+the GSC Visual SourceSafe history from 15.01.2002 to 06.2007 converted to git, 83 869 per-file commits that came
+without messages or build labels. In the fork every commit gets a message describing its diff (English and
+Russian), and every build below is a tag `build-<N>` whose text describes what appeared since the previous build;
+the untouched history is kept in branch `original/default`, the method and tools in branch
+[`museum-notes`]({FORK}/tree/museum-notes). The work goes build by build; the column
+"Commits described" shows the segments done.
+Each build is a binary build from a collection of leaked builds. Its tag points to the **last archive commit
+before the build's binaries were linked** (PE time stamp, UTC); for the described segments this is checked
+against the binaries (time stamps, `engine.log`, string literals present in the exe/dll), for the others it is
+still the last commit of the xrCore build date.
+One build = one exhibit `build-<N>` (submodule pinned to that tag), same bridge protocol.
+
+What the archive shows:
+- **DX8** until 21.02.2003, when `xr_3da/stdafx.h` switches from `d3d8.h` to `d3d9.h`; build 1465 (05.03.2003)
+  is the first DirectX 9 build and the first with `xrCore.dll`;
+- the renderer lives **inside the exe** (`FStaticRender`) until April 2003; from mid-April 2003 it is split into
+  **`xrRender_R1`** and **`xrRender_R2`** DLLs (R2 = the deferred renderer, prototyped since December 2002 in
+  `TestBed/xray2render`);
+- builds 749, 756, 788 (2001) predate the archive (no sources); 3120 (19.08.2007) and later are after it.
+
+{table("en")}
+
+¹ build numbers are not in date order because the engine computes them from the compile date and counts days
+only from July (`xr_3da/log.cpp`: `for (mcnt=6; mcnt<mnum; mcnt++)`), so from January to June the number is just
+*day of month + (year−1999)·365*: 1 Jun 2002 gives 1096, after 1114 of 19 May. The mark is on the build
+whose number is lower than that of the build before it. The formula reproduces every build
+from 749 to 2945, so the dates are authoritative and the table is in date order.
+² the tag was moved from the last commit of the day to the last commit before the build: 1233 was linked at
+12:08 UTC while the day's last check-in is 17:50; the 1265 exe still contains strings removed at 07:58 although
+it was linked at 08:04 UTC. This build also shows that the commit dates are UTC.
+"""
+
+RU = f"""## Билды X-Ray 1.0 времён разработки (план)
+
+Исходники: форк [`shibisty/xray-vss-archive`]({FORK}) репозитория
+[`ixray-team/xray-vss-archive`](https://github.com/ixray-team/xray-vss-archive) (бывший `ugozapad/gitxray`):
+история Visual SourceSafe GSC с 15.01.2002 по 06.2007, сконвертированная в git, 83 869 пофайловых коммитов без
+сообщений и меток билдов. В форке каждый коммит получает сообщение, описывающее его дифф (на английском и
+русском), а каждый билд ниже — тег `build-<N>`, текст которого описывает, что появилось с предыдущего билда;
+нетронутая история хранится в ветке `original/default`, методика и инструменты — в ветке
+[`museum-notes`]({FORK}/tree/museum-notes). Работа идёт по билдам; столбец
+«Коммиты описаны» показывает готовые сегменты.
+Каждый билд — бинарный билд из коллекции утёкших сборок. Его тег указывает на **последний коммит архива перед
+линковкой бинарников билда** (метка времени PE, UTC); для описанных сегментов это сверено с бинарниками (метки
+времени, `engine.log`, строки в exe/dll), для остальных пока это последний коммит в дату сборки xrCore.
+Один билд — один экспонат `build-<N>` (подмодуль на этом теге), протокол моста тот же.
+
+Что видно по архиву:
+- **DX8** — до 21.02.2003, когда `xr_3da/stdafx.h` переходит с `d3d8.h` на `d3d9.h`; билд 1465 (05.03.2003) —
+  первый билд на DirectX 9 и первый с `xrCore.dll`;
+- рендер — **внутри exe** (`FStaticRender`) до апреля 2003 г.; с середины апреля 2003 г. он разделён на DLL
+  **`xrRender_R1`** и **`xrRender_R2`** (R2 — отложенный рендер, прототип которого с декабря 2002 г. живёт в
+  `TestBed/xray2render`);
+- билды 749, 756, 788 (2001) старше архива (исходников нет); 3120 (19.08.2007) и позже — после него.
+
+{table("ru")}
+
+¹ номера билдов идут не по датам: движок считает номер по дате компиляции и прибавляет дни только с июля
+(`xr_3da/log.cpp`: `for (mcnt=6; mcnt<mnum; mcnt++)`), поэтому с января по июнь номер равен *день месяца +
+(год−1999)·365*: 1 июня 2002 даёт 1096, после 1114 от 19 мая. Отмечен билд, номер которого меньше
+номера предыдущего. Формула воспроизводит все билды от 749 до 2945,
+поэтому даты достоверны, и таблица идёт по датам.
+² тег перенесён с последнего коммита дня на последний коммит перед сборкой: 1233 слинкован в 12:08 UTC, а
+последний check-in дня — в 17:50; в exe 1265 остались строки, удалённые в 07:58, хотя он слинкован в 08:04 UTC.
+Этот же билд показывает, что даты коммитов — UTC.
+"""
+
+
+def replace(path, start, end, text):
+    s = path.read_text("utf-8")
+    i, j = s.index(start), s.index(end)
+    path.write_text(s[:i] + text + "\n" + s[j:], "utf-8", newline="\n")
+
+
+replace(BX / "README.md", "## X-Ray 1.0 development builds (planned)", "## What works", EN)
+replace(BX / "README.ru.md", "## Билды X-Ray 1.0 времён разработки (план)", "## Что работает", RU)
+print("done", len(rows), "rows; described:", sorted(done, key=int))
