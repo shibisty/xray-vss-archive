@@ -63,9 +63,9 @@ One build = one exhibit `build-<N>` (submodule pinned to that tag), same bridge 
 What the archive shows:
 - **DX8** until 21.02.2003, when `xr_3da/stdafx.h` switches from `d3d8.h` to `d3d9.h`; build 1465 (05.03.2003)
   is the first DirectX 9 build and the first with `xrCore.dll`;
-- the renderer lives **inside the exe** (`FStaticRender`) until April 2003; from mid-April 2003 it is split into
-  **`xrRender_R1`** and **`xrRender_R2`** DLLs (R2 = the deferred renderer, prototyped since December 2002 in
-  `TestBed/xray2render`);
+- the renderer lives **inside the exe** (`FStaticRender`) until spring 2003: `xrRender_R1` is split out on
+  27.03.2003 and `xrRender_R2` (the deferred renderer, prototyped since December 2002 in `TestBed/xray2render`)
+  is created on 01.04.2003 and chosen with `-r2`; build 1469 (09.05.2003) is the first with both DLLs;
 - builds 749, 756, 788 (2001) predate the archive (no sources); 3120 (19.08.2007) and later are after it.
 
 {table("en")}
@@ -77,7 +77,9 @@ whose number is lower than that of the build before it. The formula reproduces e
 from 749 to 2945, so the dates are authoritative and the table is in date order.
 ² the tag was moved from the last commit of the day to the last commit before the build: 1233 was linked at
 12:08 UTC while the day's last check-in is 17:50; the 1265 exe still contains strings removed at 07:58 although
-it was linked at 08:04 UTC. This build also shows that the commit dates are UTC.
+it was linked at 08:04 UTC. This build also shows that the commit dates are UTC. 1469 was built from sources
+taken between 10:06 and 10:58 (strings of later check-ins are missing); for 1472 two archives hold the day build
+of 12 May, whose R2 DLL was relinked at 12:04, and one holds a night build of 11→12 May.
 """
 
 RU = f"""## Билды X-Ray 1.0 времён разработки (план)
@@ -98,9 +100,9 @@ RU = f"""## Билды X-Ray 1.0 времён разработки (план)
 Что видно по архиву:
 - **DX8** — до 21.02.2003, когда `xr_3da/stdafx.h` переходит с `d3d8.h` на `d3d9.h`; билд 1465 (05.03.2003) —
   первый билд на DirectX 9 и первый с `xrCore.dll`;
-- рендер — **внутри exe** (`FStaticRender`) до апреля 2003 г.; с середины апреля 2003 г. он разделён на DLL
-  **`xrRender_R1`** и **`xrRender_R2`** (R2 — отложенный рендер, прототип которого с декабря 2002 г. живёт в
-  `TestBed/xray2render`);
+- рендер — **внутри exe** (`FStaticRender`) до весны 2003 г.: `xrRender_R1` выделен 27.03.2003, а `xrRender_R2`
+  (отложенный рендер, прототип которого с декабря 2002 г. живёт в `TestBed/xray2render`) создан 01.04.2003 и
+  включается ключом `-r2`; билд 1469 (09.05.2003) — первый с обеими DLL;
 - билды 749, 756, 788 (2001) старше архива (исходников нет); 3120 (19.08.2007) и позже — после него.
 
 {table("ru")}
@@ -112,7 +114,9 @@ RU = f"""## Билды X-Ray 1.0 времён разработки (план)
 поэтому даты достоверны, и таблица идёт по датам.
 ² тег перенесён с последнего коммита дня на последний коммит перед сборкой: 1233 слинкован в 12:08 UTC, а
 последний check-in дня — в 17:50; в exe 1265 остались строки, удалённые в 07:58, хотя он слинкован в 08:04 UTC.
-Этот же билд показывает, что даты коммитов — UTC.
+Этот же билд показывает, что даты коммитов — UTC. 1469 собран из исходников, взятых между 10:06 и 10:58 (строк
+более поздних check-in'ов в нём нет); для 1472 два архива содержат дневную сборку 12 мая, DLL R2 которой
+пересобрана в 12:04, а один — ночную сборку 11→12 мая.
 """
 
 
