@@ -49,10 +49,10 @@
 | build-2008 | 993 | ✅ 2026-12-11 | ✅ | ⚠️ the known archive is build 2212 with a patched date in xrCore.dll; kept on the last check-in of 2004 |
 | build-2212 | 1222 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 17:15 core link |
 | build-2218 | 418 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 12:25 core link |
-| build-2205 | 5963 | — | — | — |
-| build-2215 | 355 | — | — | — |
-| build-2217 | 4842 | — | — | — |
-| build-2232 | 991 | — | — | — |
+| build-2205 | 5963 | ✅ 2026-12-11 | ✅ | ⚠️ the known archive holds build 2215's engine; kept on the last check-in of 04-15 |
+| build-2215 | 349 | ✅ 2026-12-11 | ✅ | moved to the last check-in before Oles's 14:01 R1 change (absent; core linked 14:34) |
+| build-2217 | 4756 | ✅ 2026-12-11 | ✅ | moved to the last check-in before Slipch's 07:59 xrGame change (absent; core linked 08:35) |
+| build-2232 | 1083 | — | — | — |
 | build-2307 | 4162 | — | — | — |
 | build-2571 | 7341 | — | — | — |
 | build-2559 | 1351 | — | — | — |
