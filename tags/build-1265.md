@@ -9,11 +9,11 @@ Part of the X-Ray renderer museum / часть музея рендеров X-Ray
 
 ## English
 
-The last DirectX 8 build in the collection, a month after build 1233: multiplayer turns into a
-Counter-Strike-like team mode with rounds, money and artefacts, the AI gets an off-line level graph, and the
-sound system is put behind an interface.
-**Segment:** build-1233 → 2002-12-17 07:51 UTC, **1 273 check-ins**: Oles 558, Dima 311, Alexmx 229,
-Reutsky 143, Slipch 32.
+Eleven days after build 1254 comes the last DirectX 8 build in the collection: the CS team mode gets start weapons,
+ammo purchases and spectators, the AI gets an off-line level graph compiled by xrAI, and weapon state moves to
+network events.
+**Segment:** build-1254 → 2002-12-17 07:51 UTC, **327 check-ins**: Oles 119, Dima 96, Alexmx 59, Reutsky 47,
+Slipch 6.
 **Engine:** DirectX 8 (`XR_3DA.exe` imports `d3d8.dll`), the renderer is part of the exe.
 **Binaries checked:** `XR_3DA.exe` and `xrCPU_Pipe.dll` linked 2002-12-17 08:04 UTC (`__DATE__` "Dec 17
 2002"), `xrGame.dll` 08:06. The exe still contains the two strings removed by the 07:58 check-in, so it was
@@ -22,31 +22,35 @@ original table (18:05) was moved there. This build also shows that the commit da
 
 ### What appeared in this segment
 
-- **Team game mode "CS"** (server `game_sv_CS`, client `CUIGameCS`): rounds with a pending phase and ready
-  flags, $1000 start money and a buy menu from `cs.ltx` (`GE_BUY`, ammo purchases), start weapons per team,
-  bases, a cask and artefacts to capture (three wins the round), radar marks, per-team frag lists, spectators
-  with four cameras for dead and new players, weapons kept between rounds. Deathmatch gets a lobby list and an
-  automatic round start.
-- **Game-mode framework:** `game_sv_Single`/`Deathmatch`/`CS` created by the server from an options string
-  (`level/options`), replicated game state (rounds, teams, players, money), server-side player spawning at
-  respawn points, slot-based weapon pickup, entity transfer between owners, a single `start` console command.
-- **AI:** an off-line **level graph** compiled by xrAI from the AI nodes and level points (`level.graph`,
-  multithreaded, connectivity check) and drawn in the game; a templated A* search; rats with recoil,
-  return-home, corpse eating and morale broadcast, parameters moved to server entities and ini; a zombie
-  rebuilt from the rat code with resurrection; a first **dog** AI; an "Evaluation Function Constructor" tool
-  for the AI evaluation functions.
-- **Engine:** the sound system behind `CSound_interface` (`xrSound`), per-bone hit parameters, ODE character
-  physics (`CPHCharacter`, Slipch), a film-grain post effect and post-process parameters from ini, a
-  shadow-map light prototype (`CLight_rSM`), `CGameFont` driven by font ini files with alignment, cube-map
-  capture in the demo recorder, a TOZ-34 shotgun, "Mixed" build configurations, the DWORD → u32 type migration.
+- **Team game mode "CS"** (Reutsky, Alexmx, Oles): team actor classes `actor_cs_1`/`actor_cs_2`; ammo purchases
+  (`GE_ADD_AMMO`, later `GE_WPN_AMMO_ADD`) checked against money and clamped to the weapon limit; start weapons
+  per team from `[cs_start_Arms]` in `game_cs.ltx`; weapons kept between rounds; the round also ends when a team
+  is wiped out ("ENEMY_quelled"), and the round end is delayed by 10 s; `g_restart`; round time shown as MM:SS.
+  **Spectators:** `CSpectator` (`xrSE_Spectator`) is spawned for a killed player, with four cameras (first eye,
+  look-at, free look, free fly) that follow living team members.
+- **Networking** (Oles): weapon state travels as `GE_WPN_STATE_CHANGE` events instead of update packets, and
+  server entities receive events (`xrServerEntity::OnEvent`); entities of a leaving client migrate to another
+  client (`SelectBestClientToMigrateTo` with `bForceAnother`) and a CS player's items are dropped; children of a
+  destroyed object are destroyed with it; player ping in the game state; 64 time-sync samples; the demo console
+  commands move to xrGame.
+- **AI** (Dima): an off-line **level graph** compiled by xrAI (`-g`, `xrGraph.cpp`) from the AI points and
+  respawn points of `level.game`, with edges by A* path distance, six worker threads, a connectivity check and
+  redundant-edge removal, saved as `level.graph` with a compressed vertex table and loaded and drawn by
+  `CAI_Space`; a templated A* search (`CAStarSearch`, `AI_qPath.cpp`); a first **dog** AI (`CAI_Dog`); rats and
+  zombies check the AI map edge (`bfCheckIfOutsideAIMap`); an "Evaluation Function Constructor" tool (`efc`) for
+  the AI evaluation functions.
+- **Engine:** "Mixed" build configurations for `XR_3DA`, `xrCPU_Pipe` and `xrGame`; model blenders
+  `CBlender_Model_EbB` ("env^base") and an implicit `CBlender_BmmD`; `CGameFont` with per-string alignment,
+  `CurrentHeight()` and characters above 127 indexed as u8; actor footstep and landing sounds positioned every
+  frame; detail texturing and LOD distance retuned (Oles, Alexmx).
 
 ## Русский
 
-Последний билд на DirectX 8 в коллекции, через месяц после билда 1233: мультиплеер превращается в командный
-режим в духе Counter-Strike с раундами, деньгами и артефактами, AI получает предварительно собранный граф
-уровня, звуковая система спрятана за интерфейсом.
-**Сегмент:** build-1233 → 2002-12-17 07:51 UTC, **1 273 check-in'а**: Oles 558, Dima 311, Alexmx 229,
-Reutsky 143, Slipch 32.
+Через одиннадцать дней после билда 1254 — последний билд на DirectX 8 в коллекции: командный режим CS получает
+стартовое оружие, покупку патронов и наблюдателей, AI — предварительно собираемый xrAI граф уровня, а состояние
+оружия передаётся сетевыми событиями.
+**Сегмент:** build-1254 → 2002-12-17 07:51 UTC, **327 check-in'ов**: Oles 119, Dima 96, Alexmx 59, Reutsky 47,
+Slipch 6.
 **Движок:** DirectX 8 (`XR_3DA.exe` импортирует `d3d8.dll`), рендер внутри exe.
 **Сверено с бинарниками:** `XR_3DA.exe` и `xrCPU_Pipe.dll` слинкованы 2002-12-17 в 08:04 UTC (`__DATE__`
 "Dec 17 2002"), `xrGame.dll` в 08:06. В exe остались обе строки, удалённые check-in'ом 07:58, значит, он
@@ -55,24 +59,27 @@ Reutsky 143, Slipch 32.
 
 ### Что появилось в этом сегменте
 
-- **Командный режим «CS»** (сервер `game_sv_CS`, клиент `CUIGameCS`): раунды с фазой ожидания и флагами
-  готовности, стартовые $1000 и меню покупки из `cs.ltx` (`GE_BUY`, покупка патронов), стартовое оружие по
-  командам, базы, бочка и артефакты для захвата (три — победа в раунде), метки на радаре, списки фрагов по
-  командам, наблюдатели с четырьмя камерами для убитых и новых игроков, сохранение оружия между раундами.
-  Deathmatch получает список-лобби и автоматический старт раунда.
-- **Каркас режимов игры:** `game_sv_Single`/`Deathmatch`/`CS` создаются сервером по строке опций
-  (`level/options`), реплицируемое состояние игры (раунды, команды, игроки, деньги), спаун игроков сервером на
-  точках респауна, подбор оружия по слотам, передача сущностей между владельцами, единая консольная команда
-  `start`.
-- **AI:** **граф уровня**, собираемый xrAI заранее из AI-нод и точек уровня (`level.graph`, многопоточно, с
-  проверкой связности) и рисуемый в игре; шаблонный поиск A*; крысы с отскоком, возвращением домой,
-  поеданием трупов и передачей морали, параметры перенесены в серверные сущности и ini; зомби, пересобранный
-  из кода крысы, с воскрешением; первый AI **собаки**; инструмент «Evaluation Function Constructor» для функций
-  оценки AI.
-- **Движок:** звуковая система за `CSound_interface` (`xrSound`), параметры попаданий по костям, физика
-  персонажа на ODE (`CPHCharacter`, Slipch), пост-эффект зерна плёнки и параметры постобработки из ini,
-  прототип источника с картой теней (`CLight_rSM`), `CGameFont` на ini-файлах шрифтов с выравниванием, запись
-  кубических карт в демо-рекордере, дробовик ТОЗ-34, конфигурации сборки «Mixed», переход с DWORD на u32.
+- **Командный режим «CS»** (Reutsky, Alexmx, Oles): классы актёров по командам `actor_cs_1`/`actor_cs_2`;
+  покупка патронов (`GE_ADD_AMMO`, позже `GE_WPN_AMMO_ADD`) с проверкой денег и ограничением по лимиту оружия;
+  стартовое оружие по командам из `[cs_start_Arms]` в `game_cs.ltx`; сохранение оружия между раундами; раунд
+  заканчивается и при уничтожении команды («ENEMY_quelled»), а конец раунда наступает с задержкой 10 с;
+  `g_restart`; время раунда на экране в виде ММ:СС. **Наблюдатели:** для убитого игрока спаунится `CSpectator`
+  (`xrSE_Spectator`) с четырьмя камерами (от глаз, взгляд на цель, свободный обзор, свободный полёт), следящими
+  за живыми членами команды.
+- **Сеть** (Oles): состояние оружия передаётся событиями `GE_WPN_STATE_CHANGE` вместо пакетов обновления,
+  серверные сущности получают события (`xrServerEntity::OnEvent`); сущности ушедшего клиента мигрируют к другому
+  клиенту (`SelectBestClientToMigrateTo` с `bForceAnother`), а предметы игрока CS выбрасываются; дочерние
+  объекты удаляются вместе с родителем; пинг игрока в состоянии игры; 64 выборки синхронизации времени;
+  консольные команды демо перенесены в xrGame.
+- **AI** (Dima): **граф уровня**, собираемый xrAI заранее (`-g`, `xrGraph.cpp`) из AI-точек и точек респауна
+  `level.game`, с рёбрами по длине пути A*, шестью рабочими потоками, проверкой связности и удалением лишних
+  рёбер, сохраняемый в `level.graph` со сжатой таблицей вершин и загружаемый и рисуемый `CAI_Space`; шаблонный
+  поиск A* (`CAStarSearch`, `AI_qPath.cpp`); первый AI **собаки** (`CAI_Dog`); крысы и зомби проверяют край
+  AI-карты (`bfCheckIfOutsideAIMap`); инструмент «Evaluation Function Constructor» (`efc`) для функций оценки AI.
+- **Движок:** конфигурации сборки «Mixed» для `XR_3DA`, `xrCPU_Pipe` и `xrGame`; блендеры моделей
+  `CBlender_Model_EbB` («env^base») и неявный `CBlender_BmmD`; `CGameFont` с выравниванием для каждой строки,
+  `CurrentHeight()` и индексацией символов выше 127 как u8; звуки шагов и приземления актёра позиционируются
+  каждый кадр; перенастроены детальное текстурирование и дистанция LOD (Oles, Alexmx).
 
 ---
 

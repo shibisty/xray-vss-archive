@@ -2,14 +2,14 @@ X-Ray 1.0 build 1842 (xrCore 2004-06-17)
 
 ## English
 
-Six weeks after build 1833, right after E3 2004. Sound moves to OpenAL with a DirectSound fallback, and a Lua
-script debugger with its own IDE appears. Dialogs, info portions and tasks become scriptable, and the first
+Five and a half weeks after the E3 build 1834 (9 May). Sound moves to OpenAL with a DirectSound fallback, and a
+Lua script debugger with its own IDE appears. Dialogs, info portions and tasks become scriptable, and the first
 trader quest is built on them. Squads get a GOAP agent manager, and stalker vision accumulates visibility over
 time. R1 gets hardware skinning, the engine can survive a lost D3D device, and `xrLC` tries radiosity and
 OpenMesh simplification of the collision form.
-**Segment:** build-1833 → 2004-06-17 18:10 UTC, **2313 check-ins**: Dima 473, Mad Max 259, Dandy 219, Oles 215,
-Slipch 191, Alexmx 174, Jim 165, Vortex 139, Yuriy 121, Andy 118, Koan 89, Glory 36, Lestat 31, Rainbow 30,
-Prof 26, Stohe 11, Dk 9, Sidorovych 6, Zmey 1.
+**Segment:** build-1834-may → 2004-06-17 18:10 UTC, **2207 check-ins**: Dima 451, Mad Max 243, Oles 211,
+Dandy 202, Slipch 183, Alexmx 169, Jim 142, Vortex 139, Yuriy 120, Andy 115, Koan 87, Glory 36, Rainbow 30,
+Prof 26, Lestat 26, Stohe 11, Dk 9, Sidorovych 6, Zmey 1.
 **Engine:** DirectX 9, `xrCore.dll`, `xrRender_R1.dll`, `xrRender_R2.dll`, `xrSound.dll`, `xrCDB.dll`,
 `xrParticles.dll`, `xrNetServer.dll`, `xrLUA.dll`, `xrXMLParser.dll`, with the Ogg Vorbis and OpenAL DLLs.
 **Binaries checked:** two archives hold identical engine binaries. The core DLLs (`xrCore`, `xrCDB`, `xrLUA`,
@@ -46,14 +46,14 @@ before the core link, and nothing was committed until the next morning, so the t
 
 ## Русский
 
-Шесть недель после билда 1833, сразу после E3 2004. Звук переходит на OpenAL с запасным DirectSound, появился
+Пять с половиной недель после билда 1834 для E3 (9 мая). Звук переходит на OpenAL с запасным DirectSound, появился
 отладчик Lua-скриптов со своей IDE. Диалоги, info portion'ы и задания стали скриптуемыми, на них собран первый
 квест торговца. Отряды получили GOAP-менеджер агентов, а зрение сталкеров накапливает видимость со временем.
 В R1 появился аппаратный скиннинг, движок научился переживать потерю устройства D3D, а `xrLC` пробует
 radiosity и упрощение коллизионной геометрии через OpenMesh.
-**Сегмент:** build-1833 → 2004-06-17 18:10 UTC, **2313 check-in'ов**: Dima 473, Mad Max 259, Dandy 219,
-Oles 215, Slipch 191, Alexmx 174, Jim 165, Vortex 139, Yuriy 121, Andy 118, Koan 89, Glory 36, Lestat 31,
-Rainbow 30, Prof 26, Stohe 11, Dk 9, Sidorovych 6, Zmey 1.
+**Сегмент:** build-1834-may → 2004-06-17 18:10 UTC, **2207 check-in'ов**: Dima 451, Mad Max 243, Oles 211,
+Dandy 202, Slipch 183, Alexmx 169, Jim 142, Vortex 139, Yuriy 120, Andy 115, Koan 87, Glory 36, Rainbow 30,
+Prof 26, Lestat 26, Stohe 11, Dk 9, Sidorovych 6, Zmey 1.
 **Движок:** DirectX 9, `xrCore.dll`, `xrRender_R1.dll`, `xrRender_R2.dll`, `xrSound.dll`, `xrCDB.dll`,
 `xrParticles.dll`, `xrNetServer.dll`, `xrLUA.dll`, `xrXMLParser.dll` и DLL Ogg Vorbis и OpenAL.
 **Сверено с бинарниками:** в двух архивах одинаковые бинарники движка. DLL ядра (`xrCore`, `xrCDB`, `xrLUA`,

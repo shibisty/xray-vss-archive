@@ -13,11 +13,11 @@ FORK = "https://github.com/shibisty/xray-vss-archive"
 
 rows = [r for r in csv.DictReader(open(NOTES / "builds.tsv", encoding="utf-8"), delimiter="\t")
         if r["original_sha"] != "-"]
-done = set(re.findall(r"^\| build-(\d+) \| \d+ \| ✅", (NOTES / "progress.md").read_text("utf-8"), re.M))
-moved = {"1233", "1265", "1469", "1472", "1475", "1510", "1512", "1537", "1558", "1569", "1580", "1610", "1623", "1629", "1632", "1851", "1828", "1829", "1834", "1835", "1844", "1849", "1833", "1850", "1893", "1911", "1917", "1925", "1935", "1964", "1971", "1994", "2212", "2218", "2215", "2217"}
+done = set(re.findall(r"^\| build-([\w-]+) \| \d+ \| ✅", (NOTES / "progress.md").read_text("utf-8"), re.M))
+moved = {"1233", "1265", "1469", "1472", "1475", "1510", "1512", "1537", "1558", "1569", "1580", "1610", "1623", "1629", "1632", "1851", "1828", "1829", "1834", "1835", "1844", "1849", "1833", "1850", "1893", "1911", "1917", "1925", "1935", "1964", "1971", "1994", "2212", "2218", "2215", "2217", "2232", "2307", "1834-may"}
 # numbers not in date order (see the formula note)
-order = [int(r["build"]) for r in rows]
-out_of_order = {str(b) for i, b in enumerate(order) if i > 0 and b < order[i - 1]}
+order = [int(r["build"].split("-")[0]) for r in rows]
+out_of_order = {rows[i]["build"] for i, b in enumerate(order) if i > 0 and b < order[i - 1]}
 
 REN = {"DX8-exe": ("R1 inside the exe (DX8)", "R1 в exe (DX8)"),
        "DX9-exe": ("R1 inside the exe (DX9)", "R1 в exe (DX9)"),
@@ -40,7 +40,8 @@ def table(lang):
                    else "R1 в exe (**DX9**, первый), `xrCore.dll`")
         desc = ("✅ " + r["commits_in_segment"]) if b in done else "—"
         status = "planned" if en else "планируется"
-        lines.append(f"| {b}{mark} | {r['xrcore_date']} | {tag} | {ren} | {desc} | {status} |")
+        label = b.replace("-may", " (May)" if en else " (май)")
+        lines.append(f"| {label}{mark} | {r['xrcore_date']} | {tag} | {ren} | {desc} | {status} |")
     return "\n".join(lines)
 
 
@@ -74,7 +75,7 @@ What the archive shows:
 only from July (`xr_3da/log.cpp`: `for (mcnt=6; mcnt<mnum; mcnt++)`), so from January to June the number is just
 *day of month + (year−1999)·365*: 1 Jun 2002 gives 1096, after 1114 of 19 May. The mark is on the build
 whose number is lower than that of the build before it. The formula reproduces every build
-from 749 to 2945, so the dates are authoritative and the table is in date order.
+from 749 to 2947 and gives 1834 to both 9 February and 9 May 2004, so the dates are authoritative and the table is in date order.
 ² the tag was moved from the last commit of the day to the last commit before the build: 1233 was linked at
 12:08 UTC while the day's last check-in is 17:50; the 1265 exe still contains strings removed at 07:58 although
 it was linked at 08:04 UTC. This build also shows that the commit dates are UTC. 1469 was built from sources
@@ -84,7 +85,7 @@ an older R2 DLL from 11 July. For 1510 the archive holds only binaries of the ne
 the last check-in before the logged run of 1510, an upper bound. 1512 is the last check-in before its link at
 11:20 UTC. The binaries in the 1537 archive are the 1569 build with the date in xrCore.dll overwritten, so the 1537 tag stays on
 the last check-in of 15 September as an upper bound. 1558 matches its xrGame.dll (09:37 UTC): the tag is the last
-check-in before the first one missing from it. 1569 and 1580 are the last check-ins before their engine builds; 1610, 2215 and 2217 are the last check-ins before the first one missing from their binaries; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971, 1994, 2212 and 2218 are the last check-ins before their core links (for 1834 and 1849, the later of two links).
+check-in before the first one missing from it. 1569 and 1580 are the last check-ins before their engine builds; 1610, 1834 (May), 2215, 2217 and 2232 are the last check-ins before the first one missing from their binaries; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971, 1994, 2212, 2218 and 2307 are the last check-ins before their core links (for 1834 and 1849, the later of two links).
 """
 
 RU = f"""## Билды X-Ray 1.0 времён разработки (план)
@@ -115,7 +116,7 @@ RU = f"""## Билды X-Ray 1.0 времён разработки (план)
 ¹ номера билдов идут не по датам: движок считает номер по дате компиляции и прибавляет дни только с июля
 (`xr_3da/log.cpp`: `for (mcnt=6; mcnt<mnum; mcnt++)`), поэтому с января по июнь номер равен *день месяца +
 (год−1999)·365*: 1 июня 2002 даёт 1096, после 1114 от 19 мая. Отмечен билд, номер которого меньше
-номера предыдущего. Формула воспроизводит все билды от 749 до 2945,
+номера предыдущего. Формула воспроизводит все билды от 749 до 2947 и даёт 1834 и 9 февраля, и 9 мая 2004 г.,
 поэтому даты достоверны, и таблица идёт по датам.
 ² тег перенесён с последнего коммита дня на последний коммит перед сборкой: 1233 слинкован в 12:08 UTC, а
 последний check-in дня — в 17:50; в exe 1265 остались строки, удалённые в 07:58, хотя он слинкован в 08:04 UTC.
@@ -126,7 +127,7 @@ RU = f"""## Билды X-Ray 1.0 времён разработки (план)
 check-in'е перед записанным в логе запуском 1510 — это верхняя граница. 1512 — последний check-in перед
 линковкой в 11:20 UTC. Бинарники в архиве 1537 — это сборка 1569 с переписанной датой в xrCore.dll, поэтому тег 1537
 остаётся на последнем check-in'е 15 сентября как верхняя граница. 1558 сверен по xrGame.dll (09:37 UTC): тег — последний
-check-in перед первым, которого в нём нет. 1569 и 1580 — последние check-in'ы перед сборкой движка; 1610, 2215 и 2217 — последние check-in'ы перед первым, которого нет в их бинарниках; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971, 1994, 2212 и 2218 — последние check-in'ы перед линковкой ядра (для 1834 и 1849 — перед более поздней из двух).
+check-in перед первым, которого в нём нет. 1569 и 1580 — последние check-in'ы перед сборкой движка; 1610, 1834 (май), 2215, 2217 и 2232 — последние check-in'ы перед первым, которого нет в их бинарниках; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971, 1994, 2212, 2218 и 2307 — последние check-in'ы перед линковкой ядра (для 1834 и 1849 — перед более поздней из двух).
 """
 
 
@@ -138,4 +139,4 @@ def replace(path, start, end, text):
 
 replace(BX / "README.md", "## X-Ray 1.0 development builds (planned)", "## What works", EN)
 replace(BX / "README.ru.md", "## Билды X-Ray 1.0 времён разработки (план)", "## Что работает", RU)
-print("done", len(rows), "rows; described:", sorted(done, key=int))
+print("done", len(rows), "rows; described:", sorted(done, key=lambda b: int(b.split("-")[0])))

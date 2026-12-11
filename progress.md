@@ -9,7 +9,8 @@
 | build-1154 | 2106 | ✅ 2026-12-09 | ✅ | ✅ PE link time + engine.log "build 1154" |
 | build-1230 | 1800 | ✅ 2026-12-09 | ✅ | ✅ PE link time + engine.log "build 1230" |
 | build-1233 | 134 | ✅ 2026-12-09 | ✅ | ⚠️ checkpoint moved by PE link time (see binaries.md) |
-| build-1265 | 1273 | ✅ 2026-12-09 | ✅ | ⚠️ checkpoint moved: exe built from sources at 07:51 (see binaries.md) |
+| build-1254 | 946 | ✅ 2026-12-11 | ✅ | ⚠️ added later; no binaries, tag = last check-in of 12-06 (upper bound); split off build-1265 |
+| build-1265 | 327 | ✅ 2026-12-09 | ✅ | ⚠️ checkpoint moved: exe built from sources at 07:51 (see binaries.md) |
 | build-1465 | 2974 | ✅ 2026-12-09 | ✅ | ✅ PE link time + log "xrCore build 1465"; imports d3d9.dll |
 | build-1469 | 2616 | ✅ 2026-12-10 | ✅ | ⚠️ checkpoint moved: sources taken 10:06–10:58 (see binaries.md) |
 | build-1472 | 198 | ✅ 2026-12-10 | ✅ | ⚠️ checkpoint moved: day build, R2 relinked 12:04 (see binaries.md) |
@@ -33,7 +34,8 @@
 | build-1844 | 978 | ✅ 2026-12-11 | ✅ | moved to last check-in before the 13:18 core link |
 | build-1849 | 352 | ✅ 2026-12-11 | ✅ | moved to last check-in before the later (09:48) core link |
 | build-1833 | 5150 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 18:41 core link |
-| build-1842 | 2313 | ✅ 2026-12-11 | ✅ | kept; core linked 16 min later |
+| build-1834-may | 106 | ✅ 2026-12-11 | ✅ | added later (E3 2004 build); last check-in before Mad Max's 16:49 xrGame change (absent); split off build-1842 |
+| build-1842 | 2207 | ✅ 2026-12-11 | ✅ | kept; core linked 16 min later |
 | build-1850 | 563 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 13:00 core link |
 | build-1865 | 2929 | ✅ 2026-12-11 | ✅ | kept; core linked 57 min later |
 | build-1893 | 1695 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 09:46 core link |
@@ -52,12 +54,14 @@
 | build-2205 | 5963 | ✅ 2026-12-11 | ✅ | ⚠️ the known archive holds build 2215's engine; kept on the last check-in of 04-15 |
 | build-2215 | 349 | ✅ 2026-12-11 | ✅ | moved to the last check-in before Oles's 14:01 R1 change (absent; core linked 14:34) |
 | build-2217 | 4756 | ✅ 2026-12-11 | ✅ | moved to the last check-in before Slipch's 07:59 xrGame change (absent; core linked 08:35) |
-| build-2232 | 1083 | — | — | — |
-| build-2307 | 4162 | — | — | — |
-| build-2571 | 7341 | — | — | — |
+| build-2232 | 1096 | ✅ 2026-12-11 | ✅ | moved forward to the last check-in before Satan's 08-12 07:38 xrGame change (absent; XR_3DA has the 07:08 change; core linked 08-12 09:33) |
+| build-2307 | 4082 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 10:14 core link |
+| build-2571 | 7408 | — | — | — |
 | build-2559 | 1351 | — | — | — |
 | build-2588 | 2404 | — | — | — |
-| build-2604 | 171 | — | — | — |
+| build-2590 | 22 | — | — | — |
+| build-2604 | 149 | — | — | — |
 | build-2607 | 137 | — | — | — |
 | build-2945 | 3422 | — | — | — |
 | build-2939 | 444 | — | — | — |
+| build-2947 | 103 | — | — | — |
