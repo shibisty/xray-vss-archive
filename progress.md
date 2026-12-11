@@ -32,8 +32,8 @@
 | build-1835 | 139 | ✅ 2026-12-11 | ✅ | moved to last check-in before the 13:15 core link |
 | build-1844 | 978 | ✅ 2026-12-11 | ✅ | moved to last check-in before the 13:18 core link |
 | build-1849 | 352 | ✅ 2026-12-11 | ✅ | moved to last check-in before the later (09:48) core link |
-| build-1833 | 5170 | — | — | — |
-| build-1842 | 2293 | — | — | — |
+| build-1833 | 5150 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 18:41 core link |
+| build-1842 | 2313 | ✅ 2026-12-11 | ✅ | kept; core linked 16 min later |
 | build-1850 | 612 | — | — | — |
 | build-1865 | 2880 | — | — | — |
 | build-1893 | 1794 | — | — | — |
