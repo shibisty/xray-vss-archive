@@ -38,11 +38,11 @@
 | build-1865 | 2929 | ✅ 2026-12-11 | ✅ | kept; core linked 57 min later |
 | build-1893 | 1695 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 09:46 core link |
 | build-1902 | 1274 | ✅ 2026-12-11 | ✅ | kept; later of two core links, 3 min after |
-| build-1911 | 713 | — | — | — |
-| build-1917 | 458 | — | — | — |
-| build-1925 | 653 | — | — | — |
-| build-1935 | 679 | — | — | — |
-| build-1936 | 113 | — | — | — |
+| build-1911 | 710 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 16:56 core link |
+| build-1917 | 448 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 14:22 core link |
+| build-1925 | 637 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 13:26 core link |
+| build-1935 | 676 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 14:30 core link (mixed archive, only xrCore from 10-18) |
+| build-1936 | 145 | ✅ 2026-12-11 | ✅ | ⚠️ archive damaged, no binaries readable; kept on the last check-in of 10-19 |
 | build-1964 | 1921 | — | — | — |
 | build-1971 | 372 | — | — | — |
 | build-1994 | 2470 | — | — | — |
