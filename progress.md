@@ -47,9 +47,9 @@
 | build-1971 | 344 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 10:40 core link |
 | build-1994 | 2515 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 19:05 core link |
 | build-2008 | 993 | ✅ 2026-12-11 | ✅ | ⚠️ the known archive is build 2212 with a patched date in xrCore.dll; kept on the last check-in of 2004 |
-| build-2212 | 1229 | — | — | — |
-| build-2218 | 438 | — | — | — |
-| build-2205 | 5936 | — | — | — |
+| build-2212 | 1222 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 17:15 core link |
+| build-2218 | 418 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 12:25 core link |
+| build-2205 | 5963 | — | — | — |
 | build-2215 | 355 | — | — | — |
 | build-2217 | 4842 | — | — | — |
 | build-2232 | 991 | — | — | — |

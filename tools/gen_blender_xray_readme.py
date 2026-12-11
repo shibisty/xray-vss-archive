@@ -14,7 +14,7 @@ FORK = "https://github.com/shibisty/xray-vss-archive"
 rows = [r for r in csv.DictReader(open(NOTES / "builds.tsv", encoding="utf-8"), delimiter="\t")
         if r["original_sha"] != "-"]
 done = set(re.findall(r"^\| build-(\d+) \| \d+ \| ✅", (NOTES / "progress.md").read_text("utf-8"), re.M))
-moved = {"1233", "1265", "1469", "1472", "1475", "1510", "1512", "1537", "1558", "1569", "1580", "1610", "1623", "1629", "1632", "1851", "1828", "1829", "1834", "1835", "1844", "1849", "1833", "1850", "1893", "1911", "1917", "1925", "1935", "1964", "1971", "1994"}
+moved = {"1233", "1265", "1469", "1472", "1475", "1510", "1512", "1537", "1558", "1569", "1580", "1610", "1623", "1629", "1632", "1851", "1828", "1829", "1834", "1835", "1844", "1849", "1833", "1850", "1893", "1911", "1917", "1925", "1935", "1964", "1971", "1994", "2212", "2218"}
 # numbers not in date order (see the formula note)
 order = [int(r["build"]) for r in rows]
 out_of_order = {str(b) for i, b in enumerate(order) if i > 0 and b < order[i - 1]}
@@ -84,7 +84,7 @@ an older R2 DLL from 11 July. For 1510 the archive holds only binaries of the ne
 the last check-in before the logged run of 1510, an upper bound. 1512 is the last check-in before its link at
 11:20 UTC. The binaries in the 1537 archive are the 1569 build with the date in xrCore.dll overwritten, so the 1537 tag stays on
 the last check-in of 15 September as an upper bound. 1558 matches its xrGame.dll (09:37 UTC): the tag is the last
-check-in before the first one missing from it. 1569 and 1580 are the last check-ins before their engine builds; 1610 is the last check-in before the first one missing from its binaries; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971 and 1994 are the last check-ins before their core links (for 1834 and 1849, the later of two links).
+check-in before the first one missing from it. 1569 and 1580 are the last check-ins before their engine builds; 1610 is the last check-in before the first one missing from its binaries; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971, 1994, 2212 and 2218 are the last check-ins before their core links (for 1834 and 1849, the later of two links).
 """
 
 RU = f"""## Билды X-Ray 1.0 времён разработки (план)
@@ -126,7 +126,7 @@ RU = f"""## Билды X-Ray 1.0 времён разработки (план)
 check-in'е перед записанным в логе запуском 1510 — это верхняя граница. 1512 — последний check-in перед
 линковкой в 11:20 UTC. Бинарники в архиве 1537 — это сборка 1569 с переписанной датой в xrCore.dll, поэтому тег 1537
 остаётся на последнем check-in'е 15 сентября как верхняя граница. 1558 сверен по xrGame.dll (09:37 UTC): тег — последний
-check-in перед первым, которого в нём нет. 1569 и 1580 — последние check-in'ы перед сборкой движка; 1610 — последний check-in перед первым, которого нет в его бинарниках; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971 и 1994 — последние check-in'ы перед линковкой ядра (для 1834 и 1849 — перед более поздней из двух).
+check-in перед первым, которого в нём нет. 1569 и 1580 — последние check-in'ы перед сборкой движка; 1610 — последний check-in перед первым, которого нет в его бинарниках; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971, 1994, 2212 и 2218 — последние check-in'ы перед линковкой ядра (для 1834 и 1849 — перед более поздней из двух).
 """
 
 
