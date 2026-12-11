@@ -43,10 +43,10 @@
 | build-1925 | 637 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 13:26 core link |
 | build-1935 | 676 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 14:30 core link (mixed archive, only xrCore from 10-18) |
 | build-1936 | 145 | ✅ 2026-12-11 | ✅ | ⚠️ archive damaged, no binaries readable; kept on the last check-in of 10-19 |
-| build-1964 | 1921 | — | — | — |
-| build-1971 | 372 | — | — | — |
-| build-1994 | 2470 | — | — | — |
-| build-2008 | 983 | — | — | — |
+| build-1964 | 1894 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 14:45 core link |
+| build-1971 | 344 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 10:40 core link |
+| build-1994 | 2515 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 19:05 core link |
+| build-2008 | 993 | — | — | — |
 | build-2212 | 1229 | — | — | — |
 | build-2218 | 438 | — | — | — |
 | build-2205 | 5936 | — | — | — |
