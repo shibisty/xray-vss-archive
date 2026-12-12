@@ -100,3 +100,5 @@ was corrected; pass them to `dump_segment.py --skip` and copy them into the segm
 [![Patreon](https://c5.patreon.com/external/logo/become_a_patron_button.png)](https://www.patreon.com/cw/shibisty)
 
 If this project helps you, consider supporting its development on Patreon ❤️
+
+The stages after the annotation (unofficial render checkpoints, analysis) are in [ROADMAP.md](ROADMAP.md).

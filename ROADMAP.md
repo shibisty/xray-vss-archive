@@ -1,0 +1,58 @@
+# Roadmap / План
+
+The stages after the per-build annotation. Each stage starts only when the previous one is done.
+Этапы после разметки по билдам. Каждый следующий начинается после завершения предыдущего.
+
+## 1. Official builds / Официальные билды
+
+Describe every commit of every official build segment (see `progress.md`; checkpoints are already checked against
+the binaries in `binaries.md`). After build 2947 (probably the retail 1.0000) 109 more VSS check-ins up to
+2007-06-28 belong to no known build; they are likely work on the first patches.
+
+Описать все коммиты всех сегментов официальных билдов (см. `progress.md`; чекпоинты уже сверены с бинарниками в
+`binaries.md`). После билда 2947 (вероятно, релиз 1.0000) ещё 109 check-in'ов VSS до 28.06.2007 не относятся ни
+к одному известному билду; скорее всего, это работа над первыми патчами.
+
+## 2. Unofficial render checkpoints / Неофициальные чекпоинты рендера
+
+The developers, the render programmers above all, built and tested the engine many times a day. Add a second,
+clearly separate group of tags at the dates where the renderer really changes (`xrRender_R1`, `xrRender_R2`,
+blenders, shaders, `xr_3da` device code). Number them with the build number formula (`xr_3da/log.cpp`: days
+counted only from July) and keep them apart from the official builds in the tables and README.
+
+Разработчики, и прежде всего программисты рендера, собирали и проверяли движок по много раз в день. Добавить
+вторую, явно отделённую группу тегов в даты, где рендер реально меняется (`xrRender_R1`, `xrRender_R2`, блендеры,
+шейдеры, код устройства в `xr_3da`). Номера считать по формуле номера билда (`xr_3da/log.cpp`: дни считаются
+только с июля) и держать их в таблицах и README отдельно от официальных билдов.
+
+## 3. Analysis / Аналитика
+
+When all commits are described and the unofficial render checkpoints are set:
+
+- **Participants:** how many people can be seen in the archive, when each one appears and leaves, their roles.
+- **Quantitative contribution:** check-ins, changed files and lines per person, per year and per subsystem
+  (engine, renderer, AI, physics, multiplayer, UI, scripts, configs, levels, tools).
+- **Qualitative contribution:** what each person actually built: features, subsystems, rewrites, fixes.
+- **Before and after Dean Sharpe's arrival** (early 2005; in February 2005 THQ postponed the May 2005 release):
+  how the pace, the composition of the work and the build cadence changed. A first look at the data (2026-12-12):
+  the volume peaks in 2004 (26 216 check-ins, September 2004 is the busiest month), while 2005 has 21 577; the
+  share of content (configs, scripts, xml) jumps from 30 % in 2004 to 51 % in 2005, the renderer and core exe fall
+  to about 4 %, tools to 15 %; official builds go from ~30 a year to 7; April–May 2005 is a dip (1 432 and 611).
+- **Feature timeline:** when each feature appears, grows and is cut, from the build notes and commit messages.
+- **Bugs of the release build:** find the known bugs of the release (build 2947 / 1.0000) in the code and trace
+  each one to the check-in and the author that introduced it (`git blame` on the described history).
+
+Когда все коммиты описаны и неофициальные чекпоинты рендера расставлены:
+
+- **Участники:** сколько людей видно в архиве, когда каждый появляется и уходит, их роли.
+- **Количественный вклад:** check-in'ы, изменённые файлы и строки по людям, годам и подсистемам (движок, рендер,
+  ИИ, физика, мультиплеер, UI, скрипты, конфиги, уровни, инструменты).
+- **Качественный вклад:** что каждый на самом деле сделал: фичи, подсистемы, переписывания, исправления.
+- **До и после приезда Дина Шарпа** (начало 2005 г.; в феврале 2005 г. THQ перенесла релиз с мая 2005 г.): как
+  поменялись темп, состав работы и частота билдов. Первый взгляд на данные (2026-12-12): пик объёма — 2004 г.
+  (26 216 check-in'ов, самый плотный месяц — сентябрь 2004 г.), в 2005 г. — 21 577; доля контента (конфиги,
+  скрипты, xml) растёт с 30 % в 2004 г. до 51 % в 2005 г., рендер и ядро exe падают примерно до 4 %, инструменты
+  до 15 %; официальных билдов было ~30 в год, стало 7; апрель–май 2005 г. — провал (1 432 и 611).
+- **Таймлайн фич:** когда каждая фича появляется, развивается и вырезается, по описаниям билдов и коммитов.
+- **Баги релизного билда:** найти известные баги релиза (билд 2947 / 1.0000) в коде и проследить каждый до
+  check-in'а и автора, который его внёс (`git blame` по размеченной истории).
