@@ -56,12 +56,12 @@
 | build-2217 | 4756 | ✅ 2026-12-11 | ✅ | moved to the last check-in before Slipch's 07:59 xrGame change (absent; core linked 08:35) |
 | build-2232 | 1096 | ✅ 2026-12-11 | ✅ | moved forward to the last check-in before Satan's 08-12 07:38 xrGame change (absent; XR_3DA has the 07:08 change; core linked 08-12 09:33) |
 | build-2307 | 4082 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 10:14 core link |
-| build-2571 | 7408 | — | — | — |
-| build-2559 | 1351 | — | — | — |
-| build-2588 | 2404 | — | — | — |
-| build-2590 | 22 | — | — | — |
-| build-2604 | 149 | — | — | — |
-| build-2607 | 137 | — | — | — |
-| build-2945 | 3422 | — | — | — |
-| build-2939 | 444 | — | — | — |
-| build-2947 | 103 | — | — | — |
+| build-2571 | 7322 | — | — | checkpoint ✅ moved 16:42 → 08:30 (Dima): Satan's 08:34 xrGame change absent; core linked 10:37 |
+| build-2559 | 1437 | — | — | checkpoint ✅ kept 14:07 (Chugai): last check-in before the 14:44 core link; Version's 13:13 change present |
+| build-2588 | 2401 | — | — | checkpoint ✅ moved 14:27 → 13:44 (Andy): last check-in before the 13:53 core link; the archive's xrGame is a relink of 08-04 11:31 |
+| build-2590 | 24 | — | — | checkpoint ✅ no own archive; moved 12:51 → 08-04 10:27 (Stohe): last check-in before the 08-04 11:31 xrGame found in the 2588 archive |
+| build-2604 | 148 | — | — | checkpoint ✅ moved 15:24 → 14:06 (Fangahra): last check-in before the 14:48 core link |
+| build-2607 | 139 | — | — | checkpoint ✅ kept 15:01 (Stohe): last check-in before the 15:57 core link (`bins/mixed`); Oles's 14:38 `r2_gloss_factor` present |
+| build-2945 | 3417 | — | — | checkpoint ✅ moved 18:00 → 16:25 (Dk): last check-in before 17:34 (DXT, xrCPU_Pipe); xrCore/xrLUA/xrSound/xrNetServer carry Aug–Sep 2007 PE stamps |
+| build-2939 | 450 | — | — | checkpoint ✅ moved 02-19 18:03 → 21:18 (Andy): last check-in before the 21:38 core link (Inno Setup installer) |
+| build-2947 | 102 | — | — | checkpoint ✅ no binaries; tag = last check-in of the build date (UTC+3), upper bound |
