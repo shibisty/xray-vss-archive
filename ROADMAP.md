@@ -42,7 +42,7 @@ When all commits are described and the unofficial render checkpoints are set:
 - **Bugs of the release build:** find the known bugs of the release (build 2947 / 1.0000) in the code and trace
   each one to the check-in and the author that introduced it (`git blame` on the described history).
 
-**Form:** an improvised infographic right in the README, rendered by GitHub without images: Mermaid charts
+**Form:** an improvised infographic right in the README of the fork (branch `default`), rendered by GitHub without images: Mermaid charts
 (`pie`, `gantt` and `timeline` for the build cadence and features, `xychart-beta` for check-ins per month and
 year), text bar charts in tables (`████▌` scaled to the maximum), short cards per person and per period. Every
 figure is computed by a script in `tools/` from the described history, so it can be regenerated.
@@ -71,7 +71,7 @@ Sketch of the style (data of 2026-12-12):
 - **Баги релизного билда:** найти известные баги релиза (билд 2947 / 1.0000) в коде и проследить каждый до
   check-in'а и автора, который его внёс (`git blame` по размеченной истории).
 
-**Форма:** импровизированная инфографика прямо в README, которую GitHub рисует без картинок: диаграммы Mermaid
+**Форма:** импровизированная инфографика прямо в README форка (ветка `default`), которую GitHub рисует без картинок: диаграммы Mermaid
 (`pie`, `gantt` и `timeline` для частоты билдов и фич, `xychart-beta` для check-in'ов по месяцам и годам),
 текстовые столбики в таблицах (`████▌` в масштабе максимума), короткие карточки по людям и периодам. Каждая цифра
 считается скриптом из `tools/` по размеченной истории, чтобы её можно было пересчитать.
