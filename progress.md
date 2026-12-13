@@ -62,6 +62,6 @@
 | build-2590 | 24 | ✅ 2026-12-13 | ✅ | no own archive; moved 12:51 → 08-04 10:27 (Stohe): last check-in before the 08-04 11:31 xrGame found in the 2588 archive |
 | build-2604 | 148 | ✅ 2026-12-13 | ✅ | moved 15:24 → 14:06 (Fangahra): last check-in before the 14:48 core link |
 | build-2607 | 139 | ✅ 2026-12-13 | ✅ | kept 15:01 (Stohe): last check-in before the 15:57 core link (`bins/mixed`); Oles's 14:38 `r2_gloss_factor` present |
-| build-2945 | 3417 | — | — | checkpoint ✅ moved 18:00 → 16:25 (Dk): last check-in before 17:34 (DXT, xrCPU_Pipe); xrCore/xrLUA/xrSound/xrNetServer carry Aug–Sep 2007 PE stamps |
-| build-2939 | 450 | — | — | checkpoint ✅ moved 02-19 18:03 → 21:18 (Andy): last check-in before the 21:38 core link (Inno Setup installer) |
-| build-2947 | 102 | — | — | checkpoint ✅ no binaries; tag = last check-in of the build date (UTC+3), upper bound |
+| build-2945 | 3417 | ✅ 2026-12-13 | ✅ | moved 18:00 → 16:25 (Dk): last check-in before 17:34 (DXT, xrCPU_Pipe); xrCore/xrLUA/xrSound/xrNetServer carry Aug–Sep 2007 PE stamps |
+| build-2939 | 450 | ✅ 2026-12-13 | ✅ | moved 02-19 18:03 → 21:18 (Andy): last check-in before the 21:38 core link (Inno Setup installer) |
+| build-2947 | 102 | ✅ 2026-12-13 | ✅ | no binaries; tag = last check-in of the build date (UTC+3), upper bound |
