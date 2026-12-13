@@ -66,3 +66,4 @@
 | build-2939 | 450 | ✅ 2026-12-13 | ✅ | moved 02-19 18:03 → 21:18 (Andy): last check-in before the 21:38 core link (Inno Setup installer) |
 | build-2947 | 102 | ✅ 2026-12-13 | ✅ | no binaries; tag = last check-in of the build date (UTC+3), upper bound |
 | build-2947-tail | 109 | ✅ 2026-12-13 | ✅ | not a build: last VSS check-ins after 2947 (2007-02-28..06-28), tag on the final check-in |
+| archive 2018–2020 | 90 | ✅ 2026-12-13 | — | not GSC: files added by Admin/Vector after publication; no tag; see archive-additions.md |
