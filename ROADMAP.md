@@ -42,6 +42,11 @@ When all commits are described and the unofficial render checkpoints are set:
 - **Bugs of the release build:** find the known bugs of the release (build 2947 / 1.0000) in the code and trace
   each one to the check-in and the author that introduced it (`git blame` on the described history).
 
+**Data:** `tools/participant_stats.py` (no binaries needed) writes `analysis/participants.json`,
+`analysis/participants.md` and `analysis/team_monthly.csv`: per person commits, dates, active months, lines,
+areas (render, engine core, AI/A-Life, physics, UI, multiplayer, game code, Lua bindings, scripts, configs, xml,
+tools), builds, and the split before and from February 2005.
+
 **Form:** an improvised infographic right in the README of the fork (branch `default`), rendered by GitHub without images: Mermaid charts
 (`pie`, `gantt` and `timeline` for the build cadence and features, `xychart-beta` for check-ins per month and
 year), text bar charts in tables (`████▌` scaled to the maximum), short cards per person and per period. Every
