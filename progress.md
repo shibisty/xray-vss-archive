@@ -56,7 +56,7 @@
 | build-2217 | 4756 | ✅ 2026-12-11 | ✅ | moved to the last check-in before Slipch's 07:59 xrGame change (absent; core linked 08:35) |
 | build-2232 | 1096 | ✅ 2026-12-11 | ✅ | moved forward to the last check-in before Satan's 08-12 07:38 xrGame change (absent; XR_3DA has the 07:08 change; core linked 08-12 09:33) |
 | build-2307 | 4082 | ✅ 2026-12-11 | ✅ | moved to the last check-in before the 10:14 core link |
-| build-2571 | 7322 | — | — | checkpoint ✅ moved 16:42 → 08:30 (Dima): Satan's 08:34 xrGame change absent; core linked 10:37 |
+| build-2571 | 7322 | ✅ 2026-12-13 | ✅ | moved 16:42 → 08:30 (Dima): Satan's 08:34 xrGame change absent; core linked 10:37 |
 | build-2559 | 1437 | — | — | checkpoint ✅ kept 14:07 (Chugai): last check-in before the 14:44 core link; Version's 13:13 change present |
 | build-2588 | 2401 | — | — | checkpoint ✅ moved 14:27 → 13:44 (Andy): last check-in before the 13:53 core link; the archive's xrGame is a relink of 08-04 11:31 |
 | build-2590 | 24 | — | — | checkpoint ✅ no own archive; moved 12:51 → 08-04 10:27 (Stohe): last check-in before the 08-04 11:31 xrGame found in the 2588 archive |
