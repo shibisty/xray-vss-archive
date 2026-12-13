@@ -1,0 +1,54 @@
+# X-Ray Archive
+
+Converted repository with the history of *X-Ray* 1.0 game engine development
+
+## Overview
+
+The history stored in this repository covers the period of development of *X-Ray* 1.0 game engine from 2002 to 2007. This engine was used by **S.T.A.L.K.E.R. Oblivion Lost** which was then replaced by **S.T.A.L.K.E.R. Shadow of Chernobyl**
+
+Initially development repository was managed through the *Visual SourceSafe* which was converted to *Git* after publication. **Some data may be lost!**
+
+## This fork: the annotated history
+
+This is a fork of [`ixray-team/xray-vss-archive`](https://github.com/ixray-team/xray-vss-archive), part of the
+X-Ray renderer museum ([blender-xray](https://github.com/shibisty/blender-xray)). Code, authors, dates and
+commit order are untouched; only the messages are new.
+
+- **Every commit has a message** in English and Russian that says what its diff really changes
+  (83 669 of 83 869; the rest are 109 VSS check-ins after build 2947 and 91 commits from 2018–2022).
+- **Every official build is a tag** [`build-<N>`](https://github.com/shibisty/xray-vss-archive/tags): 63 builds
+  from 1097 (February 2002) to 2947 (March 2007). The tag sits on the last check-in that made it into the
+  build, checked against the link times of the leaked binaries, and its text describes what appeared since
+  the previous build.
+- **The original history** is kept as branch `original/default` and tags `refs/original-tags/build-*`.
+
+### Notes, methods and statistics: branch [`museum-notes`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes)
+
+| What | Where |
+|---|---|
+| How the work is done, rules, build number formula | [`README.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/README.md) |
+| What is new in each build | [`builds/`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes/builds) |
+| Checkpoints and binary evidence | [`builds.tsv`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/builds.tsv), [`binaries.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/binaries.md) |
+| Participants: commits, areas, before and after February 2005 | [`analysis/participants.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/participants.md) |
+| Plan: render checkpoints, analysis, infographic | [`ROADMAP.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/ROADMAP.md) |
+| Messages per segment and scripts | [`messages/`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes/messages), [`tools/`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes/tools) |
+
+## Этот форк: размеченная история
+
+Форк [`ixray-team/xray-vss-archive`](https://github.com/ixray-team/xray-vss-archive), часть музея рендеров
+X-Ray ([blender-xray](https://github.com/shibisty/blender-xray)). Код, авторы, даты и порядок коммитов не
+тронуты, новые только сообщения.
+
+- **У каждого коммита есть сообщение** на английском и русском о том, что на самом деле меняет его дифф
+  (83 669 из 83 869; остальные — 109 чекинов VSS после билда 2947 и 91 коммит 2018–2022 годов).
+- **Каждый официальный билд — тег** [`build-<N>`](https://github.com/shibisty/xray-vss-archive/tags): 63 билда
+  от 1097 (февраль 2002) до 2947 (март 2007). Тег стоит на последнем чекине, который попал в билд (проверено
+  по времени линковки утёкших бинарников), а текст тега описывает, что появилось с предыдущего билда.
+- **Исходная история** сохранена в ветке `original/default` и тегах `refs/original-tags/build-*`.
+
+Заметки, методика и статистика — в ветке [`museum-notes`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes)
+(таблица выше): описания билдов, доказательства по бинарникам, статистика по участникам, план.
+
+## License
+
+See [this](LICENSE.md) file for details
