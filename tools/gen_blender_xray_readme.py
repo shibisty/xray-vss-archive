@@ -41,6 +41,10 @@ def table(lang):
         desc = ("✅ " if b in done else "— / ") + r["commits_in_segment"]
         status = "planned" if en else "планируется"
         label = b.replace("-may", " (May)" if en else " (май)")
+        if b.endswith("-tail"):
+            label = "after 2947 (not a build)" if en else "после 2947 (не билд)"
+            ren = "no engine changes" if en else "движок не меняется"
+            status = "last VSS check-in" if en else "последний чекин VSS"
         lines.append(f"| {label}{mark} | {r['xrcore_date']} | {tag} | {ren} | {desc} | {status} |")
     return "\n".join(lines)
 

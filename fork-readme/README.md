@@ -15,11 +15,12 @@ X-Ray renderer museum ([blender-xray](https://github.com/shibisty/blender-xray))
 commit order are untouched; only the messages are new.
 
 - **Every commit has a message** in English and Russian that says what its diff really changes
-  (83 669 of 83 869; the rest are 109 VSS check-ins after build 2947 and 91 commits from 2018–2022).
+  (83 778 of 83 869; the rest are 91 commits from 2018–2022 that added files to the published archive).
 - **Every official build is a tag** [`build-<N>`](https://github.com/shibisty/xray-vss-archive/tags): 63 builds
   from 1097 (February 2002) to 2947 (March 2007). The tag sits on the last check-in that made it into the
   build, checked against the link times of the leaked binaries, and its text describes what appeared since
-  the previous build.
+  the previous build. The 109 check-ins after 2947, up to the last one of the VSS history (2007-06-28), are
+  tagged [`build-2947-tail`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-tail).
 - **The original history** is kept as branch `original/default` and tags `refs/original-tags/build-*`.
 
 ### Notes, methods and statistics: branch [`museum-notes`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes)
@@ -40,10 +41,11 @@ X-Ray ([blender-xray](https://github.com/shibisty/blender-xray)). Код, авт
 тронуты, новые только сообщения.
 
 - **У каждого коммита есть сообщение** на английском и русском о том, что на самом деле меняет его дифф
-  (83 669 из 83 869; остальные — 109 чекинов VSS после билда 2947 и 91 коммит 2018–2022 годов).
+  (83 778 из 83 869; остальные — 91 коммит 2018–2022 годов, которыми в опубликованный архив добавляли файлы).
 - **Каждый официальный билд — тег** [`build-<N>`](https://github.com/shibisty/xray-vss-archive/tags): 63 билда
   от 1097 (февраль 2002) до 2947 (март 2007). Тег стоит на последнем чекине, который попал в билд (проверено
-  по времени линковки утёкших бинарников), а текст тега описывает, что появилось с предыдущего билда.
+  по времени линковки утёкших бинарников), а текст тега описывает, что появилось с предыдущего билда. 109 чекинов после 2947, до последнего в истории VSS (2007-06-28), отмечены тегом
+  [`build-2947-tail`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-tail).
 - **Исходная история** сохранена в ветке `original/default` и тегах `refs/original-tags/build-*`.
 
 Заметки, методика и статистика — в ветке [`museum-notes`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes)
