@@ -45,8 +45,12 @@ def table(lang):
             label = "patch 1.0001" if en else "патч 1.0001"
             ren = "DLL diffs (sources not in the archive)" if en else "диффы DLL (исходников в архиве нет)"
             status = "first patch" if en else "первый патч"
+        if b.endswith("-patch3"):
+            label = "patch 1.0003" if en else "патч 1.0003"
+            ren = "DLL diffs (sources not in the archive)" if en else "диффы DLL (исходников в архиве нет)"
+            status = "selective: 10 of 14" if en else "выборочно: 10 из 14"
         if b.endswith("-tail"):
-            label = "after 1.0001 (not a build)" if en else "после 1.0001 (не билд)"
+            label = "after 1.0003 (not a build)" if en else "после 1.0003 (не билд)"
             ren = "no engine changes" if en else "движок не меняется"
             status = "last VSS check-in" if en else "последний чекин VSS"
         lines.append(f"| {label}{mark} | {r['xrcore_date']} | {tag} | {ren} | {desc} | {status} |")
@@ -88,7 +92,8 @@ the untouched history is kept in branch `original/default`, the method and tools
 [`museum-notes`]({FORK}/tree/museum-notes). The work goes build by build; the column
 "Commits described" shows the segments done (✅) and the size of those still planned (— / N); all checkpoints
 are already checked against the binaries where binaries exist. After build 2947 the archive has 109 more
-VSS check-ins (until 28.06.2007): 72 went into patch 1.0001, 37 belong to no known build.
+VSS check-ins (until 28.06.2007): 72 went into patch 1.0001, 10 of the next 14 into patch 1.0003 (its `.bdd` diffs
+are bsdiff 4.0 and were applied without running the patch), and 23 belong to no known build.
 Each build is a binary build from a collection of leaked builds. Its tag points to the **last archive commit
 before the build's binaries were linked** (PE time stamp, UTC); for the described segments this is checked
 against the binaries (time stamps, `engine.log`, string literals present in the exe/dll), for the others it is
@@ -135,7 +140,8 @@ RU = f"""## Билды X-Ray 1.0 времён разработки (план)
 [`museum-notes`]({FORK}/tree/museum-notes). Работа идёт по билдам; столбец
 «Коммиты описаны» показывает готовые сегменты (✅) и размер ещё не описанных (— / N); все чекпоинты уже
 сверены с бинарниками там, где они есть. После билда 2947 в архиве ещё 109 check-in'ов VSS (до 28.06.2007):
-72 вошли в патч 1.0001, 37 не относятся ни к одному известному билду.
+72 вошли в патч 1.0001, 10 из следующих 14 — в патч 1.0003 (его диффы `.bdd` —
+это bsdiff 4.0, они применены без запуска патча), а 23 не относятся ни к одному известному билду.
 Каждый билд — бинарный билд из коллекции утёкших сборок. Его тег указывает на **последний коммит архива перед
 линковкой бинарников билда** (метка времени PE, UTC); для описанных сегментов это сверено с бинарниками (метки
 времени, `engine.log`, строки в exe/dll), для остальных пока это последний коммит в дату сборки xrCore.

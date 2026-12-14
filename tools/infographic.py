@@ -47,6 +47,7 @@ MILESTONES = [
     ("2006-05", "", "Dead City and Darkscape switched off in the level list", "Мёртвый город и Darkscape выключены в списке уровней"),
     ("2007-02", "build-2947", "retail 1.0000", "розничная 1.0000"),
     ("2007-03", "build-2947-patch1", "patch 1.0001", "патч 1.0001"),
+    ("2007-05", "build-2947-patch3", "patch 1.0003 (selective: 10 of 14 check-ins)", "патч 1.0003 (выборочно: 10 из 14 чекинов)"),
 ]
 
 # Cuts picked from analysis/cuts.md (all checked to be off at build 2947): (date, English, Russian)

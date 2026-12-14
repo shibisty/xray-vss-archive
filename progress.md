@@ -66,5 +66,6 @@
 | build-2939 | 450 | ✅ 2026-12-13 | ✅ | moved 02-19 18:03 → 21:18 (Andy): last check-in before the 21:38 core link (Inno Setup installer) |
 | build-2947 | 102 | ✅ 2026-12-13 | ✅ | no binaries; tag = last check-in of the build date (UTC+3), upper bound |
 | build-2947-patch1 | 72 | ✅ 2026-12-14 | ✅ | patch 1.0001: content of 03-22 19:26 found byte-exact in gamedata.dbb of stkww10001.exe |
-| build-2947-tail | 37 | ✅ 2026-12-13 | ✅ | not a build: last VSS check-ins after patch 1.0001 (2007-04-02..06-28), tag on the final check-in |
+| build-2947-patch3 | 14 | ✅ 2026-12-15 | ✅ | patch 1.0003: gamedata.dbb rebuilt from the .bdd (bsdiff 4.0), MD5 as in changeset.lst; 10 of 14 check-ins byte-exact in it, 4 absent (listed in the tag) |
+| build-2947-tail | 23 | ✅ 2026-12-13 | ✅ | not a build: last VSS check-ins after patch 1.0003 (2007-05-08..06-28), tag on the final check-in |
 | archive 2018–2020 | 90 | ✅ 2026-12-13 | — | not GSC: files added by Admin/Vector after publication; no tag; see archive-additions.md |

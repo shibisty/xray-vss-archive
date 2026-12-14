@@ -22,7 +22,8 @@ commit order are untouched; only the messages are new.
   from 1097 (February 2002) to 2947 (March 2007). The tag sits on the last check-in that made it into the
   build, checked against the link times of the leaked binaries, and its text describes what appeared since
   the previous build. Of the 109 check-ins after 2947, the 72 that went into patch 1.0001 end at
-  [`build-2947-patch1`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch1), and the rest, up to the last one of the
+  [`build-2947-patch1`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch1), the next 14 at [`build-2947-patch3`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch3)
+  (patch 1.0003, assembled selectively: 10 of them are in it, the tag text lists the 4 that are not), and the rest, up to the last one of the
   VSS history (2007-06-28), at [`build-2947-tail`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-tail).
 - **Unofficial render checkpoints** are tagged [`no-<N>`](https://github.com/shibisty/xray-vss-archive/tags) ("no official"): 39 dates
   between official builds where the renderer really changed, numbered by the same formula, listed in
@@ -57,7 +58,8 @@ X-Ray ([blender-xray](https://github.com/shibisty/blender-xray)). Код, авт
 - **Каждый официальный билд — тег** [`build-<N>`](https://github.com/shibisty/xray-vss-archive/tags): 63 билда
   от 1097 (февраль 2002) до 2947 (март 2007). Тег стоит на последнем чекине, который попал в билд (проверено
   по времени линковки утёкших бинарников), а текст тега описывает, что появилось с предыдущего билда. Из 109 чекинов после 2947 те 72, что вошли в патч 1.0001, заканчиваются тегом
-  [`build-2947-patch1`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch1), а остальные, до последнего в истории VSS
+  [`build-2947-patch1`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch1), следующие 14 — тегом [`build-2947-patch3`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch3)
+  (патч 1.0003 собран выборочно: в него вошли 10 из них, 4 невошедших перечислены в тексте тега), а остальные, до последнего в истории VSS
   (2007-06-28), — тегом [`build-2947-tail`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-tail).
 - **Неофициальные чекпоинты рендера** отмечены тегами [`no-<N>`](https://github.com/shibisty/xray-vss-archive/tags) («no official»):
   39 дат между официальными билдами, когда рендер реально менялся, с номерами по той же формуле, список — в
@@ -146,6 +148,7 @@ xychart-beta
 | 2006-05 |  | Dead City and Darkscape switched off in the level list | Мёртвый город и Darkscape выключены в списке уровней |
 | 2007-02 | [`build-2947`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947) | retail 1.0000 | розничная 1.0000 |
 | 2007-03 | [`build-2947-patch1`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch1) | patch 1.0001 | патч 1.0001 |
+| 2007-05 | [`build-2947-patch3`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch3) | patch 1.0003 (selective: 10 of 14 check-ins) | патч 1.0003 (выборочно: 10 из 14 чекинов) |
 
 Full timeline: [`analysis/features.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/features.md) — 830 events of 258 features. / Полный таймлайн фич.
 
