@@ -19,7 +19,9 @@ Dk 1. By month: April 13, May 18, June 6.
 **Engine:** as in build 2947; no engine source changes in this segment.
 **Binaries checked:** none; there is no build to check against. The tag marks the last VSS check-in of the archive
 (Dima, 2007-06-28). Two check-ins of 7 April (`se_zones.script`, `xr_logic.script`) are already in patch 1.0001 in
-these versions. Build 3120 (August 2007) postdates the archive.
+these versions. Patch 1.0003 (8 May 2007) carries only compressed diffs and cannot be compared; patch 1.0004
+(xrCore of 15 August 2007) was built after the last check-in and holds the versions of this segment up to 20 June.
+Build 3120 (August 2007) postdates the archive.
 
 ### What appeared in this segment
 
@@ -52,8 +54,10 @@ these versions. Build 3120 (August 2007) postdates the archive.
 Dk 1. По месяцам: апрель 13, май 18, июнь 6.
 **Движок:** как в билде 2947, исходники движка в этом сегменте не меняются.
 **Проверено по бинарникам:** нет, сверять не с чем. Тег стоит на последнем чекине VSS в архиве (Dima, 2007-06-28).
-Два чекина 7 апреля (`se_zones.script`, `xr_logic.script`) в этих версиях уже есть в патче 1.0001. Билд 3120
-(август 2007) вышел уже после конца архива.
+Два чекина 7 апреля (`se_zones.script`, `xr_logic.script`) в этих версиях уже есть в патче 1.0001. Патч 1.0003
+(8 мая 2007) несёт только сжатые диффы и сверить его нельзя; патч 1.0004 (xrCore от 15 августа 2007) собран после
+последнего чекина и содержит версии этого сегмента вплоть до 20 июня. Билд 3120 (август 2007) вышел уже после конца
+архива.
 
 ### Что появилось в этом сегменте
 
