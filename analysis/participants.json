@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "source": "original/default (VSS check-ins before 2008)",
  "sharpe_split": "2005-02-01",
  "total_commits": 71931,
@@ -29,7 +29,7 @@
    "vss_probe_checkins": 609,
    "first": "2002-01-15",
    "last": "2007-01-15",
-   "active_days": 941,
+   "active_days": 942,
    "active_months": 61,
    "per_year": {
     "2002": 5513,
@@ -108,7 +108,7 @@
    "vss_probe_checkins": 2639,
    "first": "2002-03-25",
    "last": "2007-06-28",
-   "active_days": 1106,
+   "active_days": 1111,
    "active_months": 64,
    "per_year": {
     "2002": 978,
@@ -173,10 +173,10 @@
     "other": 10
    },
    "builds": {
-    "count": 59,
+    "count": 61,
     "first": "1114",
-    "last": "2939",
-    "after_2947": 21
+    "last": "2947-tail",
+    "after_2947": 0
    }
   },
   {
@@ -187,7 +187,7 @@
    "vss_probe_checkins": 501,
    "first": "2002-01-15",
    "last": "2006-12-15",
-   "active_days": 972,
+   "active_days": 973,
    "active_months": 60,
    "per_year": {
     "2002": 1538,
@@ -266,7 +266,7 @@
    "vss_probe_checkins": 7,
    "first": "2004-06-17",
    "last": "2007-05-13",
-   "active_days": 678,
+   "active_days": 680,
    "active_months": 36,
    "per_year": {
     "2004": 1346,
@@ -300,10 +300,10 @@
     "other": 235
    },
    "builds": {
-    "count": 30,
+    "count": 32,
     "first": "1842",
-    "last": "2947",
-    "after_2947": 30
+    "last": "2947-tail",
+    "after_2947": 0
    }
   },
   {
@@ -314,7 +314,7 @@
    "vss_probe_checkins": 20,
    "first": "2004-04-14",
    "last": "2007-06-20",
-   "active_days": 678,
+   "active_days": 679,
    "active_months": 39,
    "per_year": {
     "2004": 911,
@@ -376,10 +376,10 @@
     "other": 96
    },
    "builds": {
-    "count": 31,
+    "count": 33,
     "first": "1833",
-    "last": "2947",
-    "after_2947": 40
+    "last": "2947-tail",
+    "after_2947": 0
    }
   },
   {
@@ -390,7 +390,7 @@
    "vss_probe_checkins": 30,
    "first": "2003-11-05",
    "last": "2006-06-14",
-   "active_days": 424,
+   "active_days": 425,
    "active_months": 31,
    "per_year": {
     "2003": 65,
@@ -442,7 +442,7 @@
    "vss_probe_checkins": 2289,
    "first": "2003-05-21",
    "last": "2006-11-20",
-   "active_days": 624,
+   "active_days": 628,
    "active_months": 42,
    "per_year": {
     "2003": 532,
@@ -692,7 +692,7 @@
    "vss_probe_checkins": 0,
    "first": "2003-04-14",
    "last": "2007-01-31",
-   "active_days": 455,
+   "active_days": 459,
    "active_months": 45,
    "per_year": {
     "2003": 729,
@@ -805,10 +805,10 @@
     "Lua bindings": 2
    },
    "builds": {
-    "count": 42,
+    "count": 43,
     "first": "1610",
-    "last": "2947",
-    "after_2947": 4
+    "last": "2947-patch1",
+    "after_2947": 0
    }
   },
   {
@@ -847,10 +847,10 @@
     "other": 22
    },
    "builds": {
-    "count": 8,
+    "count": 10,
     "first": "2307",
-    "last": "2945",
-    "after_2947": 4
+    "last": "2947-tail",
+    "after_2947": 0
    }
   },
   {
@@ -973,7 +973,7 @@
    "vss_probe_checkins": 0,
    "first": "2004-01-26",
    "last": "2006-10-20",
-   "active_days": 284,
+   "active_days": 283,
    "active_months": 31,
    "per_year": {
     "2004": 566,
@@ -1680,10 +1680,10 @@
     "other": 8
    },
    "builds": {
-    "count": 8,
+    "count": 9,
     "first": "2307",
-    "last": "2947",
-    "after_2947": 1
+    "last": "2947-patch1",
+    "after_2947": 0
    }
   },
   {
@@ -1717,10 +1717,10 @@
     "xml/text": 29
    },
    "builds": {
-    "count": 2,
+    "count": 3,
     "first": "2945",
-    "last": "2939",
-    "after_2947": 1
+    "last": "2947-patch1",
+    "after_2947": 0
    }
   },
   {
@@ -1830,10 +1830,10 @@
     "configs": 109
    },
    "builds": {
-    "count": 3,
+    "count": 4,
     "first": "2945",
-    "last": "2947",
-    "after_2947": 4
+    "last": "2947-patch1",
+    "after_2947": 0
    }
   },
   {
@@ -1871,10 +1871,10 @@
     "scripts": 1
    },
    "builds": {
-    "count": 16,
+    "count": 18,
     "first": "1851",
-    "last": "2947",
-    "after_2947": 3
+    "last": "2947-tail",
+    "after_2947": 0
    }
   },
   {
@@ -2032,10 +2032,10 @@
     "multiplayer": 2
    },
    "builds": {
-    "count": 2,
+    "count": 3,
     "first": "2945",
-    "last": "2939",
-    "after_2947": 1
+    "last": "2947-tail",
+    "after_2947": 0
    }
   },
   {
@@ -2515,8 +2515,8 @@
   },
   {
    "month": "2003-02",
-   "commits": 620,
-   "file_changes": 2908,
+   "commits": 617,
+   "file_changes": 2903,
    "people": 5,
    "render": 312,
    "engine core": 283,
@@ -2529,14 +2529,14 @@
    "scripts": 0,
    "configs": 0,
    "xml/text": 0,
-   "tools": 1429,
+   "tools": 1424,
    "personal": 2,
    "other": 11
   },
   {
    "month": "2003-03",
-   "commits": 658,
-   "file_changes": 4533,
+   "commits": 661,
+   "file_changes": 4538,
    "people": 5,
    "render": 642,
    "engine core": 1040,
@@ -2549,25 +2549,25 @@
    "scripts": 0,
    "configs": 17,
    "xml/text": 0,
-   "tools": 1765,
+   "tools": 1770,
    "personal": 2,
    "other": 1
   },
   {
    "month": "2003-04",
-   "commits": 1429,
-   "file_changes": 4402,
+   "commits": 1418,
+   "file_changes": 4385,
    "people": 7,
    "render": 1746,
    "engine core": 437,
-   "AI/A-Life": 527,
-   "physics": 104,
+   "AI/A-Life": 520,
+   "physics": 103,
    "UI": 8,
    "multiplayer": 11,
-   "game code": 342,
+   "game code": 339,
    "Lua bindings": 0,
    "scripts": 0,
-   "configs": 270,
+   "configs": 264,
    "xml/text": 0,
    "tools": 928,
    "personal": 1,
@@ -2575,19 +2575,19 @@
   },
   {
    "month": "2003-05",
-   "commits": 739,
-   "file_changes": 3189,
+   "commits": 750,
+   "file_changes": 3206,
    "people": 8,
    "render": 907,
    "engine core": 350,
-   "AI/A-Life": 410,
-   "physics": 125,
+   "AI/A-Life": 417,
+   "physics": 126,
    "UI": 6,
    "multiplayer": 49,
-   "game code": 275,
+   "game code": 278,
    "Lua bindings": 0,
    "scripts": 0,
-   "configs": 147,
+   "configs": 153,
    "xml/text": 0,
    "tools": 910,
    "personal": 3,

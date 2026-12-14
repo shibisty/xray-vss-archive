@@ -1,0 +1,384 @@
+{
+ "split": "2005-02",
+ "before": {
+  "window": [
+   "2004-02",
+   "2005-01"
+  ],
+  "commits": 21634,
+  "commits_per_month": 1803,
+  "people": 30,
+  "avg_active_per_month": 18.8,
+  "newcomers": [
+   "Andy",
+   "Anton",
+   "Aza",
+   "Chugai",
+   "Gkhola",
+   "Glory",
+   "Jon",
+   "Lestat",
+   "Mustdie",
+   "Satan",
+   "Shyshkin",
+   "Stohe",
+   "Version",
+   "Vortex",
+   "Vovan",
+   "Yuriy"
+  ],
+  "left_in_window": [
+   "Aza",
+   "Dandy",
+   "Jon",
+   "Manowar",
+   "Vortex"
+  ],
+  "code_share": 50,
+  "content_share": 23,
+  "tools_share": 21,
+  "render_share": 6,
+  "area_share": {
+   "render": 6.3,
+   "engine core": 5.7,
+   "AI/A-Life": 14.0,
+   "physics": 3.3,
+   "UI": 3.6,
+   "multiplayer": 2.9,
+   "game code": 11.0,
+   "Lua bindings": 2.9,
+   "scripts": 9.9,
+   "configs": 10.4,
+   "xml/text": 3.1,
+   "tools": 21.1,
+   "personal": 1.3,
+   "other": 4.7
+  },
+  "top": [
+   [
+    "Dima",
+    3143
+   ],
+   [
+    "Oles",
+    2471
+   ],
+   [
+    "Alexmx",
+    1615
+   ],
+   [
+    "Dandy",
+    1612
+   ],
+   [
+    "Stohe",
+    1562
+   ],
+   [
+    "Andy",
+    1021
+   ],
+   [
+    "Jim",
+    1011
+   ],
+   [
+    "Sidorovych",
+    993
+   ],
+   [
+    "Lestat",
+    950
+   ],
+   [
+    "Mad Max",
+    905
+   ]
+  ],
+  "official_builds": 23,
+  "hours": {
+   "weekday": 19796,
+   "evening/night (19-07)": 2799,
+   "day (07-19)": 18826,
+   "weekend": 1829
+  }
+ },
+ "after": {
+  "window": [
+   "2005-02",
+   "2006-01"
+  ],
+  "commits": 19462,
+  "commits_per_month": 1622,
+  "people": 32,
+  "avg_active_per_month": 25.0,
+  "newcomers": [
+   "Dimitry",
+   "E1",
+   "Fangahra",
+   "Haron",
+   "Justin_summers",
+   "Krondor",
+   "Storm"
+  ],
+  "left_in_window": [
+   "Glory",
+   "Justin_summers",
+   "Lestat",
+   "Rainbow",
+   "Zmey"
+  ],
+  "code_share": 39,
+  "content_share": 43,
+  "tools_share": 16,
+  "render_share": 3,
+  "area_share": {
+   "render": 3.3,
+   "engine core": 4.1,
+   "AI/A-Life": 9.4,
+   "physics": 3.0,
+   "UI": 7.0,
+   "multiplayer": 2.9,
+   "game code": 8.3,
+   "Lua bindings": 1.2,
+   "scripts": 12.7,
+   "configs": 18.9,
+   "xml/text": 11.3,
+   "tools": 15.9,
+   "personal": 0.4,
+   "other": 1.7
+  },
+  "top": [
+   [
+    "Stohe",
+    2019
+   ],
+   [
+    "Andy",
+    1785
+   ],
+   [
+    "Krondor",
+    1283
+   ],
+   [
+    "Sidorovych",
+    1118
+   ],
+   [
+    "Haron",
+    1116
+   ],
+   [
+    "Alexmx",
+    1079
+   ],
+   [
+    "Dima",
+    1070
+   ],
+   [
+    "Oles",
+    957
+   ],
+   [
+    "Yuriy",
+    890
+   ],
+   [
+    "Chugai",
+    774
+   ]
+  ],
+  "official_builds": 5,
+  "hours": {
+   "weekday": 17914,
+   "evening/night (19-07)": 1143,
+   "day (07-19)": 18300,
+   "weekend": 1529
+  }
+ },
+ "monthly": [
+  {
+   "month": "2004-01",
+   "commits": 1433,
+   "people": 14,
+   "content_share": 10
+  },
+  {
+   "month": "2004-02",
+   "commits": 1864,
+   "people": 14,
+   "content_share": 22
+  },
+  {
+   "month": "2004-03",
+   "commits": 1171,
+   "people": 14,
+   "content_share": 11
+  },
+  {
+   "month": "2004-04",
+   "commits": 1830,
+   "people": 16,
+   "content_share": 12
+  },
+  {
+   "month": "2004-05",
+   "commits": 1485,
+   "people": 16,
+   "content_share": 16
+  },
+  {
+   "month": "2004-06",
+   "commits": 1738,
+   "people": 20,
+   "content_share": 14
+  },
+  {
+   "month": "2004-07",
+   "commits": 1794,
+   "people": 18,
+   "content_share": 19
+  },
+  {
+   "month": "2004-08",
+   "commits": 1260,
+   "people": 21,
+   "content_share": 27
+  },
+  {
+   "month": "2004-09",
+   "commits": 2746,
+   "people": 20,
+   "content_share": 32
+  },
+  {
+   "month": "2004-10",
+   "commits": 1758,
+   "people": 22,
+   "content_share": 20
+  },
+  {
+   "month": "2004-11",
+   "commits": 1928,
+   "people": 21,
+   "content_share": 41
+  },
+  {
+   "month": "2004-12",
+   "commits": 2483,
+   "people": 21,
+   "content_share": 33
+  },
+  {
+   "month": "2005-01",
+   "commits": 1577,
+   "people": 23,
+   "content_share": 36
+  },
+  {
+   "month": "2005-02",
+   "commits": 2048,
+   "people": 24,
+   "content_share": 36
+  },
+  {
+   "month": "2005-03",
+   "commits": 2412,
+   "people": 24,
+   "content_share": 36
+  },
+  {
+   "month": "2005-04",
+   "commits": 1258,
+   "people": 22,
+   "content_share": 36
+  },
+  {
+   "month": "2005-05",
+   "commits": 495,
+   "people": 22,
+   "content_share": 41
+  },
+  {
+   "month": "2005-06",
+   "commits": 2143,
+   "people": 27,
+   "content_share": 48
+  },
+  {
+   "month": "2005-07",
+   "commits": 1893,
+   "people": 25,
+   "content_share": 44
+  },
+  {
+   "month": "2005-08",
+   "commits": 1676,
+   "people": 28,
+   "content_share": 59
+  },
+  {
+   "month": "2005-09",
+   "commits": 1594,
+   "people": 25,
+   "content_share": 53
+  },
+  {
+   "month": "2005-10",
+   "commits": 1715,
+   "people": 27,
+   "content_share": 32
+  },
+  {
+   "month": "2005-11",
+   "commits": 1552,
+   "people": 25,
+   "content_share": 45
+  },
+  {
+   "month": "2005-12",
+   "commits": 1458,
+   "people": 26,
+   "content_share": 42
+  },
+  {
+   "month": "2006-01",
+   "commits": 1218,
+   "people": 25,
+   "content_share": 57
+  },
+  {
+   "month": "2006-02",
+   "commits": 1607,
+   "people": 25,
+   "content_share": 52
+  },
+  {
+   "month": "2006-03",
+   "commits": 1134,
+   "people": 24,
+   "content_share": 57
+  },
+  {
+   "month": "2006-04",
+   "commits": 602,
+   "people": 22,
+   "content_share": 53
+  },
+  {
+   "month": "2006-05",
+   "commits": 891,
+   "people": 24,
+   "content_share": 60
+  },
+  {
+   "month": "2006-06",
+   "commits": 884,
+   "people": 22,
+   "content_share": 49
+  }
+ ]
+}

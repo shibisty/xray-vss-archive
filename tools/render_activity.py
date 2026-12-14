@@ -22,7 +22,7 @@ def main():
     builds, seg_of = ps.segments()
     log = subprocess.run(["git", "-C", str(REPO), "log", "--reverse", "--no-renames", "--numstat",
                           "--date=format-local:%Y-%m-%d", "--format=@%H\t%an\t%ad", "original/default"],
-                         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout
+                         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True, env=ps.ENV).stdout
     day = collections.defaultdict(lambda: {"commits": set(), "files": 0, "lines": 0, "authors": collections.Counter(),
                                            "last": None, "areas": collections.Counter()})
     seg = collections.defaultdict(lambda: {"commits": set(), "lines": 0, "days": set()})

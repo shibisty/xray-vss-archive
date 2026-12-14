@@ -31,6 +31,7 @@ REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else NOTES.parent / "xray-vss-arch
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else NOTES / "analysis"
 SHARPE = "2005-02-01"          # Dean Sharpe's first visit / THQ postponement: start of February 2005
 IMPORT_LINES = 5000
+ENV = dict(os.environ, TZ="UTC-3")   # dates as days in UTC+3 (POSIX form; zone names are not understood by git here)
 
 ALIASES = {"Sidorovich": "Sidorovych"}   # spelling variant of the same VSS user
 SKIP_AUTHORS = {"Admin"}                  # post-conversion housekeeping
@@ -158,7 +159,7 @@ def category(path):
 # ---- read history -------------------------------------------------------------------------------------------
 def git(*args):
     return subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=True, encoding="utf-8",
-                          errors="replace", check=True).stdout
+                          errors="replace", check=True, env=ENV).stdout
 
 
 def segments():

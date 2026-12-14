@@ -36,6 +36,8 @@ them the SHAs).
 | `fork-readme/README.md` | README of the published `default`; `tools/commit_fork_readme.py` puts it on top of `default` as one commit and **must be run after every rebuild** (rebuild.py recreates `default` from `original/default` and drops it) |
 | `unofficial.tsv`, `unofficial/no-<N>.md` | unofficial render checkpoints (tags `no-*`): date, milestone commit, tag commit (last check-in of the day, UTC+3), texts |
 | `analysis/` | statistics made by `tools/participant_stats.py` (participants, areas, team by month) |
+| `analysis/people.md`, `people.json` | roles and profiles of the 46 people (from `tools/people_digest.py` digests; `tools/people_md.py`) |
+| `analysis/sharpe.md`, `sharpe.json` | year before vs year from February 2005 (`tools/sharpe_compare.py`) |
 
 ## Checkpoints
 
