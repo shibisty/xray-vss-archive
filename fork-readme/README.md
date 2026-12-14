@@ -24,7 +24,10 @@ commit order are untouched; only the messages are new.
   the previous build. Of the 109 check-ins after 2947, the 72 that went into patch 1.0001 end at
   [`build-2947-patch1`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch1), and the rest, up to the last one of the
   VSS history (2007-06-28), at [`build-2947-tail`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-tail).
-- **The original history** is kept as branch `original/default` and tags `refs/original-tags/build-*`.
+- **Unofficial render checkpoints** are tagged [`no-<N>`](https://github.com/shibisty/xray-vss-archive/tags) ("no official"): 39 dates
+  between official builds where the renderer really changed, numbered by the same formula, listed in
+  [`unofficial.tsv`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/unofficial.tsv).
+- **The original history** is kept as branch `original/default` and tags `refs/original-tags/build-*`, `refs/original-tags/no-*`.
 
 ### Notes, methods and statistics: branch [`museum-notes`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes)
 
@@ -52,7 +55,10 @@ X-Ray ([blender-xray](https://github.com/shibisty/blender-xray)). Код, авт
   по времени линковки утёкших бинарников), а текст тега описывает, что появилось с предыдущего билда. Из 109 чекинов после 2947 те 72, что вошли в патч 1.0001, заканчиваются тегом
   [`build-2947-patch1`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch1), а остальные, до последнего в истории VSS
   (2007-06-28), — тегом [`build-2947-tail`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-tail).
-- **Исходная история** сохранена в ветке `original/default` и тегах `refs/original-tags/build-*`.
+- **Неофициальные чекпоинты рендера** отмечены тегами [`no-<N>`](https://github.com/shibisty/xray-vss-archive/tags) («no official»):
+  39 дат между официальными билдами, когда рендер реально менялся, с номерами по той же формуле, список — в
+  [`unofficial.tsv`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/unofficial.tsv).
+- **Исходная история** сохранена в ветке `original/default` и тегах `refs/original-tags/build-*`, `refs/original-tags/no-*`.
 
 Заметки, методика и статистика — в ветке [`museum-notes`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes)
 (таблица выше): описания билдов, доказательства по бинарникам, статистика по участникам, план.

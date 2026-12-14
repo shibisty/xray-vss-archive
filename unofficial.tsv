@@ -1,0 +1,40 @@
+tag	date_utc+3	milestone_original_sha	tag_original_sha	segment	authors	title
+no-1102	2002-03-07	c1931a46bc7d4c4fcbf927d77e3fa888422cc545	c1931a46bc7d4c4fcbf927d77e3fa888422cc545	build-1114	Oles	New shader system: blenders, shaders.xr, sorted scene
+no-1105	2002-04-10	b29b82995aeca05f4af2c05d21e0c1b98b678e72	1a6d5f5fc14b00145dcd00d8dbe11dde5bd46bf7	build-1114	Oles	Render-target post-process: blur and grayscale screen passes
+no-1125	2002-04-30	1adc92161c06a9e41cf7ed17a16763b1f5382cb7	c323cdc95c9f2622b0c9c78a822d1eeae5435933	build-1114	Oles	Multi-texture blenders: lightmap, detail, env-map
+no-1109	2002-06-14	76790b4a943e5e823f77dd5ae8d0803ea4da3fa7	76790b4a943e5e823f77dd5ae8d0803ea4da3fa7	build-1154	Oles	HOM: software occlusion culling of static geometry
+no-1121	2002-07-26	d81ed87612e0f4724da8c227dae7e16387adcca9	81b3186edc36d6507d497480e13d63f56783671f	build-1154	Oles	Projected blob shadows with blur (CLightShadows)
+no-1139	2002-08-13	a60eb9fedbc8d510294983d7d49c6e90a21ff11a	9e84752048b3c1d0c157e698782ea4db7b97aeba	build-1154	Oles	Per-object lighting and LightProjector model shadows
+no-1189	2002-10-02	4de383b7d12562a41d51a3b0e36bfd29b2c1c087	eb36c749597d00138962f389081a8c4101c55045	build-1230	Oles	LOD billboards: FLOD visuals blended by distance
+no-1212	2002-10-25	1927095c38dc144b42ddb3d73e0189af7dfbd999	88d34133ec7c16fad5cba42fac600213e1d77043	build-1230	Oles	Detail texturing and shader-based detail objects
+no-1277	2002-12-29	6b67e7e705494ae43bea1b06f330dcbb84555082	6b67e7e705494ae43bea1b06f330dcbb84555082	build-1465	Oles	xray2render test bed: deferred G-buffer, shadow-map light
+no-1476	2003-01-16	8feb9e822d6f27450ac4a49627b06f79ca74939b	19b2455c40855fc72fede8c2a723f72f1f657ad6	build-1465	Oles	Test bed: bump mapping, gloss and HDR-style bloom
+no-1485	2003-02-25	2a974525db88392dd96b448e69e44da437080555	2a974525db88392dd96b448e69e44da437080555	build-1465	Oles	Engine DX9 shader pipeline: constant tables, detail shader
+no-1488	2003-03-28	3f9893f15d3cc88540a1e47f67536d43c0131beb	cbfa0735639b4a0b02531177d112babc860d2cf2	build-1469	Oles	Renderer split out into the xrRender_R1 DLL
+no-1468-apr	2003-04-08	f35aa224d9e6c6e739ec4d5666888071ef48efc2	27a0be78c2f0e159c5238291434864119681a5e6	build-1469	Oles	Deferred R2 renderer draws a G-buffer
+no-1479	2003-04-19	cbc2e0680fc70ceaea745d08432f27eb22ee3348	45eb844ec0935312c8dc8d02dd35806826593e09	build-1469	Oles	R2: sun shadow maps and stencil-masked point lights
+no-1490-apr	2003-04-30	a28d792590cc86e326f0d7abc49dd4514193c599	e96ea04634cb4f7db5bb67d85c8eb83c9f4d24e8	build-1469	Oles	R2: bloom, sky pass, spot and unshadowed lights
+no-1490-may	2003-05-30	322e1ce26aaaf075d04ebfb19d9f61fff5eda113	770f599c5385bfbf4852e91e08733ad1820ed880	build-1475	Oles	R2: post-process anti-aliasing in the combine phase
+no-1468-jul	2003-07-08	820fb0495728d602235256b2435eb35ae88f3ec6	712eddc975c3e5b520c78bf88ee185b395a02aa7	build-1475	Oles	Lights and renderables managed by spatial database
+no-1482	2003-07-22	aa6b30c6ed156d08ee5a031ca86a243ed83f4723	947f07fa6c1f46793c8fd178d16a750bcab74aae	build-1510	Oles	Ref-counted shader and render-target resources
+no-1595	2003-11-12	ec124ae55046c6bea432d5cb1f64f894ad991b8e	a7e1a4ff8edeba3c57b21378a22399815692dde5	build-1610	Oles	R1: shared dsgraph and projective spot lights
+no-1640	2003-12-27	9086b99ade13e1e80cdc818ddf6f6164924ed332	593cc61ecf1f3f06cef24e5eea326c44720ff357	build-1851	Oles	R2: reworked spot/point light accumulation and culling
+no-1834	2004-01-09	41f4f0a9a5d692777538e18fc2f4fa52ed833036	289c418febee21536cc3477008c9dc2fe645ec46	build-1851	Oles	R1: shadow-style point lights and glow interface
+no-1844	2004-01-19	dea3d761c3fbb20cac49366b7fc021c11373ba7f	9453d6dfecc25af3d74dfd5573ebdf922035827c	build-1851	Oles	R2: G-buffer depth decompress pass works
+no-1849	2004-03-24	239b5da5c2449811802edb6577f7551d9f8c02ba	239b5da5c2449811802edb6577f7551d9f8c02ba	build-1833	Oles	R2 lights with occlusion queries and scissors
+no-1828	2004-04-03	648c908f2fab8f8288891038ff3129cb8ce3c149	3bc0e49766e768228500870751026f737a65a300	build-1833	Oles	R2 gets indirect light, material table, fast bloom
+no-1840	2004-04-15	e335ab675f8371512e97bddf3396dba2bfa54f5a	7fb2e0441fd83954650df99cb81076d03e0d80b2	build-1833	Oles	R2 emissive geometry and elevation maps
+no-1853	2004-04-28	dccb750a56e8bbc830a13d44d110610df1b650ec	efb7f0df482bd438aed8ce05dcf3aca5958f2cd7	build-1833	Oles	R2 tonemapping, skybox, distortion, shadow vis
+no-1835	2004-06-10	eb4ead3f0c5bdcce347c3b196a0acb739030b0b1	eb4ead3f0c5bdcce347c3b196a0acb739030b0b1	build-1842	Oles	R1 hardware skinning on vertex shaders
+no-1841	2004-07-16	f15310f1c542a17c10e4a5f42e1ca53f7d72fcb2	e4b39ffe517aa5ea61cccc0b7b2739e17d9573ff	build-1865	Oles	LiSPSM sun shadow prototype in TestBed
+no-2194	2005-02-04	6c56963e43d2139151ae13641d198e3f999a613e	9fdb98ca9dd9ca162a2885a85e889d0cdaa2544e	build-2205	Oles	R1/R2 visual classes and fast-path geometry
+no-2205-feb	2005-02-15	f8fb5355b23e06e3288d3465fea15bc9d5d19277	8de0b1dc7f7f6c7319dd389746c3ea667ca6317b	build-2205	Oles	R2 Z-prefill and fast-path shadow geometry
+no-2205-mar	2005-03-15	96a327c8675028d30359bd1f4452b1b3043c35d0	6e3b12a18bf7121c5f8bd51712d5a2798bf13574	build-2205	Oles, Alexmx	HOM triangle sorting, LOD tuning, dynamic light clip
+no-2246	2005-08-25	4c798a8ad0e7bb5de92748f0c94784f71400f92e	67bc5f8968da97db6576c39595d12731d3fd1124	build-2307	Oles	R2 post-process phase and sun ambient scaling
+no-2265	2005-09-13	caa441a583bc44365ffa813c75fa1ec80db21613	9365ecc33cfedd985d7dc0fb317be0e9df13e6ea	build-2307	Oles, Alexmx, Version	Weather mixer in combine, sky textures, lens flares
+no-2365	2005-12-22	67ef7bc7aa6683bd853b773488272a4c30c912b2	11c485e9bee6943c676ab053d312ad769de2bffb	build-2571	Oles, Version	R2 menu render path, portal fixes, quality presets
+no-2566	2006-01-11	dcce4ad2e8d3982eb17424450caa2481085d0eec	2f671ebc311fce255a53e27971f3701f3d3571d4	build-2571	Oles	Separate wallmark render pass in R1/R2
+no-2562	2006-03-07	e9a8401abdd5c1eb7292fe340d0dac601212bafd	c7c137fe88c4737f9c4b800727e87a8bed3762f3	build-2571	Oles	Pixel calculator for per-visual LOD coefficients
+no-2689	2006-11-11	2f0757f4b9f59c600c978fd0da4d9646e32cc187	2f0757f4b9f59c600c978fd0da4d9646e32cc187	build-2945	Oles	R2 four-channel detail textures with normal maps
+no-2717	2006-12-09	f7f27d04b22897f9362a5506d44b419ec1235a83	4455cf6fa6a349888acac93612144b049ee5514b	build-2945	Oles, Dima, Andy	Dynamic hemisphere light tracking in R2
+no-2926	2007-01-06	4f194a78f64e9880aa4c20c2b759190c30d972b8	4f194a78f64e9880aa4c20c2b759190c30d972b8	build-2945	Oles, Andy	R2 sun static flag, light LOD and HOM tests

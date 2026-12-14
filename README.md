@@ -34,6 +34,7 @@ them the SHAs).
 | `tools/` | `dump_segment.py` (diffs of a segment in batches), `merge_messages.py` (checks drafts, adds trailers), `render_tags.py`, `WRITING_GUIDE.md` (rules for messages) |
 | `progress.md` | which segments are done |
 | `fork-readme/README.md` | README of the published `default`; `tools/commit_fork_readme.py` puts it on top of `default` as one commit and **must be run after every rebuild** (rebuild.py recreates `default` from `original/default` and drops it) |
+| `unofficial.tsv`, `unofficial/no-<N>.md` | unofficial render checkpoints (tags `no-*`): date, milestone commit, tag commit (last check-in of the day, UTC+3), texts |
 | `analysis/` | statistics made by `tools/participant_stats.py` (participants, areas, team by month) |
 
 ## Checkpoints

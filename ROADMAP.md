@@ -25,6 +25,10 @@ counted only from July) and keep them apart from the official builds in the tabl
 шейдеры, код устройства в `xr_3da`). Номера считать по формуле номера билда (`xr_3da/log.cpp`: дни считаются
 только с июля) и держать их в таблицах и README отдельно от официальных билдов.
 
+**Done (2026-12-14):** 39 checkpoints tagged `no-<N>` ("no official"; month added where two dates give one
+number), chosen from `tools/render_activity.py` (render work per day and segment) and the render commit
+messages; list in `unofficial.tsv`, texts in `unofficial/`. / **Сделано:** 39 чекпоинтов с тегами `no-<N>`.
+
 ## 3. Analysis / Аналитика
 
 When all commits are described and the unofficial render checkpoints are set:
