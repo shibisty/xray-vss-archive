@@ -1,0 +1,2838 @@
+{
+ "AI/A-Life\tA-Life monster combat": {
+  "feature": "A-Life: offline simulation",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tA-Life offline simulation": {
+  "feature": "A-Life: offline simulation",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tA-Life organisations and research": {
+  "feature": "A-Life: offline simulation",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tA-Life smart terrains": {
+  "feature": "A-Life: smart terrains (gulag)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tA-Life start time": {
+  "feature": "A-Life: offline simulation",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tA-Life trading": {
+  "feature": "NPC: Trader",
+  "area": "story/quests"
+ },
+ "AI/A-Life\tAI level graph": {
+  "feature": "AI: level graph and navigation",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tAI movement managers": {
+  "feature": "AI: level graph and navigation",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tAI soldier": {
+  "feature": "Stalker: AI core",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tALife spawn groups": {
+  "feature": "A-Life: respawn",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tActor visual memory": {
+  "feature": "Stalker: vision and memory",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tCritical wounds (stalkers)": {
+  "feature": "Wounds and healing",
+  "area": "engine"
+ },
+ "AI/A-Life\tGOAP planner": {
+  "feature": "AI: GOAP planner",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tGulag job system": {
+  "feature": "A-Life: smart terrains (gulag)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tGulag loudspeaker music": {
+  "feature": "A-Life: smart terrains (gulag)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tGulag rewrite": {
+  "feature": "A-Life: smart terrains (gulag)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tGulag: kishka": {
+  "feature": "A-Life: smart terrains (gulag)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tHelicopter combat": {
+  "feature": "Vehicle: helicopter",
+  "area": "vehicles"
+ },
+ "AI/A-Life\tIdol NPC": {
+  "feature": "NPC: Idol",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tLeader and follower patrol": {
+  "feature": "AI: patrol paths",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tLevel graph (CLevelGraph)": {
+  "feature": "AI: level graph and navigation",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tLevel sector navigation graph": {
+  "feature": "AI: level graph and navigation",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tLua state manager": {
+  "feature": "Stalker: AI core",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tNPC death loot": {
+  "feature": "NPC: death loot",
+  "area": "UI"
+ },
+ "AI/A-Life\tOld A* and FSM AI code": {
+  "feature": "AI: old A* and FSM code",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tPatrol path probabilities": {
+  "feature": "AI: patrol paths",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tPatrol paths": {
+  "feature": "AI: patrol paths",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tRespawn system (se_respawn)": {
+  "feature": "A-Life: respawn",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tSmart terrain presets": {
+  "feature": "A-Life: smart terrains (gulag)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tSmart terrain rework": {
+  "feature": "A-Life: smart terrains (gulag)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tSmart terrains": {
+  "feature": "A-Life: smart terrains (gulag)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tSmooth detail paths": {
+  "feature": "AI: level graph and navigation",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tSpace restrictors": {
+  "feature": "AI: space restrictors",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tSquad agent manager": {
+  "feature": "AI: squad agent manager",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker AI": {
+  "feature": "Stalker: AI core",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker AI managers": {
+  "feature": "Stalker: AI core",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker AI states": {
+  "feature": "Stalker: AI core",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker GOAP state manager": {
+  "feature": "AI: GOAP planner",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker behaviour": {
+  "feature": "Stalker: AI core",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker campfire and attached item states": {
+  "feature": "A-Life: smart terrains (gulag)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker combat actions": {
+  "feature": "Stalker: combat and grenades",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker danger manager": {
+  "feature": "Stalker: danger manager",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker eating and drinking": {
+  "feature": "Stalker: needs (eating, drinking)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker grenade throwing": {
+  "feature": "Stalker: combat and grenades",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker movement parameters": {
+  "feature": "Stalker: AI core",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker needs": {
+  "feature": "Stalker: needs (eating, drinking)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker object handler": {
+  "feature": "Stalker: AI core",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker schemes": {
+  "feature": "Logic schemes (xr_logic)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker vision": {
+  "feature": "Stalker: vision and memory",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker vision tuning": {
+  "feature": "Stalker: vision and memory",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tStalker wounded state": {
+  "feature": "Wounds and healing",
+  "area": "engine"
+ },
+ "AI/A-Life\tSurge schedule": {
+  "feature": "Surge (emission)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tSurges": {
+  "feature": "Surge (emission)",
+  "area": "AI/A-Life"
+ },
+ "AI/A-Life\tTrader relations": {
+  "feature": "NPC: Trader",
+  "area": "story/quests"
+ },
+ "AI/A-Life\tlevel.ai cover data": {
+  "feature": "AI: cover and level.ai data",
+  "area": "AI/A-Life"
+ },
+ "UI\t16:9 UI layouts": {
+  "feature": "UI: HUD",
+  "area": "UI"
+ },
+ "UI\tActor statistics": {
+  "feature": "UI: HUD",
+  "area": "UI"
+ },
+ "UI\tArtefact parameters panel": {
+  "feature": "UI: Inventory",
+  "area": "UI"
+ },
+ "UI\tBelt slots": {
+  "feature": "UI: Inventory",
+  "area": "UI"
+ },
+ "UI\tCar body loot window": {
+  "feature": "UI: Loot boxes",
+  "area": "UI"
+ },
+ "UI\tCredits localization and QA names": {
+  "feature": "UI: Credits and game over",
+  "area": "UI"
+ },
+ "UI\tCrouch toggle binding": {
+  "feature": "Controls and key bindings",
+  "area": "UI"
+ },
+ "UI\tDead player main menu": {
+  "feature": "UI: Main menu",
+  "area": "UI"
+ },
+ "UI\tDefault controls": {
+  "feature": "Controls and key bindings",
+  "area": "UI"
+ },
+ "UI\tDetector and torch slots": {
+  "feature": "UI: Inventory",
+  "area": "UI"
+ },
+ "UI\tEncyclopedia": {
+  "feature": "UI: Encyclopedia and diary",
+  "area": "UI"
+ },
+ "UI\tEncyclopedia and diary": {
+  "feature": "UI: Encyclopedia and diary",
+  "area": "UI"
+ },
+ "UI\tEncyclopedia and string tables": {
+  "feature": "UI: Encyclopedia and diary",
+  "area": "UI"
+ },
+ "UI\tEnd credits": {
+  "feature": "UI: Credits and game over",
+  "area": "UI"
+ },
+ "UI\tEnd logo sequence": {
+  "feature": "UI: Credits and game over",
+  "area": "UI"
+ },
+ "UI\tEnglish localisation": {
+  "feature": "Localization (string tables)",
+  "area": "UI"
+ },
+ "UI\tFont ini system": {
+  "feature": "UI: fonts and text",
+  "area": "UI"
+ },
+ "UI\tGame news and map locations": {
+  "feature": "UI: PDA",
+  "area": "UI"
+ },
+ "UI\tGame over dialog and credits": {
+  "feature": "UI: Credits and game over",
+  "area": "UI"
+ },
+ "UI\tGame over opens main menu": {
+  "feature": "UI: Main menu",
+  "area": "UI"
+ },
+ "UI\tGrid inventory": {
+  "feature": "UI: Inventory",
+  "area": "UI"
+ },
+ "UI\tHUD hide and zone map zoom": {
+  "feature": "UI: HUD",
+  "area": "UI"
+ },
+ "UI\tHUD stamina bar": {
+  "feature": "UI: HUD",
+  "area": "UI"
+ },
+ "UI\tIn-game patch download": {
+  "feature": "In-game patch download",
+  "area": "UI"
+ },
+ "UI\tIn-game tutorials and intro videos": {
+  "feature": "UI: Intro and tutorial videos",
+  "area": "UI"
+ },
+ "UI\tIntro video": {
+  "feature": "UI: Intro and tutorial videos",
+  "area": "UI"
+ },
+ "UI\tInventory boxes (loot boxes)": {
+  "feature": "UI: Loot boxes",
+  "area": "UI"
+ },
+ "UI\tInventory drag-and-drop (cell items)": {
+  "feature": "UI: Inventory",
+  "area": "UI"
+ },
+ "UI\tInventory rewrite (cell items)": {
+  "feature": "UI: Inventory",
+  "area": "UI"
+ },
+ "UI\tInventory window": {
+  "feature": "UI: Inventory",
+  "area": "UI"
+ },
+ "UI\tKey binding editor": {
+  "feature": "Controls and key bindings",
+  "area": "UI"
+ },
+ "UI\tLast save button": {
+  "feature": "Save/load system",
+  "area": "engine"
+ },
+ "UI\tLua main menu": {
+  "feature": "UI: Main menu",
+  "area": "UI"
+ },
+ "UI\tLua menus": {
+  "feature": "UI: Main menu",
+  "area": "UI"
+ },
+ "UI\tMain menu (XML, Shniaga)": {
+  "feature": "UI: Main menu",
+  "area": "UI"
+ },
+ "UI\tMouse wheel in UI": {
+  "feature": "Controls and key bindings",
+  "area": "UI"
+ },
+ "UI\tNamed NPC portraits": {
+  "feature": "Characters and profiles",
+  "area": "story/quests"
+ },
+ "UI\tOctober presentation tutorials": {
+  "feature": "UI: Intro and tutorial videos",
+  "area": "UI"
+ },
+ "UI\tOld HUD layout": {
+  "feature": "UI: HUD",
+  "area": "UI"
+ },
+ "UI\tPDA": {
+  "feature": "UI: PDA",
+  "area": "UI"
+ },
+ "UI\tPDA active task": {
+  "feature": "Quests: task manager",
+  "area": "story/quests"
+ },
+ "UI\tPDA events screen": {
+  "feature": "UI: PDA",
+  "area": "UI"
+ },
+ "UI\tPDA info portions and map": {
+  "feature": "UI: PDA",
+  "area": "UI"
+ },
+ "UI\tPDA map window rebuild": {
+  "feature": "UI: PDA",
+  "area": "UI"
+ },
+ "UI\tPDA slot": {
+  "feature": "UI: Inventory",
+  "area": "UI"
+ },
+ "UI\tPDA stalker ranking": {
+  "feature": "UI: PDA",
+  "area": "UI"
+ },
+ "UI\tPDA task manager": {
+  "feature": "Quests: task manager",
+  "area": "story/quests"
+ },
+ "UI\tPDA, inventory and trade UI": {
+  "feature": "UI: PDA",
+  "area": "UI"
+ },
+ "UI\tRussian credits": {
+  "feature": "UI: Credits and game over",
+  "area": "UI"
+ },
+ "UI\tSave and load dialogs": {
+  "feature": "Save/load system",
+  "area": "engine"
+ },
+ "UI\tScreenshot key binding": {
+  "feature": "Screenshots",
+  "area": "engine"
+ },
+ "UI\tStamina bar": {
+  "feature": "UI: HUD",
+  "area": "UI"
+ },
+ "UI\tStance icon": {
+  "feature": "UI: HUD",
+  "area": "UI"
+ },
+ "UI\tTheora video while sleeping": {
+  "feature": "Video playback (Theora)",
+  "area": "render"
+ },
+ "UI\tTrade window": {
+  "feature": "Trade system",
+  "area": "UI"
+ },
+ "UI\tUI 3D item models": {
+  "feature": "UI: Inventory",
+  "area": "UI"
+ },
+ "UI\tUI text layout (CUILine)": {
+  "feature": "UI: fonts and text",
+  "area": "UI"
+ },
+ "anomalies/artefacts\tAnomalies: artefact spawning": {
+  "feature": "Anomaly framework",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tAnomalies: object tracking": {
+  "feature": "Anomaly framework",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tAnomalies: six new classes": {
+  "feature": "Anomaly framework",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tAnomaly detector": {
+  "feature": "Detector",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tAnomaly strength variants": {
+  "feature": "Anomaly framework",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tAnomaly timed on/off phases": {
+  "feature": "Anomaly framework",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tAnomaly zone effect": {
+  "feature": "Anomaly framework",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tAnomaly: Mincer": {
+  "feature": "Anomaly: Mincer",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tAnomaly: Mosquito Bald": {
+  "feature": "Anomaly: Mosquito Bald",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tAnomaly: amoeba": {
+  "feature": "Anomaly: amoeba",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tAnomaly: no-gravity zone": {
+  "feature": "Anomaly: no-gravity zone",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tArtefact activation": {
+  "feature": "Artefact system",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tArtefact merger": {
+  "feature": "Artefact merger",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tArtefact particles": {
+  "feature": "Artefact system",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tArtefact: Magnet": {
+  "feature": "Artefact: Magnet",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tArtefact: Mercury ball": {
+  "feature": "Artefact: Mercury ball",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tArtefacts as objects": {
+  "feature": "Artefact system",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tArtefacts: gravi, black drops, needles": {
+  "feature": "Artefacts: gravi, black drops, needles",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tBelt artefacts": {
+  "feature": "Artefact system",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tBlowout artefacts": {
+  "feature": "Artefact system",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tDetector": {
+  "feature": "Detector",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tFlashlight": {
+  "feature": "Flashlight and night vision",
+  "area": "engine"
+ },
+ "anomalies/artefacts\tMinefields": {
+  "feature": "Minefields",
+  "area": "anomalies/artefacts"
+ },
+ "anomalies/artefacts\tSearchlights / projectors": {
+  "feature": "Searchlights",
+  "area": "engine"
+ },
+ "anomalies/artefacts\tYantar psy antenna": {
+  "feature": "Yantar psy antenna",
+  "area": "anomalies/artefacts"
+ },
+ "engine\t64-bit port": {
+  "feature": "xrCore library",
+  "area": "engine"
+ },
+ "engine\tActor satiety": {
+  "feature": "Food and satiety",
+  "area": "engine"
+ },
+ "engine\tApplication data folder": {
+  "feature": "xrCore library",
+  "area": "engine"
+ },
+ "engine\tAttachable items (radio, walkie-talkie)": {
+  "feature": "Attachable items",
+  "area": "engine"
+ },
+ "engine\tAutosave and pause": {
+  "feature": "Autosave",
+  "area": "engine"
+ },
+ "engine\tAutosave interval": {
+  "feature": "Autosave",
+  "area": "engine"
+ },
+ "engine\tAutosave screenshot": {
+  "feature": "Screenshots",
+  "area": "engine"
+ },
+ "engine\tCamera demos": {
+  "feature": "Camera system",
+  "area": "engine"
+ },
+ "engine\tCamera shakes": {
+  "feature": "Camera system",
+  "area": "engine"
+ },
+ "engine\tClient/server networking": {
+  "feature": "Networking core",
+  "area": "multiplayer"
+ },
+ "engine\tCollision: indexed triangles": {
+  "feature": "Collision (xrCDB)",
+  "area": "engine"
+ },
+ "engine\tCollision: xrCDB (OPCODE)": {
+  "feature": "Collision (xrCDB)",
+  "area": "engine"
+ },
+ "engine\tCommand-line switches": {
+  "feature": "xrCore library",
+  "area": "engine"
+ },
+ "engine\tConfig split: monsters.ltx / weapons.ltx": {
+  "feature": "Config system (ltx)",
+  "area": "engine"
+ },
+ "engine\tConfig tree": {
+  "feature": "Config system (ltx)",
+  "area": "engine"
+ },
+ "engine\tCrash report dialog": {
+  "feature": "Crash handling",
+  "area": "engine"
+ },
+ "engine\tCrouch toggle": {
+  "feature": "Controls and key bindings",
+  "area": "UI"
+ },
+ "engine\tDedicated server text console": {
+  "feature": "Multiplayer: dedicated server",
+  "area": "multiplayer"
+ },
+ "engine\tDoug Lea allocator": {
+  "feature": "Memory management",
+  "area": "engine"
+ },
+ "engine\tEnglish string table": {
+  "feature": "Localization (string tables)",
+  "area": "UI"
+ },
+ "engine\tException handling": {
+  "feature": "Crash handling",
+  "area": "engine"
+ },
+ "engine\tFiber scheduler": {
+  "feature": "Scheduler",
+  "area": "engine"
+ },
+ "engine\tFile system in xrCore": {
+  "feature": "xrCore library",
+  "area": "engine"
+ },
+ "engine\tFood and bottles": {
+  "feature": "Food and satiety",
+  "area": "engine"
+ },
+ "engine\tHanging lamps": {
+  "feature": "Hanging lamps",
+  "area": "physics"
+ },
+ "engine\tHit immunities and wounds": {
+  "feature": "Outfits and armour",
+  "area": "weapons"
+ },
+ "engine\tLevel precache": {
+  "feature": "Level loading and precache",
+  "area": "engine"
+ },
+ "engine\tLevel reload": {
+  "feature": "Save/load system",
+  "area": "engine"
+ },
+ "engine\tLightWave motions": {
+  "feature": "Skeletal animation",
+  "area": "engine"
+ },
+ "engine\tLocalization config": {
+  "feature": "Localization (string tables)",
+  "area": "UI"
+ },
+ "engine\tModel prefetch": {
+  "feature": "Level loading and precache",
+  "area": "engine"
+ },
+ "engine\tNetwork packet log": {
+  "feature": "Networking core",
+  "area": "multiplayer"
+ },
+ "engine\tNetwork simulator": {
+  "feature": "Networking core",
+  "area": "multiplayer"
+ },
+ "engine\tNetwork spawn protocol": {
+  "feature": "Networking core",
+  "area": "multiplayer"
+ },
+ "engine\tNight vision": {
+  "feature": "Flashlight and night vision",
+  "area": "engine"
+ },
+ "engine\tOutfits": {
+  "feature": "Outfits and armour",
+  "area": "weapons"
+ },
+ "engine\tPatch 1.0001": {
+  "feature": "Patch 1.0001",
+  "area": "engine"
+ },
+ "engine\tRetail release 1.0000": {
+  "feature": "Release: retail 1.0000",
+  "area": "engine"
+ },
+ "engine\tSave format version 6": {
+  "feature": "Save/load system",
+  "area": "engine"
+ },
+ "engine\tSave screenshots and autosave": {
+  "feature": "Save/load system",
+  "area": "engine"
+ },
+ "engine\tSave/load": {
+  "feature": "Save/load system",
+  "area": "engine"
+ },
+ "engine\tScheduler fibers": {
+  "feature": "Scheduler",
+  "area": "engine"
+ },
+ "engine\tScreenshot modes": {
+  "feature": "Screenshots",
+  "area": "engine"
+ },
+ "engine\tSecuROM copy protection": {
+  "feature": "SecuROM copy protection",
+  "area": "engine"
+ },
+ "engine\tShared strings (CRC)": {
+  "feature": "String handling",
+  "area": "engine"
+ },
+ "engine\tSkeletal animation formats": {
+  "feature": "Skeletal animation",
+  "area": "engine"
+ },
+ "engine\tSkinning SSE path": {
+  "feature": "Skeletal animation",
+  "area": "engine"
+ },
+ "engine\tSpatial database (ISpatial_DB)": {
+  "feature": "Spatial database",
+  "area": "engine"
+ },
+ "engine\tSprint": {
+  "feature": "Controls and key bindings",
+  "area": "UI"
+ },
+ "engine\tString comparison xr_strcmp": {
+  "feature": "String handling",
+  "area": "engine"
+ },
+ "engine\tSwitch objects": {
+  "feature": "Switch objects",
+  "area": "engine"
+ },
+ "engine\tThird-person look-at camera": {
+  "feature": "Camera system",
+  "area": "engine"
+ },
+ "engine\tTrade subsystem": {
+  "feature": "Trade system",
+  "area": "UI"
+ },
+ "engine\tWound healing": {
+  "feature": "Wounds and healing",
+  "area": "engine"
+ },
+ "engine\tltx section inheritance": {
+  "feature": "Config system (ltx)",
+  "area": "engine"
+ },
+ "engine\tsmart_cast": {
+  "feature": "xrCore library",
+  "area": "engine"
+ },
+ "engine\txrCDB.dll": {
+  "feature": "Collision (xrCDB)",
+  "area": "engine"
+ },
+ "engine\txrCore.dll": {
+  "feature": "xrCore library",
+  "area": "engine"
+ },
+ "engine\txrParticles_old": {
+  "feature": "xrParticles (old)",
+  "area": "render"
+ },
+ "engine\txrSE_Factory DLL": {
+  "feature": "Server entity factory",
+  "area": "engine"
+ },
+ "levels\tLevel list: Agroprom, Dark Valley, Military": {
+  "feature": "Level list",
+  "area": "levels"
+ },
+ "levels\tLevel: Agroprom": {
+  "feature": "Level: Agroprom",
+  "area": "levels"
+ },
+ "levels\tLevel: Bar": {
+  "feature": "Level: Bar",
+  "area": "levels"
+ },
+ "levels\tLevel: Bar (arena)": {
+  "feature": "Level: Bar arena",
+  "area": "levels"
+ },
+ "levels\tLevel: Bar arena": {
+  "feature": "Level: Bar arena",
+  "area": "levels"
+ },
+ "levels\tLevel: Dark Valley": {
+  "feature": "Level: Dark Valley",
+  "area": "levels"
+ },
+ "levels\tLevel: Dark Valley lab poltergeist ring": {
+  "feature": "Level: Dark Valley",
+  "area": "levels"
+ },
+ "levels\tLevel: Dead City": {
+  "feature": "Level: Dead City",
+  "area": "levels"
+ },
+ "levels\tLevel: Escape": {
+  "feature": "Level: Escape",
+  "area": "levels"
+ },
+ "levels\tLevel: Garbage": {
+  "feature": "Level: Garbage",
+  "area": "levels"
+ },
+ "levels\tLevel: Lab X-18": {
+  "feature": "Level: Lab X-18",
+  "area": "levels"
+ },
+ "levels\tLevel: Military": {
+  "feature": "Level: Military",
+  "area": "levels"
+ },
+ "levels\tLevel: Pripyat": {
+  "feature": "Level: Pripyat",
+  "area": "levels"
+ },
+ "levels\tLevel: Sarcofag": {
+  "feature": "Level: Sarcofag",
+  "area": "levels"
+ },
+ "levels\tLevel: Yantar": {
+  "feature": "Level: Yantar",
+  "area": "levels"
+ },
+ "levels\tLevel: e3 Agroprom": {
+  "feature": "Level: Agroprom",
+  "area": "levels"
+ },
+ "levels\tLevel: l06_rostok_demo": {
+  "feature": "Level: Rostok demo (l06)",
+  "area": "levels"
+ },
+ "levels\tLevel: lev5_aztec": {
+  "feature": "Level: test maps",
+  "area": "levels"
+ },
+ "levels\tLevel: stason_test": {
+  "feature": "Level: test maps",
+  "area": "levels"
+ },
+ "monsters\tCritical wounds (monsters)": {
+  "feature": "Wounds and healing",
+  "area": "engine"
+ },
+ "monsters\tMonster configs reorganised": {
+  "feature": "Config system (ltx)",
+  "area": "engine"
+ },
+ "monsters\tMonster configs split": {
+  "feature": "Config system (ltx)",
+  "area": "engine"
+ },
+ "monsters\tMonster corpse models": {
+  "feature": "Monster: corpses and body parts",
+  "area": "monsters"
+ },
+ "monsters\tMonster cover manager": {
+  "feature": "Monster AI: movement and jumping",
+  "area": "monsters"
+ },
+ "monsters\tMonster fear of sounds": {
+  "feature": "Monster: sounds and footsteps",
+  "area": "sound"
+ },
+ "monsters\tMonster footsteps": {
+  "feature": "Monster: sounds and footsteps",
+  "area": "sound"
+ },
+ "monsters\tMonster going speed": {
+  "feature": "Monster AI: movement and jumping",
+  "area": "monsters"
+ },
+ "monsters\tMonster jump control framework": {
+  "feature": "Monster AI: movement and jumping",
+  "area": "monsters"
+ },
+ "monsters\tMonster jump over objects": {
+  "feature": "Monster AI: movement and jumping",
+  "area": "monsters"
+ },
+ "monsters\tMonster morale and relations": {
+  "feature": "Monster AI: squads and morale",
+  "area": "monsters"
+ },
+ "monsters\tMonster motion manager": {
+  "feature": "Monster AI: movement and jumping",
+  "area": "monsters"
+ },
+ "monsters\tMonster panic sound": {
+  "feature": "Monster: sounds and footsteps",
+  "area": "sound"
+ },
+ "monsters\tMonster ranks": {
+  "feature": "Monster AI: squads and morale",
+  "area": "monsters"
+ },
+ "monsters\tMonster sound player": {
+  "feature": "Monster: sounds and footsteps",
+  "area": "sound"
+ },
+ "monsters\tMonster squad attack": {
+  "feature": "Monster AI: squads and morale",
+  "area": "monsters"
+ },
+ "monsters\tMonster squad tasks": {
+  "feature": "Monster AI: squads and morale",
+  "area": "monsters"
+ },
+ "monsters\tMonster squads": {
+  "feature": "Monster AI: squads and morale",
+  "area": "monsters"
+ },
+ "monsters\tMonster: bloodsucker": {
+  "feature": "Monster: bloodsucker",
+  "area": "monsters"
+ },
+ "monsters\tMonster: boar": {
+  "feature": "Monster: boar",
+  "area": "monsters"
+ },
+ "monsters\tMonster: burer": {
+  "feature": "Monster: burer",
+  "area": "monsters"
+ },
+ "monsters\tMonster: cat": {
+  "feature": "Monster: cat",
+  "area": "monsters"
+ },
+ "monsters\tMonster: chimera": {
+  "feature": "Monster: chimera",
+  "area": "monsters"
+ },
+ "monsters\tMonster: controller": {
+  "feature": "Monster: controller",
+  "area": "monsters"
+ },
+ "monsters\tMonster: crow": {
+  "feature": "Monster: crow",
+  "area": "monsters"
+ },
+ "monsters\tMonster: dog": {
+  "feature": "Monster: dog",
+  "area": "monsters"
+ },
+ "monsters\tMonster: flesh": {
+  "feature": "Monster: flesh",
+  "area": "monsters"
+ },
+ "monsters\tMonster: fracture": {
+  "feature": "Monster: fracture",
+  "area": "monsters"
+ },
+ "monsters\tMonster: giant": {
+  "feature": "Monster: giant",
+  "area": "monsters"
+ },
+ "monsters\tMonster: hen": {
+  "feature": "Monster: hen",
+  "area": "monsters"
+ },
+ "monsters\tMonster: phantoms": {
+  "feature": "Monster: phantoms",
+  "area": "monsters"
+ },
+ "monsters\tMonster: poltergeist": {
+  "feature": "Monster: poltergeist",
+  "area": "monsters"
+ },
+ "monsters\tMonster: poltergeist abilities": {
+  "feature": "Monster: poltergeist",
+  "area": "monsters"
+ },
+ "monsters\tMonster: pseudo-giant": {
+  "feature": "Monster: giant",
+  "area": "monsters"
+ },
+ "monsters\tMonster: pseudodog": {
+  "feature": "Monster: pseudodog",
+  "area": "monsters"
+ },
+ "monsters\tMonster: psy dog": {
+  "feature": "Monster: psy dog",
+  "area": "monsters"
+ },
+ "monsters\tMonster: rat": {
+  "feature": "Monster: rat",
+  "area": "monsters"
+ },
+ "monsters\tMonster: rat AI": {
+  "feature": "Monster: rat",
+  "area": "monsters"
+ },
+ "monsters\tMonster: red dog": {
+  "feature": "Monster: red dog",
+  "area": "monsters"
+ },
+ "monsters\tMonster: snork": {
+  "feature": "Monster: snork",
+  "area": "monsters"
+ },
+ "monsters\tMonster: tushkano": {
+  "feature": "Monster: tushkano",
+  "area": "monsters"
+ },
+ "monsters\tMonster: zombie": {
+  "feature": "Monster: zombie",
+  "area": "monsters"
+ },
+ "monsters\tMonsters: biting monsters": {
+  "feature": "Monster: biting attack",
+  "area": "monsters"
+ },
+ "monsters\tMonsters: dog, pseudodog, flesh, boar": {
+  "feature": "Monster: dog",
+  "area": "monsters"
+ },
+ "monsters\tMutant body part drops": {
+  "feature": "Monster: corpses and body parts",
+  "area": "monsters"
+ },
+ "monsters\tTrader animations": {
+  "feature": "NPC: Trader",
+  "area": "story/quests"
+ },
+ "multiplayer\tAnomaly state in multiplayer": {
+  "feature": "Networking core",
+  "area": "multiplayer"
+ },
+ "multiplayer\tDedicated server build configuration": {
+  "feature": "Multiplayer: dedicated server",
+  "area": "multiplayer"
+ },
+ "multiplayer\tGame-mode framework": {
+  "feature": "Multiplayer: game-mode framework",
+  "area": "multiplayer"
+ },
+ "multiplayer\tGameSpy QR2 reporting": {
+  "feature": "Multiplayer: GameSpy and server browser",
+  "area": "multiplayer"
+ },
+ "multiplayer\tGameSpy SDK integration": {
+  "feature": "Multiplayer: GameSpy and server browser",
+  "area": "multiplayer"
+ },
+ "multiplayer\tGameSpy server browser": {
+  "feature": "Multiplayer: GameSpy and server browser",
+  "area": "multiplayer"
+ },
+ "multiplayer\tLua-built multiplayer menu": {
+  "feature": "Multiplayer: GameSpy and server browser",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMain menu multiplayer filters": {
+  "feature": "Multiplayer: GameSpy and server browser",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer BonusPack content": {
+  "feature": "Multiplayer: BonusPack content",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer CD-key and patch check": {
+  "feature": "Multiplayer: CD-key and authentication",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer addon buying": {
+  "feature": "Multiplayer: buy menu",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer artefact slot": {
+  "feature": "Multiplayer: Artefact Hunt",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer bullet tracers": {
+  "feature": "Bullets and ballistics",
+  "area": "weapons"
+ },
+ "multiplayer\tMultiplayer buy menu (CUIBuyWnd)": {
+  "feature": "Multiplayer: buy menu",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer buy menu ammo hints": {
+  "feature": "Multiplayer: buy menu",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer buy menu rewrite (CUIMpTradeWnd)": {
+  "feature": "Multiplayer: buy menu",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer client reconnect": {
+  "feature": "Multiplayer: CD-key and authentication",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer connection authentication": {
+  "feature": "Multiplayer: CD-key and authentication",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer deathmatch start money": {
+  "feature": "Multiplayer: Deathmatch",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer event packing": {
+  "feature": "Networking core",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer inventory actions": {
+  "feature": "Multiplayer: buy menu",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer item restrictions by rank": {
+  "feature": "Multiplayer: ranks and experience",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer kill bonuses": {
+  "feature": "Multiplayer: ranks and experience",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer map and weather voting": {
+  "feature": "Multiplayer: voting",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer map: fog_net": {
+  "feature": "Multiplayer: maps",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer master-server box": {
+  "feature": "Multiplayer: GameSpy and server browser",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer ranks and experience": {
+  "feature": "Multiplayer: ranks and experience",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer ranks renamed": {
+  "feature": "Multiplayer: ranks and experience",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer server console variables": {
+  "feature": "Multiplayer: server administration",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer spectator modes": {
+  "feature": "Multiplayer: spectator modes",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer speech menu": {
+  "feature": "Multiplayer: chat and messages",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer voting": {
+  "feature": "Multiplayer: voting",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer warm-up countdown": {
+  "feature": "Multiplayer: round flow",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer weapon usage statistics": {
+  "feature": "Multiplayer: ranks and experience",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: Artefact Hunt": {
+  "feature": "Multiplayer: Artefact Hunt",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: CD-key check": {
+  "feature": "Multiplayer: CD-key and authentication",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: CTF, assault, Counter-Strike-style": {
+  "feature": "Multiplayer: CTF and assault modes",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: Counter-Strike team mode (CS)": {
+  "feature": "Multiplayer: Counter-Strike mode",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: Deathmatch": {
+  "feature": "Multiplayer: Deathmatch",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: IP bans": {
+  "feature": "Multiplayer: server administration",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: Last Standing": {
+  "feature": "Multiplayer: Last Standing",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: PDA hunt": {
+  "feature": "Multiplayer: PDA hunt",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: Team Deathmatch": {
+  "feature": "Multiplayer: Team Deathmatch",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: anomaly sets": {
+  "feature": "Multiplayer: anomaly sets",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: anti-cheat check": {
+  "feature": "Multiplayer: CD-key and authentication",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: bans, map rotation, voting": {
+  "feature": "Multiplayer: voting",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: buy menu": {
+  "feature": "Multiplayer: buy menu",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: chat": {
+  "feature": "Multiplayer: chat and messages",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: deathmatch": {
+  "feature": "Multiplayer: Deathmatch",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: dedicated server": {
+  "feature": "Multiplayer: dedicated server",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: game log": {
+  "feature": "Multiplayer: chat and messages",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: kill messages": {
+  "feature": "Multiplayer: chat and messages",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: null device dedicated server": {
+  "feature": "Multiplayer: dedicated server",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: server administration": {
+  "feature": "Multiplayer: server administration",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: spectator mode": {
+  "feature": "Multiplayer: spectator modes",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: spectators": {
+  "feature": "Multiplayer: spectator modes",
+  "area": "multiplayer"
+ },
+ "multiplayer\tMultiplayer: team deathmatch": {
+  "feature": "Multiplayer: Team Deathmatch",
+  "area": "multiplayer"
+ },
+ "multiplayer\tNetwork demo recording": {
+  "feature": "Network demo and statistics",
+  "area": "multiplayer"
+ },
+ "multiplayer\tNetwork statistics": {
+  "feature": "Network demo and statistics",
+  "area": "multiplayer"
+ },
+ "multiplayer\tNetwork: grenades and ammo sync": {
+  "feature": "Networking core",
+  "area": "multiplayer"
+ },
+ "physics\tBody flotation": {
+  "feature": "Body flotation",
+  "area": "physics"
+ },
+ "physics\tBreakable physics objects": {
+  "feature": "Breakable and destroyable objects",
+  "area": "physics"
+ },
+ "physics\tBreakable physics shells": {
+  "feature": "Breakable and destroyable objects",
+  "area": "physics"
+ },
+ "physics\tBreakable skeleton export": {
+  "feature": "Breakable and destroyable objects",
+  "area": "physics"
+ },
+ "physics\tCharacter ragdoll support": {
+  "feature": "Ragdoll",
+  "area": "physics"
+ },
+ "physics\tDestroyable objects": {
+  "feature": "Breakable and destroyable objects",
+  "area": "physics"
+ },
+ "physics\tDestroyed corpse swap": {
+  "feature": "Monster: corpses and body parts",
+  "area": "monsters"
+ },
+ "physics\tGame materials": {
+  "feature": "Game materials",
+  "area": "physics"
+ },
+ "physics\tGame materials library": {
+  "feature": "Game materials",
+  "area": "physics"
+ },
+ "physics\tHanging lamps": {
+  "feature": "Hanging lamps",
+  "area": "physics"
+ },
+ "physics\tLadder climbing": {
+  "feature": "Ladders",
+  "area": "physics"
+ },
+ "physics\tLadders": {
+  "feature": "Ladders",
+  "area": "physics"
+ },
+ "physics\tLeg IK": {
+  "feature": "Leg IK",
+  "area": "physics"
+ },
+ "physics\tODE character controller": {
+  "feature": "Physics: character controller",
+  "area": "physics"
+ },
+ "physics\tODE physics": {
+  "feature": "Physics: ODE integration",
+  "area": "physics"
+ },
+ "physics\tODE physics stepper": {
+  "feature": "Physics: ODE integration",
+  "area": "physics"
+ },
+ "physics\tPhysics capture": {
+  "feature": "Physics capture",
+  "area": "physics"
+ },
+ "physics\tPhysics islands": {
+  "feature": "Physics: ODE integration",
+  "area": "physics"
+ },
+ "physics\tPhysics object sleeping": {
+  "feature": "Physics: ODE integration",
+  "area": "physics"
+ },
+ "physics\tPhysics shells": {
+  "feature": "Physics: shells and skeleton objects",
+  "area": "physics"
+ },
+ "physics\tPhysics skeleton object": {
+  "feature": "Physics: shells and skeleton objects",
+  "area": "physics"
+ },
+ "physics\tPhysics small-object collision": {
+  "feature": "Physics: ODE integration",
+  "area": "physics"
+ },
+ "physics\tPhysics time factor": {
+  "feature": "Physics: ODE integration",
+  "area": "physics"
+ },
+ "physics\tRagdoll": {
+  "feature": "Ragdoll",
+  "area": "physics"
+ },
+ "physics\tRagdoll corpse placement": {
+  "feature": "Ragdoll",
+  "area": "physics"
+ },
+ "physics\tRagdoll physics step": {
+  "feature": "Ragdoll",
+  "area": "physics"
+ },
+ "physics\tRigid-body physics test": {
+  "feature": "Physics: ODE integration",
+  "area": "physics"
+ },
+ "physics\tSkeleton ragdoll physics object": {
+  "feature": "Ragdoll",
+  "area": "physics"
+ },
+ "physics\tTimed fuses and explosion wallmarks": {
+  "feature": "Explosions and fuses",
+  "area": "physics"
+ },
+ "physics\tWounded ragdoll state": {
+  "feature": "Wounds and healing",
+  "area": "engine"
+ },
+ "render\tAbstract render interface": {
+  "feature": "Render core architecture",
+  "area": "render"
+ },
+ "render\tAnisotropic filtering": {
+  "feature": "Anisotropic filtering",
+  "area": "render"
+ },
+ "render\tAnisotropic filtering (R2)": {
+  "feature": "Anisotropic filtering",
+  "area": "render"
+ },
+ "render\tAnisotropic filtering and MSAA": {
+  "feature": "Anisotropic filtering",
+  "area": "render"
+ },
+ "render\tAnomaly post-process": {
+  "feature": "Anomaly post-process",
+  "area": "render"
+ },
+ "render\tAnomaly post-process effects": {
+  "feature": "Anomaly post-process",
+  "area": "render"
+ },
+ "render\tAnti-aliasing (R2)": {
+  "feature": "Anti-aliasing",
+  "area": "render"
+ },
+ "render\tAntialiasing": {
+  "feature": "Anti-aliasing",
+  "area": "render"
+ },
+ "render\tBlob shadows (CLightShadows)": {
+  "feature": "R1 shadows",
+  "area": "render"
+ },
+ "render\tBlood marks": {
+  "feature": "Wall marks",
+  "area": "render"
+ },
+ "render\tBloom (R2)": {
+  "feature": "R2 bloom",
+  "area": "render"
+ },
+ "render\tBump mapping (R2)": {
+  "feature": "R2 bump and parallax mapping",
+  "area": "render"
+ },
+ "render\tBump maps (DXT5 normal maps)": {
+  "feature": "R2 bump and parallax mapping",
+  "area": "render"
+ },
+ "render\tD3D8 renderer": {
+  "feature": "Render core architecture",
+  "area": "render"
+ },
+ "render\tDX9 shader constant tables": {
+  "feature": "Shader system",
+  "area": "render"
+ },
+ "render\tDepth pre-pass (HOM Z-buffer)": {
+  "feature": "HOM occlusion culling",
+  "area": "render"
+ },
+ "render\tDetail objects (grass)": {
+  "feature": "Vegetation: grass",
+  "area": "render"
+ },
+ "render\tDetail texturing": {
+  "feature": "Terrain detail texturing",
+  "area": "render"
+ },
+ "render\tDirect3D 9 renderer": {
+  "feature": "Render core architecture",
+  "area": "render"
+ },
+ "render\tDynamic point and spot lights (R1)": {
+  "feature": "R1 dynamic lights",
+  "area": "render"
+ },
+ "render\tEnvironment ambients": {
+  "feature": "Weather system",
+  "area": "render"
+ },
+ "render\tFilm grain noise": {
+  "feature": "Post-process effects",
+  "area": "render"
+ },
+ "render\tFrustum culling": {
+  "feature": "Portals and frustum culling",
+  "area": "render"
+ },
+ "render\tG-buffer depth decompress (R2)": {
+  "feature": "R2 deferred renderer",
+  "area": "render"
+ },
+ "render\tGlow interface": {
+  "feature": "Glows",
+  "area": "render"
+ },
+ "render\tGlows (R1)": {
+  "feature": "Glows",
+  "area": "render"
+ },
+ "render\tGrass vertex-shader path": {
+  "feature": "Vegetation: grass",
+  "area": "render"
+ },
+ "render\tGrass wind (vertex shader)": {
+  "feature": "Vegetation: grass",
+  "area": "render"
+ },
+ "render\tHOM triangle sorting": {
+  "feature": "HOM occlusion culling",
+  "area": "render"
+ },
+ "render\tHit post-process effect": {
+  "feature": "Post-process effects",
+  "area": "render"
+ },
+ "render\tIndoor weather": {
+  "feature": "Weather system",
+  "area": "render"
+ },
+ "render\tLOD billboard cross-fade": {
+  "feature": "LOD billboards",
+  "area": "render"
+ },
+ "render\tLOD billboards": {
+  "feature": "LOD billboards",
+  "area": "render"
+ },
+ "render\tLOD impostors": {
+  "feature": "LOD billboards",
+  "area": "render"
+ },
+ "render\tLazy texture loading": {
+  "feature": "Level loading and precache",
+  "area": "engine"
+ },
+ "render\tLens flares": {
+  "feature": "Lens flares",
+  "area": "render"
+ },
+ "render\tLens flares (R2)": {
+  "feature": "Lens flares",
+  "area": "render"
+ },
+ "render\tLevel geometry in level.geom": {
+  "feature": "Render core architecture",
+  "area": "render"
+ },
+ "render\tLiSPSM sun shadows": {
+  "feature": "R2 sun shadows",
+  "area": "render"
+ },
+ "render\tLight attenuation texture (R2)": {
+  "feature": "R2 point lights",
+  "area": "render"
+ },
+ "render\tLight map additive blender (LightPPA)": {
+  "feature": "R1 dynamic lights",
+  "area": "render"
+ },
+ "render\tLightning": {
+  "feature": "Weather: lightning",
+  "area": "render"
+ },
+ "render\tLost D3D device handling": {
+  "feature": "Render core architecture",
+  "area": "render"
+ },
+ "render\tLua shaders": {
+  "feature": "Shader system",
+  "area": "render"
+ },
+ "render\tModel shadows (LightProjector)": {
+  "feature": "R1 shadows",
+  "area": "render"
+ },
+ "render\tMulti-texture blenders": {
+  "feature": "Shader system",
+  "area": "render"
+ },
+ "render\tNormal maps from base textures": {
+  "feature": "R2 bump and parallax mapping",
+  "area": "render"
+ },
+ "render\tOld particle systems": {
+  "feature": "Particle system (old)",
+  "area": "render"
+ },
+ "render\tParallax mapping (R2)": {
+  "feature": "R2 bump and parallax mapping",
+  "area": "render"
+ },
+ "render\tParallel particle update": {
+  "feature": "Particle system",
+  "area": "render"
+ },
+ "render\tParticle collisions": {
+  "feature": "Particle collisions",
+  "area": "render"
+ },
+ "render\tParticle sprite batching": {
+  "feature": "Particle system",
+  "area": "render"
+ },
+ "render\tParticle sprites world-space": {
+  "feature": "Particle sprites",
+  "area": "render"
+ },
+ "render\tParticle system": {
+  "feature": "Particle system",
+  "area": "render"
+ },
+ "render\tParticle system (xrParticles)": {
+  "feature": "Particle system",
+  "area": "render"
+ },
+ "render\tParticles in renderer DLLs": {
+  "feature": "Particle system",
+  "area": "render"
+ },
+ "render\tParticles: elliptical sprites": {
+  "feature": "Particle sprites",
+  "area": "render"
+ },
+ "render\tPer-object lighting (CLightTrack)": {
+  "feature": "R1 dynamic lights",
+  "area": "render"
+ },
+ "render\tPer-pixel dynamic lights (LightPPA)": {
+  "feature": "R1 dynamic lights",
+  "area": "render"
+ },
+ "render\tPixel shaders": {
+  "feature": "Shader system",
+  "area": "render"
+ },
+ "render\tPoint lights (R1)": {
+  "feature": "R1 dynamic lights",
+  "area": "render"
+ },
+ "render\tPoint lights (R2)": {
+  "feature": "R2 point lights",
+  "area": "render"
+ },
+ "render\tPortal fade (R1/R2)": {
+  "feature": "Portals and frustum culling",
+  "area": "render"
+ },
+ "render\tPost-process effectors": {
+  "feature": "Post-process effects",
+  "area": "render"
+ },
+ "render\tPostprocess animator (.ppe)": {
+  "feature": "Post-process effects",
+  "area": "render"
+ },
+ "render\tPractical Perspective Shadow Maps demo": {
+  "feature": "R2 shadow-map lights",
+  "area": "render"
+ },
+ "render\tPrecise portals": {
+  "feature": "Portals and frustum culling",
+  "area": "render"
+ },
+ "render\tProgressive meshes (VIPM)": {
+  "feature": "Progressive meshes (VIPM)",
+  "area": "render"
+ },
+ "render\tR1 distortion pass": {
+  "feature": "Distortion effects",
+  "area": "render"
+ },
+ "render\tR1 dynamic light clip": {
+  "feature": "R1 dynamic lights",
+  "area": "render"
+ },
+ "render\tR1 dynamic light manager": {
+  "feature": "R1 dynamic lights",
+  "area": "render"
+ },
+ "render\tR1 hardware occlusion queries": {
+  "feature": "HOM occlusion culling",
+  "area": "render"
+ },
+ "render\tR1 hardware skinning": {
+  "feature": "R1 renderer",
+  "area": "render"
+ },
+ "render\tR1 light HOM culling": {
+  "feature": "R1 dynamic lights",
+  "area": "render"
+ },
+ "render\tR1 per-pixel point lights": {
+  "feature": "R1 dynamic lights",
+  "area": "render"
+ },
+ "render\tR1 shaders": {
+  "feature": "Shader system",
+  "area": "render"
+ },
+ "render\tR1 shadow caching": {
+  "feature": "R1 shadows",
+  "area": "render"
+ },
+ "render\tR1/R2 visual classes": {
+  "feature": "Render core architecture",
+  "area": "render"
+ },
+ "render\tR2 NV3x path": {
+  "feature": "R2 hardware paths and fallbacks",
+  "area": "render"
+ },
+ "render\tR2 R4xx emulation": {
+  "feature": "R2 hardware paths and fallbacks",
+  "area": "render"
+ },
+ "render\tR2 Z-prefill": {
+  "feature": "R2 deferred renderer",
+  "area": "render"
+ },
+ "render\tR2 bump mapping and bloom": {
+  "feature": "R2 bloom",
+  "area": "render"
+ },
+ "render\tR2 cloud shadows": {
+  "feature": "R2 cloud shadows",
+  "area": "render"
+ },
+ "render\tR2 decompress pass": {
+  "feature": "R2 deferred renderer",
+  "area": "render"
+ },
+ "render\tR2 deferred renderer": {
+  "feature": "R2 deferred renderer",
+  "area": "render"
+ },
+ "render\tR2 detail-map blender": {
+  "feature": "Terrain detail texturing",
+  "area": "render"
+ },
+ "render\tR2 distortion": {
+  "feature": "Distortion effects",
+  "area": "render"
+ },
+ "render\tR2 dynamic hemisphere lighting": {
+  "feature": "R2 hemisphere and GI lighting",
+  "area": "render"
+ },
+ "render\tR2 dynamic trees": {
+  "feature": "Vegetation: trees",
+  "area": "render"
+ },
+ "render\tR2 elevation maps (emap)": {
+  "feature": "R2 bump and parallax mapping",
+  "area": "render"
+ },
+ "render\tR2 emissive geometry": {
+  "feature": "R2 deferred renderer",
+  "area": "render"
+ },
+ "render\tR2 fallback to R1": {
+  "feature": "R2 hardware paths and fallbacks",
+  "area": "render"
+ },
+ "render\tR2 fast bloom": {
+  "feature": "R2 bloom",
+  "area": "render"
+ },
+ "render\tR2 fast-path shadow geometry": {
+  "feature": "R2 shadow-map lights",
+  "area": "render"
+ },
+ "render\tR2 filtered sun": {
+  "feature": "R2 sun shadows",
+  "area": "render"
+ },
+ "render\tR2 float depth target": {
+  "feature": "R2 deferred renderer",
+  "area": "render"
+ },
+ "render\tR2 four-layer terrain blender": {
+  "feature": "Terrain detail texturing",
+  "area": "render"
+ },
+ "render\tR2 global illumination photons": {
+  "feature": "R2 hemisphere and GI lighting",
+  "area": "render"
+ },
+ "render\tR2 gloss factor": {
+  "feature": "R2 bump and parallax mapping",
+  "area": "render"
+ },
+ "render\tR2 hardware requirements": {
+  "feature": "R2 hardware paths and fallbacks",
+  "area": "render"
+ },
+ "render\tR2 hemisphere lightmaps": {
+  "feature": "R2 hemisphere and GI lighting",
+  "area": "render"
+ },
+ "render\tR2 light LOD and HOM tests": {
+  "feature": "R2 light culling",
+  "area": "render"
+ },
+ "render\tR2 light occlusion queries": {
+  "feature": "R2 light culling",
+  "area": "render"
+ },
+ "render\tR2 light scissors and shadow atlas": {
+  "feature": "R2 shadow-map lights",
+  "area": "render"
+ },
+ "render\tR2 lights through portals": {
+  "feature": "R2 light culling",
+  "area": "render"
+ },
+ "render\tR2 material lookup (Oren-Nayar)": {
+  "feature": "R2 deferred renderer",
+  "area": "render"
+ },
+ "render\tR2 menu render path": {
+  "feature": "R2 deferred renderer",
+  "area": "render"
+ },
+ "render\tR2 motion blur": {
+  "feature": "R2 motion blur",
+  "area": "render"
+ },
+ "render\tR2 point light volumes": {
+  "feature": "R2 point lights",
+  "area": "render"
+ },
+ "render\tR2 post-process phase": {
+  "feature": "R2 deferred renderer",
+  "area": "render"
+ },
+ "render\tR2 quality paths": {
+  "feature": "R2 hardware paths and fallbacks",
+  "area": "render"
+ },
+ "render\tR2 renderer selection": {
+  "feature": "R2 hardware paths and fallbacks",
+  "area": "render"
+ },
+ "render\tR2 shadow-map atlas": {
+  "feature": "R2 shadow-map lights",
+  "area": "render"
+ },
+ "render\tR2 skybox": {
+  "feature": "Sky, sun and clouds",
+  "area": "render"
+ },
+ "render\tR2 soft shadow jitter": {
+  "feature": "R2 shadow-map lights",
+  "area": "render"
+ },
+ "render\tR2 static sun flag": {
+  "feature": "R2 sun shadows",
+  "area": "render"
+ },
+ "render\tR2 sun": {
+  "feature": "Sky, sun and clouds",
+  "area": "render"
+ },
+ "render\tR2 sun shadow cascades": {
+  "feature": "R2 sun shadows",
+  "area": "render"
+ },
+ "render\tR2 terrain detail textures": {
+  "feature": "Terrain detail texturing",
+  "area": "render"
+ },
+ "render\tR2 tone mapping": {
+  "feature": "R2 tone mapping",
+  "area": "render"
+ },
+ "render\tR2 tonemapping": {
+  "feature": "R2 tone mapping",
+  "area": "render"
+ },
+ "render\tR2 translucent shadows": {
+  "feature": "R2 translucent shadows",
+  "area": "render"
+ },
+ "render\tR2 wall marks": {
+  "feature": "R2 deferred renderer",
+  "area": "render"
+ },
+ "render\tR2 weather mixer in combine": {
+  "feature": "Weather system",
+  "area": "render"
+ },
+ "render\tRain": {
+  "feature": "Weather: rain",
+  "area": "render"
+ },
+ "render\tRef-counted resources": {
+  "feature": "Render core architecture",
+  "area": "render"
+ },
+ "render\tRender quality presets": {
+  "feature": "Render quality presets",
+  "area": "render"
+ },
+ "render\tRender state sorting": {
+  "feature": "Render core architecture",
+  "area": "render"
+ },
+ "render\tRender-target post-process": {
+  "feature": "Post-process effects",
+  "area": "render"
+ },
+ "render\tRenderer R1 DLL": {
+  "feature": "R1 renderer",
+  "area": "render"
+ },
+ "render\tRenderer R1 fixed-function lighting": {
+  "feature": "R1 renderer",
+  "area": "render"
+ },
+ "render\tShader blender system": {
+  "feature": "Shader system",
+  "area": "render"
+ },
+ "render\tShader model 3 (R2)": {
+  "feature": "R2 hardware paths and fallbacks",
+  "area": "render"
+ },
+ "render\tShadow-map light prototype": {
+  "feature": "R2 shadow-map lights",
+  "area": "render"
+ },
+ "render\tShared scene graph (dsgraph)": {
+  "feature": "Render core architecture",
+  "area": "render"
+ },
+ "render\tSky and cloud dome": {
+  "feature": "Sky, sun and clouds",
+  "area": "render"
+ },
+ "render\tSky pass (R2)": {
+  "feature": "Sky, sun and clouds",
+  "area": "render"
+ },
+ "render\tSky textures (R2)": {
+  "feature": "Sky, sun and clouds",
+  "area": "render"
+ },
+ "render\tSoftware HOM occlusion culling": {
+  "feature": "HOM occlusion culling",
+  "area": "render"
+ },
+ "render\tSpatial database for lights": {
+  "feature": "Spatial database",
+  "area": "engine"
+ },
+ "render\tSpot lights (R1)": {
+  "feature": "R1 dynamic lights",
+  "area": "render"
+ },
+ "render\tSpot lights (R2)": {
+  "feature": "R2 spot lights",
+  "area": "render"
+ },
+ "render\tSun (environment-driven)": {
+  "feature": "Sky, sun and clouds",
+  "area": "render"
+ },
+ "render\tSun shadows (R2)": {
+  "feature": "R2 sun shadows",
+  "area": "render"
+ },
+ "render\tSupersampling": {
+  "feature": "Anti-aliasing",
+  "area": "render"
+ },
+ "render\tTexture loading in renderer": {
+  "feature": "Level loading and precache",
+  "area": "engine"
+ },
+ "render\tTheora video textures": {
+  "feature": "Video playback (Theora)",
+  "area": "render"
+ },
+ "render\tTree shadows (R2)": {
+  "feature": "R2 shadow-map lights",
+  "area": "render"
+ },
+ "render\tTrees (FTreeVisual)": {
+  "feature": "Vegetation: trees",
+  "area": "render"
+ },
+ "render\tVegetation wind sway": {
+  "feature": "Vegetation: trees",
+  "area": "render"
+ },
+ "render\tVideo mode 1600x900": {
+  "feature": "Render quality presets",
+  "area": "render"
+ },
+ "render\tWall marks": {
+  "feature": "Wall marks",
+  "area": "render"
+ },
+ "render\tWallmark render pass": {
+  "feature": "Wall marks",
+  "area": "render"
+ },
+ "render\tWeather per-level files": {
+  "feature": "Weather system",
+  "area": "render"
+ },
+ "render\tWeather sets (mrachno, fog, surge, Pripyat)": {
+  "feature": "Weather system",
+  "area": "render"
+ },
+ "render\tWeather system": {
+  "feature": "Weather system",
+  "area": "render"
+ },
+ "render\tWeather test presets": {
+  "feature": "Weather system",
+  "area": "render"
+ },
+ "render\tWeather: 24-hour schedule": {
+  "feature": "Weather system",
+  "area": "render"
+ },
+ "render\tWeather: radar, mapscreen, stancia": {
+  "feature": "Weather system",
+  "area": "render"
+ },
+ "render\tWeather: rain, Yantar, radar, surge": {
+  "feature": "Weather system",
+  "area": "render"
+ },
+ "render\tWeather: sarkofag preset": {
+  "feature": "Weather system",
+  "area": "render"
+ },
+ "render\tWeather: vibros emission": {
+  "feature": "Surge (emission)",
+  "area": "AI/A-Life"
+ },
+ "scripting\tLua 5.1 scripts": {
+  "feature": "Lua scripting",
+  "area": "scripting"
+ },
+ "scripting\tLua classes": {
+  "feature": "Lua scripting",
+  "area": "scripting"
+ },
+ "scripting\tLua entity definitions": {
+  "feature": "Server entity factory",
+  "area": "engine"
+ },
+ "scripting\tLua error handling": {
+  "feature": "Lua scripting",
+  "area": "scripting"
+ },
+ "scripting\tLua game object API": {
+  "feature": "Lua game object API",
+  "area": "scripting"
+ },
+ "scripting\tLua module() loading": {
+  "feature": "Lua scripting",
+  "area": "scripting"
+ },
+ "scripting\tLua object factory": {
+  "feature": "Server entity factory",
+  "area": "engine"
+ },
+ "scripting\tLua profiler": {
+  "feature": "Lua profiler and debugger",
+  "area": "tools"
+ },
+ "scripting\tLua scenes": {
+  "feature": "Logic schemes (xr_logic)",
+  "area": "scripting"
+ },
+ "scripting\tLua schemes": {
+  "feature": "Logic schemes (xr_logic)",
+  "area": "scripting"
+ },
+ "scripting\tLua scripting": {
+  "feature": "Lua scripting",
+  "area": "scripting"
+ },
+ "scripting\tLua server entities": {
+  "feature": "Server entity factory",
+  "area": "engine"
+ },
+ "scripting\tLuaJIT (xrLUA_JIT)": {
+  "feature": "LuaJIT",
+  "area": "scripting"
+ },
+ "scripting\tOld Lua scripts": {
+  "feature": "Lua scripting",
+  "area": "scripting"
+ },
+ "scripting\tOld NPC schemes": {
+  "feature": "Logic schemes (xr_logic)",
+  "area": "scripting"
+ },
+ "scripting\tPhysics schemes": {
+  "feature": "Logic schemes (xr_logic)",
+  "area": "scripting"
+ },
+ "scripting\tScript binder saving": {
+  "feature": "Script binders",
+  "area": "scripting"
+ },
+ "scripting\tScript binders": {
+  "feature": "Script binders",
+  "area": "scripting"
+ },
+ "scripting\tScripted UI (CUIScriptWnd)": {
+  "feature": "Scripted UI",
+  "area": "scripting"
+ },
+ "scripting\tScripting draft": {
+  "feature": "Lua scripting",
+  "area": "scripting"
+ },
+ "scripting\tSeeR scripting VM": {
+  "feature": "SeeR scripting VM",
+  "area": "scripting"
+ },
+ "scripting\txr_follower": {
+  "feature": "Logic schemes (xr_logic)",
+  "area": "scripting"
+ },
+ "scripting\txr_logic schemes": {
+  "feature": "Logic schemes (xr_logic)",
+  "area": "scripting"
+ },
+ "sound\tBullet whine sounds": {
+  "feature": "Sound: weapon and explosion sounds",
+  "area": "sound"
+ },
+ "sound\tEAX sound environments": {
+  "feature": "Sound: EAX, occlusion and Doppler",
+  "area": "sound"
+ },
+ "sound\tEnvironment music and ambient sounds": {
+  "feature": "Sound: environment and music",
+  "area": "sound"
+ },
+ "sound\tExplosion sound shock effect": {
+  "feature": "Sound: weapon and explosion sounds",
+  "area": "sound"
+ },
+ "sound\tLevel sound and music manager": {
+  "feature": "Sound: environment and music",
+  "area": "sound"
+ },
+ "sound\tNPC voice themes": {
+  "feature": "Sound: NPC voice themes",
+  "area": "sound"
+ },
+ "sound\tOgg Vorbis sound": {
+  "feature": "Sound: Ogg Vorbis",
+  "area": "sound"
+ },
+ "sound\tShotgun sounds": {
+  "feature": "Sound: weapon and explosion sounds",
+  "area": "sound"
+ },
+ "sound\tSound 2D playback": {
+  "feature": "Sound: system core",
+  "area": "sound"
+ },
+ "sound\tSound culling": {
+  "feature": "Sound: system core",
+  "area": "sound"
+ },
+ "sound\tSound hardware acceleration": {
+  "feature": "Sound: system core",
+  "area": "sound"
+ },
+ "sound\tSound interface (xrSound)": {
+  "feature": "Sound: system core",
+  "area": "sound"
+ },
+ "sound\tSound interface rework": {
+  "feature": "Sound: system core",
+  "area": "sound"
+ },
+ "sound\tSound occlusion and Doppler": {
+  "feature": "Sound: EAX, occlusion and Doppler",
+  "area": "sound"
+ },
+ "sound\tSound occlusion map": {
+  "feature": "Sound: EAX, occlusion and Doppler",
+  "area": "sound"
+ },
+ "sound\tSound: OpenAL backend": {
+  "feature": "Sound: OpenAL backend",
+  "area": "sound"
+ },
+ "sound\tWeapon reload sounds": {
+  "feature": "Sound: weapon and explosion sounds",
+  "area": "sound"
+ },
+ "sound\txrSound.dll": {
+  "feature": "Sound: system core",
+  "area": "sound"
+ },
+ "story/quests\tAgroprom doctor scene": {
+  "feature": "Level: Agroprom",
+  "area": "levels"
+ },
+ "story/quests\tBar Freedom attack": {
+  "feature": "Level: Bar",
+  "area": "levels"
+ },
+ "story/quests\tBar dialogs rewrite": {
+  "feature": "Level: Bar",
+  "area": "levels"
+ },
+ "story/quests\tCharacter profiles": {
+  "feature": "Characters and profiles",
+  "area": "story/quests"
+ },
+ "story/quests\tCharacter: Monolith (Radar)": {
+  "feature": "Characters and profiles",
+  "area": "story/quests"
+ },
+ "story/quests\tCommunities": {
+  "feature": "Factions, communities and reputation",
+  "area": "story/quests"
+ },
+ "story/quests\tDialogs and info portions": {
+  "feature": "Dialogs and info portions",
+  "area": "story/quests"
+ },
+ "story/quests\tEnding videos": {
+  "feature": "Story: Ending videos",
+  "area": "story/quests"
+ },
+ "story/quests\tFactions and ranks": {
+  "feature": "Factions, communities and reputation",
+  "area": "story/quests"
+ },
+ "story/quests\tLevel: Agroprom factory defence": {
+  "feature": "Level: Agroprom",
+  "area": "levels"
+ },
+ "story/quests\tLevel: Escape dialogs": {
+  "feature": "Level: Escape",
+  "area": "levels"
+ },
+ "story/quests\tOutfits": {
+  "feature": "Outfits and armour",
+  "area": "weapons"
+ },
+ "story/quests\tPDA dialogs and NPC profiles": {
+  "feature": "UI: PDA",
+  "area": "UI"
+ },
+ "story/quests\tPer-level character descriptions": {
+  "feature": "Characters and profiles",
+  "area": "story/quests"
+ },
+ "story/quests\tPhysics box loot": {
+  "feature": "UI: Loot boxes",
+  "area": "UI"
+ },
+ "story/quests\tPripyat followers": {
+  "feature": "Level: Pripyat",
+  "area": "levels"
+ },
+ "story/quests\tQuest: Garbage raid": {
+  "feature": "Level: Garbage",
+  "area": "levels"
+ },
+ "story/quests\tQuest: first trader quest": {
+  "feature": "Level: Escape",
+  "area": "levels"
+ },
+ "story/quests\tRandom task manager": {
+  "feature": "Quests: task manager",
+  "area": "story/quests"
+ },
+ "story/quests\tReputation levels": {
+  "feature": "Factions, communities and reputation",
+  "area": "story/quests"
+ },
+ "story/quests\tRostok bar Kruglov scenes": {
+  "feature": "Level: Bar",
+  "area": "levels"
+ },
+ "story/quests\tS.O.S. info portion": {
+  "feature": "Dialogs and info portions",
+  "area": "story/quests"
+ },
+ "story/quests\tSarcophagus ending": {
+  "feature": "Level: Sarcofag",
+  "area": "levels"
+ },
+ "story/quests\tScripted trader": {
+  "feature": "NPC: Trader",
+  "area": "story/quests"
+ },
+ "story/quests\tSpecific characters by community": {
+  "feature": "Characters and profiles",
+  "area": "story/quests"
+ },
+ "story/quests\tStalker stories": {
+  "feature": "Stalker stories",
+  "area": "story/quests"
+ },
+ "story/quests\tStash rebalance": {
+  "feature": "Stashes",
+  "area": "story/quests"
+ },
+ "story/quests\tStashes (treasure manager)": {
+  "feature": "Stashes",
+  "area": "story/quests"
+ },
+ "story/quests\tSurvival parameters": {
+  "feature": "Food and satiety",
+  "area": "engine"
+ },
+ "story/quests\tTask callbacks and user map spots": {
+  "feature": "Quests: task manager",
+  "area": "story/quests"
+ },
+ "story/quests\tTask manager rewrite": {
+  "feature": "Quests: task manager",
+  "area": "story/quests"
+ },
+ "story/quests\tTask rewards": {
+  "feature": "Quests: task manager",
+  "area": "story/quests"
+ },
+ "story/quests\tTasks": {
+  "feature": "Quests: task manager",
+  "area": "story/quests"
+ },
+ "story/quests\tTrader NPC": {
+  "feature": "NPC: Trader",
+  "area": "story/quests"
+ },
+ "story/quests\tYantar scientist quest": {
+  "feature": "Level: Yantar",
+  "area": "levels"
+ },
+ "story/quests\tYantar sleep sequence": {
+  "feature": "Level: Yantar",
+  "area": "levels"
+ },
+ "tools\tA-Life debug map spots": {
+  "feature": "Debug tools",
+  "area": "tools"
+ },
+ "tools\tBenchmark mode": {
+  "feature": "Benchmark mode",
+  "area": "tools"
+ },
+ "tools\tCollision form simplification": {
+  "feature": "Collision (xrCDB)",
+  "area": "engine"
+ },
+ "tools\tEditor core DLLs (C++Builder)": {
+  "feature": "Level Editor",
+  "area": "tools"
+ },
+ "tools\tEditor draw utilities in engine": {
+  "feature": "Level Editor",
+  "area": "tools"
+ },
+ "tools\tEditor: Actor Editor": {
+  "feature": "Actor Editor",
+  "area": "tools"
+ },
+ "tools\tEditor: Particle Editor": {
+  "feature": "Particle Editor",
+  "area": "tools"
+ },
+ "tools\tEditor: Shader Editor": {
+  "feature": "Shader Editor",
+  "area": "tools"
+ },
+ "tools\tEditors: ECore": {
+  "feature": "Level Editor",
+  "area": "tools"
+ },
+ "tools\tGame graph builder (xrAI)": {
+  "feature": "Game graph and spawn builders",
+  "area": "tools"
+ },
+ "tools\tGame graph merger": {
+  "feature": "Game graph and spawn builders",
+  "area": "tools"
+ },
+ "tools\tGame spawn builder": {
+  "feature": "Game graph and spawn builders",
+  "area": "tools"
+ },
+ "tools\tInstallShield installer": {
+  "feature": "Installer and launcher",
+  "area": "tools"
+ },
+ "tools\tLevel Editor": {
+  "feature": "Level Editor",
+  "area": "tools"
+ },
+ "tools\tLevel LOD texture": {
+  "feature": "LOD billboards",
+  "area": "render"
+ },
+ "tools\tLevel compiler build quality": {
+  "feature": "xrLC: compiler pipeline",
+  "area": "tools"
+ },
+ "tools\tLevel compiler hemisphere lighting": {
+  "feature": "xrLC: lighting",
+  "area": "tools"
+ },
+ "tools\tLevel compiler radiosity": {
+  "feature": "xrLC: lighting",
+  "area": "tools"
+ },
+ "tools\tLevel compiler: gamedata folder": {
+  "feature": "xrLC: compiler pipeline",
+  "area": "tools"
+ },
+ "tools\tLevel editor (VCL)": {
+  "feature": "Level Editor",
+  "area": "tools"
+ },
+ "tools\tLevel lightmap layers": {
+  "feature": "xrLC: lighting",
+  "area": "tools"
+ },
+ "tools\tLevel point entity": {
+  "feature": "Level Editor",
+  "area": "tools"
+ },
+ "tools\tLua help and debugger IDE": {
+  "feature": "Lua profiler and debugger",
+  "area": "tools"
+ },
+ "tools\tLua manual for designers": {
+  "feature": "Lua profiler and debugger",
+  "area": "tools"
+ },
+ "tools\tLua script debugger": {
+  "feature": "Lua profiler and debugger",
+  "area": "tools"
+ },
+ "tools\tLua script debugger IDE": {
+  "feature": "Lua profiler and debugger",
+  "area": "tools"
+ },
+ "tools\tMaya 7.0 export plugins": {
+  "feature": "Export plugins (Maya/Max)",
+  "area": "tools"
+ },
+ "tools\tMemory debug mode": {
+  "feature": "Memory management",
+  "area": "engine"
+ },
+ "tools\tMemory statistics viewer": {
+  "feature": "Memory management",
+  "area": "engine"
+ },
+ "tools\tMod packages": {
+  "feature": "Mod packages",
+  "area": "tools"
+ },
+ "tools\tMulti-use models": {
+  "feature": "Export plugins (Maya/Max)",
+  "area": "tools"
+ },
+ "tools\tMultithreaded level compilation": {
+  "feature": "xrLC: compiler pipeline",
+  "area": "tools"
+ },
+ "tools\tOthello engine (bge)": {
+  "feature": "Othello engine (bge)",
+  "area": "tools"
+ },
+ "tools\tPixel calculator (LOD)": {
+  "feature": "LOD billboards",
+  "area": "render"
+ },
+ "tools\tProgressive meshes (VIPM)": {
+  "feature": "Progressive meshes (VIPM)",
+  "area": "render"
+ },
+ "tools\tProject upgrade to VS2005": {
+  "feature": "Project and source control",
+  "area": "tools"
+ },
+ "tools\tScript debugger IDE": {
+  "feature": "Lua profiler and debugger",
+  "area": "tools"
+ },
+ "tools\tStalker AI debug HUD": {
+  "feature": "Stalker: AI core",
+  "area": "AI/A-Life"
+ },
+ "tools\tStory testing task jumps": {
+  "feature": "Quests: task manager",
+  "area": "story/quests"
+ },
+ "tools\tSubversion in repository": {
+  "feature": "Project and source control",
+  "area": "tools"
+ },
+ "tools\tTest NPC profiles (selo_face)": {
+  "feature": "Characters and profiles",
+  "area": "story/quests"
+ },
+ "tools\tTool: xrDO_Light": {
+  "feature": "xrLC: lighting",
+  "area": "tools"
+ },
+ "tools\tWay points editing": {
+  "feature": "Level Editor",
+  "area": "tools"
+ },
+ "tools\tbuild.lights": {
+  "feature": "xrLC: lighting",
+  "area": "tools"
+ },
+ "tools\txrCompress / .xrp archives": {
+  "feature": "xrCompress archives",
+  "area": "tools"
+ },
+ "tools\txrCompress difference packages": {
+  "feature": "xrCompress archives",
+  "area": "tools"
+ },
+ "tools\txrHemisphere": {
+  "feature": "xrLC: lighting",
+  "area": "tools"
+ },
+ "tools\txrLC R2 mode": {
+  "feature": "xrLC: lighting",
+  "area": "tools"
+ },
+ "tools\txrLC adaptive tesselation": {
+  "feature": "xrLC: compiler pipeline",
+  "area": "tools"
+ },
+ "tools\txrLC separate lighting channels": {
+  "feature": "xrLC: lighting",
+  "area": "tools"
+ },
+ "tools\txrLauncher": {
+  "feature": "Installer and launcher",
+  "area": "tools"
+ },
+ "tools\txrLuaCompiler": {
+  "feature": "Build tools (xrLuaCompiler, xrTextureList)",
+  "area": "tools"
+ },
+ "tools\txrPlugins exporters": {
+  "feature": "Export plugins (Maya/Max)",
+  "area": "tools"
+ },
+ "tools\txrQSlim mesh simplification": {
+  "feature": "Mesh simplification (xrQSlim)",
+  "area": "tools"
+ },
+ "tools\txrQSlim progressive mesh library": {
+  "feature": "Mesh simplification (xrQSlim)",
+  "area": "tools"
+ },
+ "tools\txrTextureList tool": {
+  "feature": "Build tools (xrLuaCompiler, xrTextureList)",
+  "area": "tools"
+ },
+ "tools\txrUpdate": {
+  "feature": "Installer and launcher",
+  "area": "tools"
+ },
+ "vehicles\tCar engine model": {
+  "feature": "Vehicle: car",
+  "area": "vehicles"
+ },
+ "vehicles\tHelicopter": {
+  "feature": "Vehicle: helicopter",
+  "area": "vehicles"
+ },
+ "vehicles\tVehicles: BTR": {
+  "feature": "Vehicle: BTR",
+  "area": "vehicles"
+ },
+ "vehicles\tVehicles: Kamaz, UAZ, Niva, TR13, Mi-24": {
+  "feature": "Vehicle: car",
+  "area": "vehicles"
+ },
+ "vehicles\tVehicles: ZAZ": {
+  "feature": "Vehicle: ZAZ",
+  "area": "vehicles"
+ },
+ "vehicles\tVehicles: base class": {
+  "feature": "Vehicle: car",
+  "area": "vehicles"
+ },
+ "vehicles\tVehicles: car": {
+  "feature": "Vehicle: car",
+  "area": "vehicles"
+ },
+ "vehicles\tVehicles: car damage": {
+  "feature": "Vehicle: car",
+  "area": "vehicles"
+ },
+ "vehicles\tVehicles: car dashboard": {
+  "feature": "Vehicle: car",
+  "area": "vehicles"
+ },
+ "vehicles\tVehicles: car engine sound": {
+  "feature": "Vehicle: car",
+  "area": "vehicles"
+ },
+ "vehicles\tVehicles: car weapon": {
+  "feature": "Vehicle: car",
+  "area": "vehicles"
+ },
+ "vehicles\tVehicles: mounted machine gun": {
+  "feature": "Vehicle: mounted machine gun",
+  "area": "vehicles"
+ },
+ "weapons\tBinoculars enemy framing": {
+  "feature": "Binoculars",
+  "area": "weapons"
+ },
+ "weapons\tBolts": {
+  "feature": "Bullets and ballistics",
+  "area": "weapons"
+ },
+ "weapons\tBullet manager": {
+  "feature": "Bullets and ballistics",
+  "area": "weapons"
+ },
+ "weapons\tBullet tracers": {
+  "feature": "Bullets and ballistics",
+  "area": "weapons"
+ },
+ "weapons\tDropped item lifetime": {
+  "feature": "Dropped item lifetime",
+  "area": "weapons"
+ },
+ "weapons\tFlare device": {
+  "feature": "Flare device",
+  "area": "weapons"
+ },
+ "weapons\tGrenades: F1 and RGD-5": {
+  "feature": "Grenades",
+  "area": "weapons"
+ },
+ "weapons\tIdentity immunities by difficulty": {
+  "feature": "Outfits and armour",
+  "area": "weapons"
+ },
+ "weapons\tKnife": {
+  "feature": "Weapon: knife",
+  "area": "weapons"
+ },
+ "weapons\tKnife back-stab": {
+  "feature": "Weapon: knife",
+  "area": "weapons"
+ },
+ "weapons\tMounted gun": {
+  "feature": "Weapon: mounted gun",
+  "area": "weapons"
+ },
+ "weapons\tOutfit per-bone armour": {
+  "feature": "Outfits and armour",
+  "area": "weapons"
+ },
+ "weapons\tRPG rocket": {
+  "feature": "Weapon: RPG-7",
+  "area": "weapons"
+ },
+ "weapons\tScope zoom by mouse wheel": {
+  "feature": "Weapon: scopes and zoom",
+  "area": "weapons"
+ },
+ "weapons\tServer class: magazined weapon": {
+  "feature": "Weapon: recoil and shooting",
+  "area": "weapons"
+ },
+ "weapons\tServer class: weapon with grenade launcher": {
+  "feature": "Weapon: grenade launchers",
+  "area": "weapons"
+ },
+ "weapons\tShotgun server class": {
+  "feature": "Weapon: shotguns",
+  "area": "weapons"
+ },
+ "weapons\tStalker per-bone armour": {
+  "feature": "Outfits and armour",
+  "area": "weapons"
+ },
+ "weapons\tWeapon addons": {
+  "feature": "Weapon: addons and silencers",
+  "area": "weapons"
+ },
+ "weapons\tWeapon balance (E3)": {
+  "feature": "Weapon balance",
+  "area": "weapons"
+ },
+ "weapons\tWeapon balance pass": {
+  "feature": "Weapon balance",
+  "area": "weapons"
+ },
+ "weapons\tWeapon config split": {
+  "feature": "Config system (ltx)",
+  "area": "engine"
+ },
+ "weapons\tWeapon files split": {
+  "feature": "Config system (ltx)",
+  "area": "engine"
+ },
+ "weapons\tWeapon iron sights": {
+  "feature": "Weapon: scopes and zoom",
+  "area": "weapons"
+ },
+ "weapons\tWeapon optical zoom": {
+  "feature": "Weapon: scopes and zoom",
+  "area": "weapons"
+ },
+ "weapons\tWeapon recoil": {
+  "feature": "Weapon: recoil and shooting",
+  "area": "weapons"
+ },
+ "weapons\tWeapon scopes with zoom": {
+  "feature": "Weapon: scopes and zoom",
+  "area": "weapons"
+ },
+ "weapons\tWeapon shooting code": {
+  "feature": "Weapon: recoil and shooting",
+  "area": "weapons"
+ },
+ "weapons\tWeapon silencers": {
+  "feature": "Weapon: addons and silencers",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: BM-16": {
+  "feature": "Weapon: shotguns",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: FN2000": {
+  "feature": "Weapon: FN2000",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: G36": {
+  "feature": "Weapon: G36",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: Groza": {
+  "feature": "Weapon: Groza",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: HPSA pistol": {
+  "feature": "Weapon: pistols",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: L85": {
+  "feature": "Weapon: L85",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: LR300 with M203": {
+  "feature": "Weapon: AK-74 / LR-300",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: PB pistol": {
+  "feature": "Weapon: pistols",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: Protecta": {
+  "feature": "Weapon: shotguns",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: RG-6": {
+  "feature": "Weapon: grenade launchers",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: RPG-7": {
+  "feature": "Weapon: RPG-7",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: SVD": {
+  "feature": "Weapon: SVD",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: gauss rifle": {
+  "feature": "Weapon: gauss rifle",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: grenade launcher": {
+  "feature": "Weapon: grenade launchers",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: knife": {
+  "feature": "Weapon: knife",
+  "area": "weapons"
+ },
+ "weapons\tWeapon: shotgun (TOZ34)": {
+  "feature": "Weapon: shotguns",
+  "area": "weapons"
+ },
+ "weapons\tWeapons: AK-74 / LR-300": {
+  "feature": "Weapon: AK-74 / LR-300",
+  "area": "weapons"
+ },
+ "weapons\tWeapons: SVD / SVU": {
+  "feature": "Weapon: SVD",
+  "area": "weapons"
+ },
+ "weapons\tWeapons: VAL, Vintorez, Walther, USP45": {
+  "feature": "Weapon: VAL, Vintorez, Walther, USP45",
+  "area": "weapons"
+ },
+ "weapons\tWeapons: pistols": {
+  "feature": "Weapon: pistols",
+  "area": "weapons"
+ }
+}

@@ -38,6 +38,7 @@ them the SHAs).
 | `analysis/` | statistics made by `tools/participant_stats.py` (participants, areas, team by month) |
 | `analysis/people.md`, `people.json` | roles and profiles of the 46 people (from `tools/people_digest.py` digests; `tools/people_md.py`) |
 | `analysis/sharpe.md`, `sharpe.json` | year before vs year from February 2005 (`tools/sharpe_compare.py`) |
+| `analysis/features.md`, `features.json` | feature timeline: 830 events of 259 features from the build and checkpoint texts (`tools/features_md.py`) |
 
 ## Checkpoints
 
