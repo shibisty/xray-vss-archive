@@ -2,8 +2,8 @@ X-Ray 1.0 build 2947 (xrCore 2007-02-27)
 
 ## English
 
-Eight days after build 2939, the last build of the collection. It is probably the retail version 1.0000, released in
-March 2007, but this is an assumption that nothing in the archive confirms. The segment is final polish in configs and
+Eight days after build 2939, the last build of the collection and the retail version 1.0000, released in March 2007:
+the `bin` of an unpatched Russian 1.0000 carries this build date. The segment is final polish in configs and
 scripts: Dk gives the shotguns and rifles their own shot, reload and open/close sounds, Horn completes the credits
 with localization, QA and CD Projekt names, and Andy keeps spreading `complex_mode` over the UI texts. Stohe tunes
 stalker vision, gulag jobs and the Dark Valley and Pripyat gulags and dialogs, and Mad Max adds a master-server
@@ -14,9 +14,15 @@ connection box and server-info strings for multiplayer.
 `xrParticles.dll`, `xrNetServer.dll`, `xrLUA.dll`, `xrXMLParser.dll`, `xrSE_Factory.dll`, `xrCPU_Pipe.dll`, `ode.dll`,
 `xrGameSpy.dll`, `theora.dll` (Ogg Theora video), the null device `D3D9-Null.dll`, the dedicated server
 `Stalker_net.exe` and `xrStatisticConvert.exe`, with the Ogg Vorbis and OpenAL DLLs.
-**Binaries checked:** no binaries of build 2947 are in the collection. The tag is the last check-in of 27 February
-(Stohe, 17:34 UTC), the end of the build date in UTC+3, as an upper bound; an unpatched retail 1.0000 `bin` would pin
-it exactly. After it the archive has 109 more VSS check-ins until 2007-06-28 that belong to no known build, likely
+**Binaries checked:** retail 1.0000 (Russian edition). `xrCore.dll` has `__DATE__` "Feb 27 2007"; the engine DLLs were
+linked on 27 February between 11:54 (`xrCore`) and 12:57 UTC (`xrGame`); `XR_3DA.exe` of this copy was replaced in 2022
+and is not evidence. No check-in between 2939 and the end of the archive changes C++, so the code pins nothing
+finer. The content does: `gamedata.dba` (packed 1 March) stores configs and scripts uncompressed, and byte-exact
+search of every version of the files changed around the tag finds `val_escort_nap1.ltx` as of 27 February 17:30 UTC,
+while all files changed from 28 February 09:41 on are there in their earlier versions. So the content snapshot lies
+between 27 February 17:30 and 28 February 09:41 UTC, and the tag stays on the last check-in of 27 February (Stohe,
+17:34). Two files (`dialogs_darkvalley.xml`, `gulag_pripyat.script`) are in `gamedata.dba` in versions of November
+2006; their newer versions may sit in the compressed `gamedata.db0`–`db8`, which were not searched. After it the archive has 109 more VSS check-ins until 2007-06-28 that belong to no known build, likely
 work on the first patches.
 
 ### What appeared in this segment
@@ -54,8 +60,8 @@ work on the first patches.
 
 ## Русский
 
-Через восемь дней после билда 2939 — последний билд коллекции. Вероятно, это розничная версия 1.0000, вышедшая в марте
-2007 года, но это предположение, которое ничем в архиве не подтверждается. Сегмент — финальная полировка конфигов и
+Через восемь дней после билда 2939 — последний билд коллекции. Это розничная версия 1.0000, вышедшая в марте
+2007 года: эту дату сборки несёт `bin` непропатченной русской 1.0000. Сегмент — финальная полировка конфигов и
 скриптов: Dk даёт дробовикам и винтовкам собственные звуки выстрела, перезарядки и открытия/закрытия, Horn дополняет
 титры именами локализаторов, тестеров QA и CD Projekt, а Andy продолжает распространять `complex_mode` на тексты
 интерфейса. Stohe настраивает зрение сталкеров, работы гулагов, гулаги и диалоги Тёмной долины и Припяти, а Mad Max
@@ -66,9 +72,15 @@ Max 5.
 `xrParticles.dll`, `xrNetServer.dll`, `xrLUA.dll`, `xrXMLParser.dll`, `xrSE_Factory.dll`, `xrCPU_Pipe.dll`, `ode.dll`,
 `xrGameSpy.dll`, `theora.dll` (видео Ogg Theora), пустое устройство `D3D9-Null.dll`, выделенный сервер
 `Stalker_net.exe` и `xrStatisticConvert.exe`, DLL Ogg Vorbis и OpenAL.
-**Сверено с бинарниками:** бинарников билда 2947 в коллекции нет. Тег стоит на последнем check-in'е 27 февраля (Stohe,
-17:34 UTC) — конце даты билда по UTC+3 — как на верхней границе; точно его привязал бы непропатченный розничный `bin`
-версии 1.0000. После него в архиве есть ещё 109 check-in'ов VSS до 2007-06-28, не относящихся ни к одному известному
+**Сверено с бинарниками:** розничная 1.0000 (русское издание). В `xrCore.dll` `__DATE__` "Feb 27 2007"; DLL движка
+слинкованы 27 февраля с 11:54 (`xrCore`) до 12:57 UTC (`xrGame`); `XR_3DA.exe` в этой копии заменён в 2022 году и
+доказательством не служит. Ни один check-in от 2939 до конца архива не меняет C++, так что код точнее ничего не
+привязывает. Привязывает контент: `gamedata.dba` (упакован 1 марта) хранит конфиги и скрипты без сжатия, и побайтовый
+поиск всех версий файлов, изменённых около тега, находит `val_escort_nap1.ltx` в состоянии на 27 февраля 17:30 UTC,
+а все файлы, изменённые с 28 февраля 09:41, лежат там в прежних версиях. Значит, снимок контента сделан между
+27 февраля 17:30 и 28 февраля 09:41 UTC, и тег остаётся на последнем check-in'е 27 февраля (Stohe, 17:34). Два файла
+(`dialogs_darkvalley.xml`, `gulag_pripyat.script`) лежат в `gamedata.dba` в версиях ноября 2006 года; их новые версии
+могут быть в сжатых `gamedata.db0`–`db8`, которые не проверялись. После него в архиве есть ещё 109 check-in'ов VSS до 2007-06-28, не относящихся ни к одному известному
 билду, — вероятно, работа над первыми патчами.
 
 ### Что появилось в этом сегменте
