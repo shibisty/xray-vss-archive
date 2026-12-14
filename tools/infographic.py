@@ -153,7 +153,16 @@ def main():
           "### Cut / Вырезано", "", "| When | What | Что |", "|---|---|---|"]
     for d, en, ru in CUTS:
         L.append(f"| {d} | {en} | {ru} |")
-    L += ["", f"All of it, with commits: [`analysis/cuts.md`]({NB}/analysis/cuts.md). / Всё вырезанное с коммитами.",
+    rb = json.load(open(A / "release_bugs.json", encoding="utf-8"))
+    rf = [x for x in rb if x["kind"] == "bug fix" and x.get("in_1_0000", True)]
+    builds_of = collections.Counter(x.get("first_build") or "?" for x in rf)
+    L += ["", f"All of it, with commits: [`analysis/cuts.md`]({NB}/analysis/cuts.md). / Всё вырезанное с коммитами.", "",
+          "### Bugs of 1.0000 / Баги 1.0000", "",
+          f"The 109 check-ins after the retail build fix {len(rf)} bugs of 1.0000 in scripts, configs and texts; "
+          f"most of the buggy code first shipped in build 2945 ({builds_of['2945']}) and 2571 ({builds_of['2571']}). "
+          f"Every bug is traced to the commit that brought it in: [`analysis/release_bugs.md`]({NB}/analysis/release_bugs.md). "
+          f"/ 109 чекинов после релиза исправляют {len(rf)} багов 1.0000 в скриптах, конфигах и текстах; больше всего "
+          f"ошибочного кода впервые вышло в билдах 2945 ({builds_of['2945']}) и 2571 ({builds_of['2571']}). Для каждого бага найден коммит, который его внёс.",
           "<!-- infographic:end -->"]
     block = "\n".join(L)
     s = README.read_text("utf-8")

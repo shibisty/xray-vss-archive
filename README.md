@@ -40,6 +40,7 @@ them the SHAs).
 | `analysis/sharpe.md`, `sharpe.json` | year before vs year from February 2005 (`tools/sharpe_compare.py`) |
 | `analysis/features.md`, `features.json` | feature timeline: 830 events of 259 features from the build and checkpoint texts (`tools/features_md.py`) |
 | `analysis/cuts.md`, `cuts.json`, `cut_candidates.tsv` | cut content: registry differences from build 2947 checked against their commits (`tools/cut_scan.py`), and cuts found in commit messages (`tools/cuts_md.py`) |
+| `analysis/release_bugs.md`, `release_bugs.json`, `release_bugs_raw.json` | bugs of 1.0000 fixed after the release, each traced to the commit that brought it in (`tools/release_bugs.py`, `tools/release_bugs_md.py`) |
 
 ## Checkpoints
 

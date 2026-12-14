@@ -40,6 +40,7 @@ commit order are untouched; only the messages are new.
 | People: roles and profiles | [`analysis/people.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/people.md) |
 | Before and from February 2005 | [`analysis/sharpe.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/sharpe.md) |
 | Feature timeline, cut content | [`analysis/features.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/features.md), [`analysis/cuts.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/cuts.md) |
+| Bugs of 1.0000 and where they came from | [`analysis/release_bugs.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/release_bugs.md) |
 | Plan: render checkpoints, analysis, infographic | [`ROADMAP.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/ROADMAP.md) |
 | Messages per segment and scripts | [`messages/`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes/messages), [`tools/`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes/tools) |
 
@@ -65,7 +66,7 @@ X-Ray ([blender-xray](https://github.com/shibisty/blender-xray)). Код, авт
 
 Заметки, методика и статистика — в ветке [`museum-notes`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes)
 (таблица выше): описания билдов, доказательства по бинарникам, участники и их роли, сравнение до и после
-февраля 2005, таймлайн фич, вырезанное, план. Сводка — в разделе «В цифрах» ниже.
+февраля 2005, таймлайн фич, вырезанное, баги 1.0000, план. Сводка — в разделе «В цифрах» ниже.
 
 <!-- infographic:start -->
 ## In numbers / В цифрах
@@ -201,6 +202,10 @@ Details: [`analysis/sharpe.md`](https://github.com/shibisty/xray-vss-archive/blo
 | 2007-01 | level l23_final_battle switched off | уровень l23_final_battle выключен |
 
 All of it, with commits: [`analysis/cuts.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/cuts.md). / Всё вырезанное с коммитами.
+
+### Bugs of 1.0000 / Баги 1.0000
+
+The 109 check-ins after the retail build fix 28 bugs of 1.0000 in scripts, configs and texts; most of the buggy code first shipped in build 2945 (10) and 2571 (6). Every bug is traced to the commit that brought it in: [`analysis/release_bugs.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/release_bugs.md). / 109 чекинов после релиза исправляют 28 багов 1.0000 в скриптах, конфигах и текстах; больше всего ошибочного кода впервые вышло в билдах 2945 (10) и 2571 (6). Для каждого бага найден коммит, который его внёс.
 <!-- infographic:end -->
 
 ## License
