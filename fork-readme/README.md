@@ -42,6 +42,7 @@ commit order are untouched; only the messages are new.
 | Before and from February 2005 | [`analysis/sharpe.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/sharpe.md) |
 | Feature timeline, cut content | [`analysis/features.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/features.md), [`analysis/cuts.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/cuts.md) |
 | Bugs of 1.0000 and where they came from | [`analysis/release_bugs.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/release_bugs.md) |
+| Patches 1.0001–1.0006 against VSS | [`analysis/post_vss.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/analysis/post_vss.md) |
 | Plan: render checkpoints, analysis, infographic | [`ROADMAP.md`](https://github.com/shibisty/xray-vss-archive/blob/museum-notes/ROADMAP.md) |
 | Messages per segment and scripts | [`messages/`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes/messages), [`tools/`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes/tools) |
 

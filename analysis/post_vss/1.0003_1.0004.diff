@@ -1,0 +1,605 @@
+##### config\gameplay\info_l07rostok.xml  (base: VSS 92298ea573; 1 changed lines)
+@@ -403,4 +403,5 @@
+ <info_portion id="rostok_camera_start"></info_portion>
+ <info_portion id="bar_arena_survival"></info_portion>
++<info_portion id="rostok_kruglov_give_flash"></info_portion>
+ 
+ <info_portion id="barman_job_1">
+
+##### config\gameplay\info_l08yantar.xml  (base: VSS 827ff313bc; 1 changed lines)
+@@ -143,5 +143,5 @@
+ <task>yan_scientist_job</task>
+ </info_portion>
+-
++<info_portion id="yantar_ecolog_give_reward"></info_portion>
+ 
+ </game_information_portions>
+
+##### config\gameplay\info_l10military.xml  (base: VSS 2755a6c9cf; 2 changed lines)
+@@ -352,4 +352,6 @@
+ <info_portion id="mil_sniper_payment"></info_portion>
+ <info_portion id="mil_dolg_c_ignore_false"></info_portion>
++<info_portion id="military_scull_give_reward_1"></info_portion>
++<info_portion id="military_scull_give_reward_2"></info_portion>
+ 
+ 
+
+##### config\gameplay\tasks_garbage.xml  (base: VSS 1d1ad54a06; 0 changed lines)
+
+
+##### config\gameplay\tasks_military.xml  (base: VSS 54f45378bd; 1 changed lines)
+@@ -1,3 +1,2 @@
+-
+ <game_task id="mil_kill_sniper" prio="300">
+ <title>mil_kill_sniper</title>
+@@ -199,5 +198,5 @@
+ <infoportion_complete>mil_courier_dead</infoportion_complete>
+ <infoportion_fail>mil_courier_khutor_leave</infoportion_fail>
+-
++<infoportion_set_fail>mil_leader_quest2_failed</infoportion_set_fail>
+ </objective>
+ <objective>
+@@ -370,2 +369,3 @@
+ </objective>
+ </game_task>
++
+
+##### config\misc\gulag_garbage.ltx  (base: VSS 5717afd5fe; 2 changed lines)
+@@ -244,5 +244,5 @@
+ 
+ [death@bandits]
+-on_info = %+gar_counter_fire +gar_bandit_leader_dead +gar_open_fire%
++on_info = %+gar_counter_fire +gar_bandit_leader_dead +gar_open_fire +gar_hellcar_help%
+ 
+ [death@bandit_leader]
+
+##### config\misc\smart_terrain_presets.ltx  (base: VSS a5cd5e353a; 11 changed lines)
+@@ -98,12 +98,5 @@
+ pseudodog = weak, normal
+ tushkano = weak, normal
+-
+-;giant = weak, normal, strong
+-;zombie = weak, normal, strong
+-;burer = weak, normal, strong
+-;controller = weak, normal, strong
+-;poltergeist = weak, normal, strong
+-;snork = weak, normal, strong
+-
++snork = weak
+ 
+ [k01_darkscape]
+@@ -246,6 +239,6 @@
+ flesh = strong
+ dog = strong
+-pseudodog = strong
+-giant = strong
++pseudodog = normal, strong
++giant = normal, strong
+ zombie = strong
+ burer = strong
+
+##### config\misc\task_manager.ltx  (base: VSS e87e39dc5f; 10 changed lines)
+@@ -229,5 +229,5 @@
+ type = eliminate_lager
+ community = actor
+-init_condition = {=actor_on_level(L01_Escape) +agroprom_military_case_have}
++init_condition = {=actor_on_level(l01_Escape) +agroprom_military_case_have}
+ text = tm_eliminate_camp_2_text
+ description = tm_eliminate_camp_2_descr
+@@ -528,5 +528,5 @@
+ type = eliminate_lager
+ community = actor
+-init_condition = {=actor_on_level(L06_rostok)}
++init_condition = {=actor_on_level(l06_rostok)}
+ text = barmen_eliminate_camp_2_text
+ description = barmen_eliminate_camp_2_descr
+@@ -569,5 +569,5 @@
+ type = eliminate_lager
+ community = actor
+-init_condition = {=actor_on_level(L06_rostok)}
++init_condition = {=actor_on_level(l06_rostok)}
+ text = barmen_eliminate_camp_5_text
+ description = barmen_eliminate_camp_5_descr
+@@ -865,9 +865,9 @@
+ type = eliminate_lager
+ community = actor
+-init_condition = {=actor_on_level(L06_rostok) +yan_kill_brain_done}
++init_condition = {=actor_on_level(l06_rostok) +yan_kill_brain_done}
+ text = ecolog_eliminate_lager_2_text
+ description = ecolog_eliminate_lager_2_descr
+ parent = ecolog
+-target = ros_smart_monster_2
++target = ros_smart_monster2
+ reward_money = 3000
+ reward_reputation = +20
+
+##### config\misc\trade_barman.ltx  (base: patch 1.0003; 2 changed lines)
+@@ -2,5 +2,5 @@
+ buy_condition = barman_generic_buy
+ sell_condition = {+yan_labx16_switcher_primary_off} barman_after_brain_sell, {+bar_darklab_document_done} barman_after_darkvalley_sell, barman_start_sell
+-buy_supplies = supplies_start, {+yan_labx16_switcher_primary_off} supplies_after_brain, {+bar_darklab_document_done} supplies_after_darkvalley
++buy_supplies = {+yan_labx16_switcher_primary_off} supplies_after_brain, {+bar_darklab_document_done} supplies_after_darkvalley, supplies_start
+ 
+ 
+
+##### config\misc\trade_dolg.ltx  (base: patch 1.0003; 2 changed lines)
+@@ -2,5 +2,5 @@
+ buy_condition = dolg_generic_buy
+ sell_condition = {+bar_svoboda_rg6_done} dolg_after_rg6_sell, dolg_start_sell
+-buy_supplies = supplies_start, {+bar_svoboda_rg6_done} supplies_after_rg6
++buy_supplies = {+bar_svoboda_rg6_done} supplies_after_rg6, supplies_start
+ 
+ 
+
+##### config\misc\treasure_manager.ltx  (base: VSS 1f3a6be55f; 2 changed lines)
+@@ -1655,5 +1655,5 @@
+ description = mil_secret_0018_description
+ items = af_drops, ammo_9x39_sp5, 70
+-condlist = {=npc_rank(veteran)} 5, {=npc_rank(master)}, 3
++condlist = {=npc_rank(veteran)} 5, {=npc_rank(master)} 3
+ community = stalker, freedom
+ 
+
+##### scripts\bar_dialogs.script  (base: VSS 86a5ad5b35; 3 changed lines)
+@@ -218,5 +218,8 @@
+ 
+ function professor_for_resque(npc, actor)
++if not has_alife_info("rostok_kruglov_give_flash") then
+ dialogs.relocate_item_section(npc, "bar_ecolog_flash", "in")
++db.actor:give_info_portion("rostok_kruglov_give_flash")
++end
+ end
+ 
+
+##### scripts\bind_stalker.script  (base: VSS bcf8db060e; 16 changed lines)
+@@ -339,9 +339,16 @@
+ ----------------------------------------------------------------------------------------------------------------------
+ function actor_binder:save(packet)
++
++local save_treasure_manager = true
++
+ printf("actor_binder:save(): self.object:name()='%s'", self.object:name())
+ object_binder.save(self, packet)
+ 
+ --' Сохраняем уровень сложности
++if save_treasure_manager == true then
++packet:w_u8(level.get_game_difficulty() + 128)
++else
+ packet:w_u8(level.get_game_difficulty())
++end
+ 
+ 
+@@ -358,4 +365,9 @@
+ 
+ sr_psy_antenna.save( packet )
++
++if save_treasure_manager == true then
++treasure_manager.save(packet)
++end
++
+ task_manager.save(packet)
+ self.actor_detector:save(packet)
+@@ -369,4 +381,12 @@
+ --' Загружаем уровень сложности
+ local game_difficulty = reader:r_u8()
++
++local load_treasure_manager = false
++if game_difficulty >= 128 then
++game_difficulty = game_difficulty - 128
++load_treasure_manager = true
++end
++
++
+ get_console():execute("g_game_difficulty "..game_difficulty_by_num[game_difficulty])
+ 
+@@ -384,4 +404,10 @@
+ 
+ sr_psy_antenna.load(reader)
++
++if load_treasure_manager == true then
++treasure_manager.load(reader)
++end
++
++
+ task_manager.load(reader)
+ self.actor_detector:load(reader)
+
+##### scripts\death_manager.script  (base: VSS 0a0d3d623b; 8 changed lines)
+@@ -131,4 +131,5 @@
+ --' Доспавниваем необходимое количество итемов:
+ --' Необходимо составить список объектов которые могут быть заспавнены для персонажа
++
+ local spawn_items = item_by_community[self.npc:character_community()]
+ for k,v in pairs(spawn_items) do
+@@ -148,9 +149,9 @@
+ 
+ if section == "bolt" then
+-return
++return false
+ end
+ 
+ if always_keep_item[section] == true then
+-return
++return true
+ end
+ 
+@@ -163,5 +164,5 @@
+ --' Тут надо уменьшить кондишн оружия
+ item:set_condition((math.random(15)+75)/100)
+-return
++return true
+ end
+ item_in_slot = npc:item_in_slot(2)
+@@ -172,5 +173,5 @@
+ --' Тут надо уменьшить кондишн оружия
+ item:set_condition((math.random(15)+75)/100)
+-return
++return true
+ end
+ alife():release(alife():object(item:id()), true)
+
+##### scripts\dialogs_military.script  (base: VSS 54d235ff76; 6 changed lines)
+@@ -13,9 +13,15 @@
+ -- Оплата долговцем наших услуг по устранению снайпера
+ function mil_dolg_payment (stalker, player)
++if not has_alife_info("military_scull_give_reward_1") then
+ dialogs.relocate_money(stalker, 4000, "in")
++db.actor:give_info_portion("military_scull_give_reward_1")
++end
+ end
+ 
+ function mil_dolg_payment2 (stalker, player)
++if not has_alife_info("military_scull_give_reward_2") then
+ dialogs.relocate_money(stalker, 8000, "in")
++db.actor:give_info_portion("military_scull_give_reward_2")
++end
+ end
+ 
+
+##### scripts\gulag_escape.script  (base: VSS e96db75aee; 52 changed lines)
+@@ -35,5 +35,5 @@
+ prior = 100, state = {0,2},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone",
+ predicate = function(obj_info)
+@@ -46,5 +46,5 @@
+ prior = 8, state = {0,1,2},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -54,5 +54,5 @@
+ prior = 8, state = {0,1,2},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -62,5 +62,5 @@
+ prior = 6, state = {0,2},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -70,5 +70,5 @@
+ prior = 5, state = {0,1},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -78,5 +78,5 @@
+ prior = 2, state = {0},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -86,5 +86,5 @@
+ prior = 2, state = {0},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -94,5 +94,5 @@
+ prior = 4, state = {1},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -102,5 +102,5 @@
+ prior = 4, state = {1},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -110,5 +110,5 @@
+ prior = 10, state = {1},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone",
+ predicate = function(obj_info)
+@@ -121,5 +121,5 @@
+ prior = 2, state = {1},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -129,5 +129,5 @@
+ prior = 2, state = {1},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -137,5 +137,5 @@
+ prior = 2, state = {1},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -145,5 +145,5 @@
+ prior = 2, state = {1},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -153,5 +153,5 @@
+ prior = 6, state = {2},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -161,5 +161,5 @@
+ prior = 6, state = {2},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -169,5 +169,5 @@
+ prior = 6, state = {2},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -177,5 +177,5 @@
+ prior = 6, state = {2},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -185,5 +185,5 @@
+ prior = 6, state = {2},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -193,5 +193,5 @@
+ prior = 6, state = {2},
+ position_threshold = 100,
+--- online = true,
++online = true,
+ in_rest = "", out_rest = "escape_blockpost_zone"
+ }
+@@ -204,5 +204,5 @@
+ idle = 0,
+ prior = 5, state = {0},
+--- online = true,
++online = true,
+ in_rest = "", out_rest = ""
+ }
+@@ -211,5 +211,5 @@
+ idle = 0,
+ prior = 5, state = {0},
+--- online = true,
++online = true,
+ in_rest = "", out_rest = ""
+ }
+@@ -218,5 +218,5 @@
+ idle = 0,
+ prior = 5, state = {0},
+--- online = true,
++online = true,
+ in_rest = "", out_rest = ""
+ }
+@@ -225,5 +225,5 @@
+ idle = 0,
+ prior = 5, state = {0},
+--- online = true,
++online = true,
+ in_rest = "", out_rest = ""
+ }
+@@ -232,5 +232,5 @@
+ idle = 0,
+ prior = 5, state = {0},
+--- online = true,
++online = true,
+ in_rest = "", out_rest = ""
+ }
+@@ -239,5 +239,5 @@
+ idle = 0,
+ prior = 5, state = {0},
+--- online = true,
++online = true,
+ in_rest = "", out_rest = ""
+ }
+
+##### scripts\gulag_pripyat.script  (base: VSS 10c30c9a2f; 8 changed lines)
+@@ -661,6 +661,7 @@
+ "path_walk = wsniper_" .. i .. "_walk\n" ..
+ "path_look = wsniper_" .. i .. "_look\n" ..
+-"def_state_moving = sneak_run ;assault\n" ..
+-"def_state_campering = threat\n" ..
++"def_state_moving = walk ;assault\n" ..
++"def_state_campering = threat_na\n" ..
++"def_state_standing = threat_na\n" ..
+ "def_state_campering_fire = threat_sniper_fire\n" ..
+ "sniper = true\n" ..
+@@ -677,5 +678,6 @@
+ "path_look = wsniper_" .. i .. "_look\n" ..
+ "def_state_moving = sneak_run ;assault\n" ..
+-"def_state_campering = threat\n" ..
++"def_state_campering = threat_na\n" ..
++"def_state_standing = threat_na\n" ..
+ "def_state_campering_fire = threat_fire\n" ..
+ "no_retreat = true\n" ..
+
+##### scripts\smart_terrain.script  (base: VSS e21db53444; 4 changed lines)
+@@ -410,5 +410,5 @@
+ l04u_labx18 = "group1",
+ l05_bar = "group1",
+-l06_Rostok = "group1",
++l06_rostok = "group1",
+ l07_military = "group1",
+ l08_yantar = "group1",
+@@ -463,5 +463,5 @@
+ --' end
+ 
+-if not self:check_preset( community, obj:rank(), self.gparams.preset_name ) then
++if obj_agreement ~= agreed_exclusive and not self:check_preset( community, obj:rank(), self.gparams.preset_name ) then
+ return false
+ end
+
+##### scripts\sr_idle.script  (base: VSS 7bff391d5d; 1 changed lines)
+@@ -12,4 +12,5 @@
+ function action_idle:reset_scheme()
+ --printf("_bp: sr_idle: action_idle:reset_scheme: self.object:name()='%s'", self.object:name())
++self.st.signals = {}
+ end
+ 
+
+##### scripts\task_manager.script  (base: VSS 2c9768d972; 7 changed lines)
+@@ -202,4 +202,5 @@
+ printf("^^^ LOAD")
+ --' Считаем количество записей
++
+ local i = p:r_u8()
+ for k = 1,i do
+@@ -214,5 +215,15 @@
+ end
+ self.task_info[id].last_task_time = utils.r_CTime(p)
+-end
++
++if self.task_info[id].type == "defend_lager" then
++local defend_object = alife():object(self.task_info[id].selected_target)
++local sm_ini = defend_object:spawn_ini()
++self.task_info[id].defend_target = utils.cfg_get_number(sm_ini, "random_task", "defend_target", nil, true)
++end
++
++end
++
++
++
+ 
+ --' Та же самая процедура с активными тасками
+@@ -298,5 +309,4 @@
+ local objective = SGameTaskObjective(task,1)
+ objective:set_description(task_desc.name)
+-
+ --' Выбираем текущую цель квеста
+ if task_desc.target_objects ~= nil then
+@@ -639,5 +649,5 @@
+ return
+ elseif self.task_info[task_id].type == "find_item" then
+-if self.task_info[task_id].target_objects == nil then
++if self.task_info[task_id].target_objects == nil or table.getn(self.task_info[task_id].target_objects) == 0 then
+ self.task_info[task_id].enabled_props = false
+ return
+
+##### scripts\treasure_manager.script  (base: VSS 5e42f39bf8; 4 changed lines)
+@@ -201,5 +201,5 @@
+ p:w_u16(size)
+ for k,v in pairs(self.treasure_info) do
+-p:w_stringZ(k)
++p:w_u16(v.target)
+ p:w_bool(v.active)
+ p:w_bool(v.done)
+@@ -210,5 +210,5 @@
+ local t = p:r_u16()
+ for i = 1,t do
+-local k = p:r_stringZ()
++local k = self.treasure_by_target[p:r_u16()]
+ self.treasure_info[k].active = p:r_bool()
+ self.treasure_info[k].done = p:r_bool()
+
+##### scripts\xr_camper.script  (base: VSS 0e3f6d90ec; 1 changed lines)
+@@ -548,4 +548,5 @@
+ st.radius = utils.cfg_get_number(ini, section, "radius", npc, false, 20)
+ st.suggested_state = {}
++st.suggested_state.standing = utils.cfg_get_string(ini, section, "def_state_standing", npc, false, "")
+ st.suggested_state.moving = utils.cfg_get_string(ini, section, "def_state_moving", npc, false, "")
+ st.suggested_state.moving1 = st.suggested_state.moving
+
+##### scripts\xr_comm_ptr.script  (base: VSS 2b2c5a3ed0; 12 changed lines)
+@@ -153,7 +153,7 @@
+ self.object:clear_animations ()
+ self.object:set_movement_type (move.stand)
+-self.object:add_animation ("raciya_0", true)
+-self.object:add_animation ("raciya_1", true)
+-self.object:add_animation ("raciya_2", true)
++self.object:add_animation ("raciya_0", true, false)
++self.object:add_animation ("raciya_1", true, false)
++self.object:add_animation ("raciya_2", true, false)
+ self.object:set_movement_type (move.stand)
+ self.object:set_sight (look.path_dir, nil, 0)
+@@ -198,11 +198,11 @@
+ if self.sub_stage == 1 then
+ if count == 1 and self.sounds["seq_cnt"] < 8 then
+-self.object:add_animation ("raciya_2", true)
++self.object:add_animation ("raciya_2", true, false)
+ end
+ if self.sounds["seq_cnt"] >= 7 then
+ self.sub_stage = 2
+ self.object:clear_animations ()
+-self.object:add_animation ("raciya_3", true)
+-self.object:add_animation ("raciya_4", true)
++self.object:add_animation ("raciya_3", true, false)
++self.object:add_animation ("raciya_4", true, false)
+ else
+ xr_sound.sound_update(self.object, self.sounds)
+
+##### scripts\xr_gulag.script  (base: VSS 8894df4d3c; 2 changed lines)
+@@ -11,5 +11,5 @@
+ 
+ level_groups = {l01_escape = 1, l02_garbage = 2, l03_agroprom = 3, l03u_agr_underground = 4,
+-l04_darkvalley = 5, l04u_labx18 = 6, l05_bar = 7, l06_Rostok = 8,
++l04_darkvalley = 5, l04u_labx18 = 6, l05_bar = 7, l06_rostok = 8,
+ l07_military = 9, l08_yantar = 10, l08u_brainlab = 11, l10_radar = 12,
+ l10u_bunker = 13, l11_pripyat = 14, l12_stancia = 15, l12u_sarcofag = 16,
+
+##### scripts\xr_zones.script  (base: VSS 825aa2b560; 2 changed lines)
+@@ -47,6 +47,8 @@
+ for k,v in pairs(self.saved_obj) do
+ local obj = alife:object(k)
++if obj ~= nil then
+ printf("release object %s, id %s", obj:name(), k)
+ alife:release(obj, true)
++end
+ end
+ end
+
+##### scripts\yantar_dialog.script  (base: VSS 3be817d05e; 3 changed lines)
+@@ -7,4 +7,7 @@
+ 
+ function yantar_give_quest_artefact(first_speaker, second_speaker)
++if not has_alife_info("yantar_ecolog_give_reward") then
+ dialogs.relocate_item_section(second_speaker, "af_cristall_flower", "in")
++db.actor:give_info_portion("yantar_ecolog_give_reward")
+ end
++end

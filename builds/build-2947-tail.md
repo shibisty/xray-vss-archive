@@ -13,9 +13,9 @@ June 6.
 **Engine:** as in build 2947; no engine source changes in this segment.
 **Binaries checked:** none; there is no build to check against. The tag marks the last VSS check-in of the archive
 (Dima, 2007-06-28). Patch 1.0003 (8 May 2007 15:43 UTC) ends before this segment: its first check-in, `w_rg6.ltx`
-of 8 May 13:26 UTC, is not in the patch; patch 1.0004
-(xrCore of 15 August 2007) was built after the last check-in and holds the versions of this segment up to 20 June.
-Build 3120 (August 2007) postdates the archive.
+of 8 May 13:26 UTC, is not in the patch. Patch 1.0004 (files of 15 August 2007) was built after the last check-in;
+its `gamedata.dbb`, read with `tools/xrdb.py`, takes only part of this segment (see below and
+`analysis/post_vss.md`). Build 3120 (August 2007) postdates the archive.
 
 ### What appeared in this segment
 
@@ -28,6 +28,15 @@ Build 3120 (August 2007) postdates the archive.
   old HUD layout and a stray copy of the system configs and adds a multiplayer button, server filters and ping
   warnings to the main menu. The last two check-ins of the archive (Dima, 06-28 17:15 and 17:18 UTC) edit
   `keep_item()` in `death_manager.script`.
+
+### What reached the later patches
+
+Patch 1.0004 (August 2007) has, byte for byte, the hidden artefacts row in the actor statistics (05-12), the hit probabilities in
+`defines.ltx` (05-29), the seven scripts with the third `add_animation` parameter (06-11) and the multiplayer menu
+of 06-20; patches 1.0005 and 1.0006 rework that menu further. The trader supply order (05-13) and the net result of
+the two `keep_item()` check-ins (06-28) are in 1.0004 too, inside files that were edited again outside VSS. Not in
+any patch up to 1.0006: the RG-6 sound fix, the eight binocular check-ins (the patches keep the binoculars of 7 May)
+and the flare device. The project-file check-ins and the removal of stray copies do not touch game data.
 
 ## Русский
 
@@ -42,9 +51,9 @@ Build 3120 (August 2007) postdates the archive.
 **Движок:** как в билде 2947, исходники движка в этом сегменте не меняются.
 **Проверено по бинарникам:** нет, сверять не с чем. Тег стоит на последнем чекине VSS в архиве (Dima, 2007-06-28).
 Патч 1.0003 (8 мая 2007, 15:43 UTC) заканчивается до этого сегмента: его первого чекина, `w_rg6.ltx` от 8 мая 13:26
-UTC, в патче нет; патч 1.0004 (xrCore от 15 августа 2007) собран после
-последнего чекина и содержит версии этого сегмента вплоть до 20 июня. Билд 3120 (август 2007) вышел уже после конца
-архива.
+UTC, в патче нет. Патч 1.0004 (файлы от 15 августа 2007) собран после последнего чекина; его `gamedata.dbb`,
+прочитанный через `tools/xrdb.py`, берёт из этого сегмента только часть (см. ниже и `analysis/post_vss.md`). Билд
+3120 (август 2007) вышел уже после конца архива.
 
 ### Что появилось в этом сегменте
 
@@ -57,3 +66,12 @@ UTC, в патче нет; патч 1.0004 (xrCore от 15 августа 2007) 
   старую раскладку HUD и лишнюю копию системных конфигов и добавляет в главное меню кнопку мультиплеера, фильтры
   серверов и предупреждения о пинге. Два последних чекина архива (Dima, 06-28 17:15 и 17:18 UTC) правят `keep_item()`
   в `death_manager.script`.
+
+### Что дошло до следующих патчей
+
+В патче 1.0004 (август 2007) байт в байт есть скрытая строка артефактов в статистике актора (05-12), вероятности попадания в
+`defines.ltx` (05-29), семь скриптов с третьим параметром `add_animation` (06-11) и мультиплеерное меню от 06-20;
+патчи 1.0005 и 1.0006 переделывают это меню дальше. Порядок поставок торговцев (05-13) и итог двух чекинов
+`keep_item()` (06-28) в 1.0004 тоже есть, но внутри файлов, которые потом правили ещё раз вне VSS. Ни в один патч
+до 1.0006 не попали исправление звука РГ-6, восемь чекинов бинокля (в патчах бинокль от 7 мая) и фальшфейер. Чекины
+файла проекта и удаление лишних копий игровых данных не касаются.

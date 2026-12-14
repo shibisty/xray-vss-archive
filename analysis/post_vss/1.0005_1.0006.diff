@@ -1,0 +1,172 @@
+##### config\mp\weapons_mp\weapons_mp.ltx  (base: VSS 6e82d0c856; 33 changed lines)
+@@ -1471,10 +1471,4 @@
+ ;-----------------------------------------------------------------------------------
+ 
+-[mp_wpn_fake_missile]:wpn_fake_missile
+-$spawn = ""
+-[mp_wpn_fake_missile1]:wpn_fake_missile1
+-$spawn = ""
+-[mp_wpn_fake_missile2]:wpn_fake_missile2
+-$spawn = ""
+ [mp_wpn_addon_scope]:wpn_addon_scope
+ $spawn = ""
+@@ -1526,3 +1520,42 @@
+ 
+ 
+-
++;-----mp_ammo_vog-25
++[mp_wpn_fake_missile]:wpn_fake_missile
++
++blast = 1.6 ;1.3 ;2.00
++blast_r = 4 ;3 ;5 ; RADIUS
++blast_impulse = 250 ;270
++
++
++frags = 4
++frags_r = 20 ;15 ;25
++frag_hit = 1.2 ;0.9 ;1.50
++frag_hit_impulse = 200 ;220
++
++
++;---mp_ammo_m209
++[mp_wpn_fake_missile2]:wpn_fake_missile2
++
++blast = 1.6 ;1.3 ;2.00
++blast_r = 4 ;6
++blast_impulse = 270 ;250
++
++
++frags = 4
++frags_r = 15 ;25
++frag_hit = 0.9 ;1.50
++frag_hit_impulse = 220 ;200
++
++;??????---mp_ammo_vog-25p
++[mp_wpn_fake_missile1]:wpn_fake_missile1
++
++blast = 1.7 ;1.3 ;2.00
++blast_r = 5 ;6
++blast_impulse = 300 ;270 ;350
++
++
++frags = 6
++frags_r = 20
++frag_hit = 1.3 ;1 ;1.50
++frag_hit_impulse = 200 ;220
++
+
+##### config\ui\ui_mm_mp_tabclient.xml  (base: patch 1.0005; 4 changed lines)
+@@ -130,4 +130,8 @@
+ <options_item entry="mm_net_filter_listen" group="mm_mp_srv_filter"/>
+ </check_listen_servers>
++<check_with_battleye x="570" y="190" width="150" height="18">
++<text font="letterica16" r="115" g="114" b="112">BattlEye</text>
++<options_item entry="mm_net_filter_battleye" group="mm_mp_srv_filter"/>
++</check_with_battleye>
+ 
+ <btn_refresh x="596" y="225" width="111" height="25">
+
+##### config\ui\ui_mm_mp_taboptions.xml  (base: patch 1.0005; 14 changed lines)
+@@ -39,8 +39,13 @@
+ </check_public_server>
+ 
++<check_use_battleye x="18" y="62" width="155" height="18">
++<options_item entry="mm_net_use_battleye" group="mm_mp_server"/>
++<text font="letterica16" r="115" g="114" b="112">BattlEye</text>
++</check_use_battleye>
++
+ <cap_max_ping x="18" y="85" width="143" height="23">
+-<text font="letterica16" r="115" g="114" b="112">mm_mp_max_ping</text>
++<text font="letterica16" r="115" g="114" b="112">Max ping</text>
+ </cap_max_ping>
+-<spin_max_ping x="175" y="85" width="45" height="23">
++<spin_max_ping x="175" y="85" width="55" height="23">
+ <options_item entry="sv_max_ping_limit" group="mm_mp_server"/>
+ </spin_max_ping>
+@@ -60,9 +65,7 @@
+ <text font="letterica16" r="115" g="114" b="112">mm_mp_spectator</text>
+ </check_spectator>
+-
+ <spin_spectator x="175" y="110" width="45" height="23">
+ <options_item entry="mm_net_con_spectator" group="mm_mp_server"/>
+ </spin_spectator>
+-
+ <spin_force_respawn x="175" y="185" width="45" height="23">
+ <options_item entry="sv_forcerespawn" group="mm_mp_server"/>
+@@ -212,4 +215,10 @@
+ </check_spec_freelook>
+ 
++<!--
++<check_battleye_auto_update x="519" y="300" width="143" height="18">
++<options_item entry="mm_net_battleye_auto_update" group="mm_mp_server"/>
++<text font="letterica16" r="115" g="114" b="112">mm_mp_battleye_auto_update</text>
++</check_battleye_auto_update>
++-->
+ 
+ </tab_options>
+
+##### scripts\ui_mm_mp_join.script  (base: patch 1.0005; 4 changed lines)
+@@ -73,4 +73,9 @@
+ btn:SetCheck(true)
+ 
++btn = xml:InitCheck("tab_client:check_with_battleye", self)
++handler:Register(btn, "check_with_battleye")
++btn:SetCheck(false)
++handler.filters.btn_check_with_battleye = btn
++
+ btn = xml:InitCheck("tab_client:check_listen_servers", self)
+ handler:Register(btn, "check_listen_servers")
+
+##### scripts\ui_mm_mp_options.script  (base: VSS e150a476a1; 3 changed lines)
+@@ -40,4 +40,7 @@
+ 
+ handler.check_public_server = xml:InitCheck("tab_options:check_public_server", self)
++handler.check_use_battleye = xml:InitCheck("tab_options:check_use_battleye", self)
++-- handler.check_battleye_auto_update = xml:InitCheck("tab_options:check_battleye_auto_update", self)
++
+ -- handler.check_verify_cdkey = xml:InitCheck("tab_options:check_verify_cdkey", self)
+ 
+@@ -84,4 +87,5 @@
+ 
+ handler.check_spectator:SetDependControl(handler.spin_spectator)
++handler.check_public_server:SetDependControl(handler.check_use_battleye)
+ 
+ -- handler.check_public_server:SetDependControl(handler.check_verify_cdkey)
+@@ -139,3 +143,2 @@
+ 
+ 
+-
+
+##### scripts\ui_mp_main.script  (base: patch 1.0005; 15 changed lines)
+@@ -118,4 +118,5 @@
+ self:AddCallback("check_without_pass", ui_events.BUTTON_CLICKED, self.OnFilterChange,self)
+ self:AddCallback("check_without_ff", ui_events.BUTTON_CLICKED, self.OnFilterChange,self)
++self:AddCallback("check_with_battleye", ui_events.BUTTON_CLICKED, self.OnFilterChange,self)
+ self:AddCallback("check_listen_servers",ui_events.BUTTON_CLICKED, self.OnFilterChange,self)
+ 
+@@ -180,4 +181,5 @@
+ sf.without_pass = self.filters.btn_check_without_pass:GetCheck()
+ sf.without_ff = self.filters.btn_check_without_ff:GetCheck()
++sf.with_battleye = self.filters.btn_check_with_battleye:GetCheck()
+ sf.listen_servers = self.filters.btn_check_listen_servers:GetCheck()
+ 
+@@ -297,4 +299,19 @@
+ end
+ 
++tmp = self.check_use_battleye:GetCheck()
++tmp = tmp and self.check_public_server:GetCheck()
++if true == tmp then
++cmdstr = cmdstr .. "/battleye=1"
++else
++cmdstr = cmdstr .. "/battleye=0"
++end
++
++-- tmp = self.check_battleye_auto_update:GetCheck()
++-- if true == tmp then
++-- cmdstr = cmdstr .. "/battleye_update=1"
++-- else
++-- cmdstr = cmdstr .. "/battleye_update=0"
++-- end
++
+ tmp = self.spin_max_ping:GetText()
+ if string.len(tmp) > 0 then

@@ -1,0 +1,603 @@
+##### config\system.ltx  (base: VSS aafeb2e805; 2 changed lines)
+@@ -566,5 +566,5 @@
+ 
+ [script]
+-current_server_entity_version = 6
++current_server_entity_version = 7
+ 
+ [space_restrictor]
+
+##### config\ui\message_box.xml  (base: VSS bfbe7e9917; 37 changed lines)
+@@ -166,9 +166,18 @@
+ </picture>
+ 
+-<cap_password x="180" y="70" width="112" height="24">
++<cap_user_password x="180" y="55" width="112" height="24">
++<text font="letterica16" r="207" g="155" b="80">mm_mp_userpassword</text>
++</cap_user_password>
++
++<cap_password x="180" y="85" width="112" height="24">
+ <text font="letterica16" r="207" g="155" b="80">mm_mp_password</text>
+ </cap_password>
+ 
+-<edit_password x="294" y="70" width="170" height="24" password="1">
++<edit_user_password x="294" y="55" width="170" height="24" password="1">
++<text font="letterica16" r="207" g="155" b="80"/>
++<texture>ui_linetextSmall_e</texture>
++</edit_user_password>
++
++<edit_password x="294" y="85" width="170" height="24" password="1">
+ <text font="letterica16" r="207" g="155" b="80"></text>
+ <texture>ui_linetextSmall_e</texture>
+@@ -595,4 +604,39 @@
+ </button_ok>
+ </msg_box_connect_to_master_server>
++
++<msg_box_kicked_by_server type="ok" x="200" y="250" width="510" height="206">
++<texture>ui_frame_error</texture>
++
++<picture x="35" y="65" width="77" height="77">
++<texture>ui_frame_error_sign_alarm</texture>
++</picture>
++
++<message_text x="170" y="40" width="310" height="60" complex_mode="1">
++<text x="0" y="0" r="216" g="186" b="140" font="letterica18">ui_st_kicked_by_server</text>
++</message_text>
++
++<button_ok x="370" y="154" width="117" height="29" check_mode="0">
++<text x="0" y="0" font="letterica16" r="216" g="186" b="140" >ui_st_btn_ok</text>
++<texture>ui_button_ordinary</texture>
++</button_ok>
++</msg_box_kicked_by_server>
++
++<msg_box_error_loading type="ok" x="200" y="250" width="510" height="206">
++<texture>ui_frame_error</texture>
++
++<picture x="35" y="65" width="77" height="77">
++<texture>ui_frame_error_sign_alarm</texture>
++</picture>
++
++<message_text x="170" y="40" width="310" height="60" complex_mode="1">
++<text x="0" y="0" r="216" g="186" b="140" font="letterica18">ui_st_error_loading</text>
++</message_text>
++
++<button_ok x="370" y="154" width="117" height="29" check_mode="0">
++<text x="0" y="0" font="letterica16" r="216" g="186" b="140" >ui_st_btn_ok</text>
++<texture>ui_button_ordinary</texture>
++</button_ok>
++</msg_box_error_loading>
++
+ </window>
+ 
+
+##### config\ui\ui_mm_mp.xml  (base: VSS ccf98d1022; 3 changed lines)
+@@ -27,4 +27,9 @@
+ <text font="letterica18" r="235" g="219" b="185"/>
+ </edit_player_name>
++
++<edit_player_pass x="470" y="143" width="100" height="24" max_symb_count="17">
++<text font="letterica18" r="235" g="219" b="185"/>
++</edit_player_pass>
++
+ <cap_cd_key x="561" y="143" width="70" height="24">
+ <text font="letterica16" r="129" g="123" b="113" complex_mode="0">mm_mp_cd_key</text>
+
+##### config\ui\ui_mm_mp_tabclient.xml  (base: VSS e150a476a1; 2 changed lines)
+@@ -126,5 +126,5 @@
+ <options_item entry="mm_net_filter_wo_ff" group="mm_mp_srv_filter"/>
+ </check_without_ff>
+-<check_listen_servers x="570" y="190" width="150" height="18">
++<check_listen_servers x="570" y="165" width="150" height="18">
+ <text font="letterica16" r="115" g="114" b="112">mm_mp_listenservers</text>
+ <options_item entry="mm_net_filter_listen" group="mm_mp_srv_filter"/>
+
+##### config\ui\ui_mm_mp_taboptions.xml  (base: VSS e150a476a1; 16 changed lines)
+@@ -39,16 +39,12 @@
+ </check_public_server>
+ 
+-<cap_max_ping x="18" y="65" width="143" height="23">
++<cap_max_ping x="18" y="85" width="143" height="23">
+ <text font="letterica16" r="115" g="114" b="112">mm_mp_max_ping</text>
+ </cap_max_ping>
+-<spin_max_ping x="175" y="65" width="45" height="23">
++<spin_max_ping x="175" y="85" width="45" height="23">
+ <options_item entry="sv_max_ping_limit" group="mm_mp_server"/>
+ </spin_max_ping>
+ 
+-<check_spectator x="18" y="90" width="155" height="18">
+-<options_item entry="mm_net_con_spectator_on" group="mm_mp_server"/>
+-<text font="letterica16" r="115" g="114" b="112">mm_mp_spectator</text>
+-</check_spectator>
+-<check_allow_voting x="18" y="115" width="155" height="18">
++<check_allow_voting x="18" y="135" width="155" height="18">
+ <options_item entry="sv_vote_enabled" group="mm_mp_server"/>
+ <text font="letterica16" r="115" g="114" b="112">mm_mp_allowvoting</text>
+@@ -60,7 +56,13 @@
+ </check_damage_block>
+ 
+-<spin_spectator x="175" y="90" width="45" height="23">
++<check_spectator x="18" y="110" width="155" height="18">
++<options_item entry="mm_net_con_spectator_on" group="mm_mp_server"/>
++<text font="letterica16" r="115" g="114" b="112">mm_mp_spectator</text>
++</check_spectator>
++
++<spin_spectator x="175" y="110" width="45" height="23">
+ <options_item entry="mm_net_con_spectator" group="mm_mp_server"/>
+ </spin_spectator>
++
+ <spin_force_respawn x="175" y="185" width="45" height="23">
+ <options_item entry="sv_forcerespawn" group="mm_mp_server"/>
+
+##### scripts\dialog_manager.script  (base: VSS 5366e1518d; 99 changed lines)
+@@ -9,7 +9,7 @@
+ }
+ 
+-function get_id()
++function gen_phrase_id_str()
+ intro_id = intro_id + 1
+-return intro_id
++return tostring(intro_id)
+ end
+ 
+@@ -72,6 +72,6 @@
+ tt.wounded = "false"
+ end
+-tt.phr_id = get_id()
+-tt.phr_id2 = get_id()
++tt.phr_id = gen_phrase_id_str()
++tt.phr_id2 = gen_phrase_id_str()
+ phrase[category][tt.phr_id] = tt
+ end
+@@ -81,10 +81,10 @@
+ -- одну и ту же функцию в прекондишне
+ function init_intro_dialog(dlg)
+-local phr = dlg:AddPhrase("",0,-1,-10000)
+-phr = dlg:AddPhrase("",1,0,-10000)
++local phr = dlg:AddPhrase("","0","",-10000)
++phr = dlg:AddPhrase("","1","0",-10000)
+ 
+ local k,v = 0,0
+ for k,v in pairs(phrase.intro) do
+-phr = dlg:AddPhrase(v.name, v.phr_id, 1, -10000)
++phr = dlg:AddPhrase(v.name, v.phr_id, "1", -10000)
+ 
+ if phr then
+@@ -103,7 +103,7 @@
+ -- одну и ту же функцию в прекондишне.
+ function init_cool_info_dialog(dlg)
+-local phr = dlg:AddPhrase("dm_general_cool_info",0,-1,-10000)
+-
+-local phr_def = dlg:AddPhrase("dm_general_cool_info_no_more",1,0,-10000)
++local phr = dlg:AddPhrase("dm_general_cool_info","0","",-10000)
++
++local phr_def = dlg:AddPhrase("dm_general_cool_info_no_more","1","0",-10000)
+ local phrase_script = phr_def:GetPhraseScript()
+ phrase_script:AddPrecondition("dialog_manager.precondition_cool_info_no_more")
+@@ -111,5 +111,5 @@
+ local k,v,kk,vv = 0,0,0,0
+ for k,v in pairs(phrase.cool_info) do
+-phr = dlg:AddPhrase(v.name,v.phr_id,0,-10000)
++phr = dlg:AddPhrase(v.name,v.phr_id,"0",-10000)
+ if phr then
+ local phrase_script = phr:GetPhraseScript()
+@@ -132,5 +132,5 @@
+ -- Диалоги помощи раненным
+ function init_help_wounded_medkit_dialog(dlg)
+-local phr = dlg:AddPhrase("dm_general_help_medkit",0,-1,-10000)
++local phr = dlg:AddPhrase("dm_general_help_medkit","0","",-10000)
+ local phrase_script = phr:GetPhraseScript()
+ phrase_script:AddAction("dialogs.transfer_medkit")
+@@ -138,5 +138,5 @@
+ local k,v = 0,0
+ for k,v in pairs(phrase.help_thanks) do
+-phr = dlg:AddPhrase(v.name,v.phr_id,0,-10000)
++phr = dlg:AddPhrase(v.name,v.phr_id,"0",-10000)
+ if phr then
+ phrase_script = phr:GetPhraseScript()
+@@ -202,15 +202,56 @@
+ return false
+ end
++
+ function precondition_help_thanks(npc, actor, p1, p2, p3)
+ return precondition(npc, actor, phrase.help_thanks, nil, p1, p2, p3)
+ end
+ 
++function get_t_size(t)
++
++local counter = 0
++for i,v in pairs(t) do
++counter = counter+1
++end
++
++return counter
++end
++
++function draw_t_keys(t)
++for i,v in pairs(t) do
++printf("key [%s]", tostring(i))
++end
++end
++
+ function precondition(npc, actor, tbl, sel_tbl, p1, p2, p3)
+---' Получить фразу по номеру:
+-local phrase = tbl[p3]
+ 
+ --' Надо проверить доступна ли запомненная фраза
+-if sel_tbl ~= nil and sel_tbl[npc:id()] ~= nil then
+-local value, number = calculate_predicate(npc, tbl[sel_tbl[npc:id()].phrase])
++if ( (sel_tbl ~= nil) and (sel_tbl[npc:id()] ~= nil) ) then
++
++local lll = sel_tbl[npc:id()]
++if (lll==nil) then
++printf("lll is nil")
++end
++local ttt = tbl[lll.phrase]
++
++if (ttt==nil) then
++printf("!!! %s", lll.phrase)
++print_table(tbl)
++local a = lll.phrase + 1
++--[[
++
++printf("%d", get_t_size(tbl))
++printf("%d", get_t_size(sel_tbl))
++printf("needed phrase=[%s]",lll.phrase)
++printf("----")
++draw_t_keys(sel_tbl)
++printf("----")
++printf("%d", get_t_size(phrase))
++printf("%d", get_t_size(phrase.intro))
++printf("%d", get_t_size(phrase.cool_info))
++printf("%d", get_t_size(phrase.help_thanks))
++]]
++end
++
++local value, number = calculate_predicate(npc, ttt )
+ --' Если запомненная фраза недоступна - необходимо забыть ее
+ if value == false then
+@@ -220,12 +261,16 @@
+ end
+ 
++--' Получить фразу по номеру:
++local phrase = tbl[p3]
++
++
+ --' Проверка на повторяемость фраз.
+-if sel_tbl ~= nil and sel_tbl[npc:id()] ~= nil then
++if ( (sel_tbl ~= nil) and (sel_tbl[npc:id()] ~= nil) ) then
+ --' Если проверяется не запомненная фраза
+-if sel_tbl[npc:id()].phrase ~= phrase.phr_id then
++if (sel_tbl[npc:id()].phrase ~= phrase.phr_id) then
+ printf("*** not memory phrase [%s] ~= [%s]", sel_tbl[npc:id()].phrase, phrase.phr_id)
+ return false
+ end
+-if sel_tbl[npc:id()].count >= 1 then
++if (sel_tbl[npc:id()].count >= 1) then
+ return false
+ end
+@@ -325,15 +370,15 @@
+ function save(npc, p)
+ if selected_phrase_by_id.intro[npc:id()] == nil then
+-p:w_s16(-1)
+-else
+-p:w_s16(selected_phrase_by_id.intro[npc:id()].phrase)
++p:w_stringZ("-1")
++else
++p:w_stringZ(selected_phrase_by_id.intro[npc:id()].phrase)
+ end
+ if selected_phrase_by_id.cool_info[npc:id()] == nil then
+-p:w_s16(-1)
+-else
+-p:w_s16(selected_phrase_by_id.cool_info[npc:id()].phrase)
+-end
+-end
+-function load(npc, reader)
++p:w_stringZ("-1")
++else
++p:w_stringZ(selected_phrase_by_id.cool_info[npc:id()].phrase)
++end
++end
++function load(npc, reader, ver)
+ if selected_phrase_by_id == nil then
+ selected_phrase_by_id = {
+@@ -343,15 +388,29 @@
+ }
+ end
+-local flag = reader:r_s16()
+-if flag ~= -1 then
++
++
++local flag = nil
++if ver >= 7 then
++flag = reader:r_stringZ()
++else
++flag = tostring(reader:r_s16())
++end
++
++if flag ~= "-1" then
+ selected_phrase_by_id.intro[npc:id()] = {phrase = flag, count = 0}
+ else
+ selected_phrase_by_id.intro[npc:id()] = nil
+ end
+-flag = reader:r_s16()
+-if flag ~= -1 then
++
++if ver >= 7 then
++flag = reader:r_stringZ()
++else
++flag = tostring(reader:r_s16())
++end
++if flag ~= "-1" then
+ selected_phrase_by_id.cool_info[npc:id()] = {phrase = flag, count = 0}
+ else
+ selected_phrase_by_id.cool_info[npc:id()] = nil
+ end
+-end
++
++end
+
+##### scripts\task_manager.script  (base: patch 1.0004; 101 changed lines)
+@@ -67,74 +67,76 @@
+ end
+ 
+-self.task_info[id] = {}
++self.task_info[tostring(id)] = {}
++local curr_task_info = self.task_info[tostring(id)]
++
+ if not self.task_ini:line_exist(id, "type") then
+ abort("Task manager error: no type in section [%s]", id)
+ end
+ 
+-self.task_info[id].type = self.task_ini:r_string(id, "type")
+-
+-self.task_info[id].name = id
++curr_task_info.type = self.task_ini:r_string(id, "type")
++
++curr_task_info.name = id
+ if self.task_ini:line_exist(id, "parent") then
+-self.task_info[id].parent = self.task_ini:r_string(id, "parent")
+-self.task_info[id].complex_type = self.task_info[id].type .. "_" .. self.task_info[id].parent
++curr_task_info.parent = self.task_ini:r_string(id, "parent")
++curr_task_info.complex_type = curr_task_info.type .. "_" .. self.task_info[id].parent
+ else
+-self.task_info[id].parent = "nil"
+-self.task_info[id].complex_type = self.task_info[id].type
++curr_task_info.parent = "nil"
++curr_task_info.complex_type = curr_task_info.type
+ end
+ if self.task_ini:line_exist(id, "target") then
+-self.task_info[id].target = self.task_ini:r_string(id, "target")
++curr_task_info.target = self.task_ini:r_string(id, "target")
+ end
+ if self.task_ini:line_exist(id, "text") then
+-self.task_info[id].text = self.task_ini:r_string(id, "text")
++curr_task_info.text = self.task_ini:r_string(id, "text")
+ end
+ if self.task_ini:line_exist(id, "description") then
+-self.task_info[id].description = self.task_ini:r_string(id, "description")
+-end
+-self.task_info[id].time = utils.cfg_get_number(self.task_ini, id, "time", nil, false)
+-
+-self.task_info[id].idle_time = utils.cfg_get_number(self.task_ini, id, "idle_time", nil, false, 24*60*60) --' Время между выдачами задания (в игровых секундах)
+-self.task_info[id].prior = utils.cfg_get_number(self.task_ini, id, "prior", nil, false, 0) --' Приоритет квеста, выдаются доступные квесты с наименьшим приоритетом
++curr_task_info.description = self.task_ini:r_string(id, "description")
++end
++curr_task_info.time = utils.cfg_get_number(self.task_ini, id, "time", nil, false)
++
++curr_task_info.idle_time = utils.cfg_get_number(self.task_ini, id, "idle_time", nil, false, 24*60*60) --' Время между выдачами задания (в игровых секундах)
++curr_task_info.prior = utils.cfg_get_number(self.task_ini, id, "prior", nil, false, 0) --' Приоритет квеста, выдаются доступные квесты с наименьшим приоритетом
+ 
+ if self.task_ini:line_exist(id, "init_condition") then
+-self.task_info[id].init_condition = xr_logic.parse_condlist(db.actor, "task_manager", "init_condition", self.task_ini:r_string(id, "init_condition"))
++curr_task_info.init_condition = xr_logic.parse_condlist(db.actor, "task_manager", "init_condition", self.task_ini:r_string(id, "init_condition"))
+ end
+ 
+ local sss = utils.cfg_get_string(self.task_ini, id, "reward_item", nil, false, "")
+ if sss ~= nil then
+-self.task_info[id].reward_item = se_respawn.parse_names(sss)
++curr_task_info.reward_item = se_respawn.parse_names(sss)
+ else
+-self.task_info[id].reward_item = sss
+-end
+-self.task_info[id].reward_money = utils.cfg_get_number(self.task_ini, id, "reward_money", nil, false)
++curr_task_info.reward_item = sss
++end
++curr_task_info.reward_money = utils.cfg_get_number(self.task_ini, id, "reward_money", nil, false)
+ 
+ if self.task_ini:line_exist(id, "community") then
+-self.task_info[id].community = self.task_ini:r_string(id, "community")
+-end
+-
+-self.task_info[id].reward_rank = utils.cfg_get_number(self.task_ini, id, "reward_rank", nil, false, 0)
+-self.task_info[id].reward_reputation = utils.cfg_get_number(self.task_ini, id, "reward_reputation", nil, false)
+-self.task_info[id].reward_relation = parse_key_value(utils.cfg_get_string(self.task_ini, id, "reward_relation", nil, false, ""))
++curr_task_info.community = self.task_ini:r_string(id, "community")
++end
++
++curr_task_info.reward_rank = utils.cfg_get_number(self.task_ini, id, "reward_rank", nil, false, 0)
++curr_task_info.reward_reputation = utils.cfg_get_number(self.task_ini, id, "reward_reputation", nil, false)
++curr_task_info.reward_relation = parse_key_value(utils.cfg_get_string(self.task_ini, id, "reward_relation", nil, false, ""))
+ 
+ if self.task_ini:line_exist(id, "condlist") then
+-self.task_info[id].condlist = xr_logic.parse_condlist(db.actor, "task_manager", "condlist", self.task_ini:r_string(id, "condlist"))
++curr_task_info.condlist = xr_logic.parse_condlist(db.actor, "task_manager", "condlist", self.task_ini:r_string(id, "condlist"))
+ else
+-self.task_info[id].condlist = xr_logic.parse_condlist(db.actor, "task_manager", "condlist", "true")
+-end
+-
+-self.task_info[id].need_return = utils.cfg_get_bool(self.task_ini, id, "need_return", nil, false, true)
+-
+-self.task_info[id].init_phrase_id = self:get_id()
+-self.task_info[id].desc_phrase_id = self:get_id()
+-self.task_info[id].yes_phrase_id = self:get_id()
+-self.task_info[id].no_phrase_id = self:get_id()
++curr_task_info.condlist = xr_logic.parse_condlist(db.actor, "task_manager", "condlist", "true")
++end
++
++curr_task_info.need_return = utils.cfg_get_bool(self.task_ini, id, "need_return", nil, false, true)
++
++curr_task_info.init_phrase_id = self:gen_phrase_id()
++curr_task_info.desc_phrase_id = self:gen_phrase_id()
++curr_task_info.yes_phrase_id = self:gen_phrase_id()
++curr_task_info.no_phrase_id = self:gen_phrase_id()
+ 
+ --' По умолчанию квест доступен для выдачи
+-self.task_info[id].enabled = true
++curr_task_info.enabled = true
+ --' Доступен ли квест по своим свойствам. По умолчанию всегда недоступен.
+ --' Этот параметр зависит от наличия целей для квестов и того срабатывает ли прекондишн квеста
+-self.task_info[id].enabled_props = false
++curr_task_info.enabled_props = false
+ 
+ --' Статус квеста, может быть: "normal", "selected", "completed", "refused", "failed", "rewarded"
+-self.task_info[id].status = "normal"
++curr_task_info.status = "normal"
+ end
+ 
+@@ -160,7 +162,7 @@
+ 
+ --' По id фразы согласия на квест
+-self.task_id_by_yes_phrase_id[v.yes_phrase_id] = k
++self.task_id_by_yes_phrase_id[tostring(v.yes_phrase_id)] = k
+ --' По id фразы выдачи квеста.
+-self.task_id_by_init_phrase_id[v.init_phrase_id] = k
++self.task_id_by_init_phrase_id[tostring(v.init_phrase_id)] = k
+ --' По самовыдаваемости
+ if v.init_condition ~= nil then
+@@ -235,7 +237,7 @@
+ end
+ --' Генератор уникальных ID для фраз
+-function CRandomTask:get_id()
++function CRandomTask:gen_phrase_id()
+ self.task_phrase_id = self.task_phrase_id + 1
+-return self.task_phrase_id
++return tostring(self.task_phrase_id)
+ end
+ --' Возвращает идентификатор вендора, с которым мы говорим
+@@ -700,31 +702,31 @@
+ --' Создается диалог актера, в котором будут выдаваться задания.
+ function CRandomTask:init_task_dialog(dlg, parent)
+-local phr = dlg:AddPhrase("tm_seek_new_job",0,-1,-10000)
++local phr = dlg:AddPhrase("tm_seek_new_job","0","",-10000)
+ local phrase_script = phr:GetPhraseScript()
+ 
+-phr = dlg:AddPhrase("tm_"..parent.."_list_job",1,0,-10000)
++phr = dlg:AddPhrase("tm_"..parent.."_list_job","1","0",-10000)
+ phrase_script = phr:GetPhraseScript()
+ phrase_script:AddAction("task_manager.action_task_show")
+ phrase_script:AddPrecondition("task_manager.precondition_vendor_can_task")
+ 
+-phr = dlg:AddPhrase("tm_"..parent.."_has_no_job",2,0,-10000)
++phr = dlg:AddPhrase("tm_"..parent.."_has_no_job","2","0",-10000)
+ phrase_script = phr:GetPhraseScript()
+ phrase_script:AddPrecondition("task_manager.precondition_vendor_cannot_task")
+ 
+ for k,v in pairs(self.task_id_by_parent[parent]) do
+-phr = dlg:AddPhrase(self.task_info[v].name, self.task_info[v].init_phrase_id, 1, -10000)
++phr = dlg:AddPhrase(self.task_info[v].name, tostring(self.task_info[v].init_phrase_id), "1", -10000)
+ phrase_script = phr:GetPhraseScript()
+ phrase_script:AddPrecondition("task_manager.precondition_task_avail")
+ 
+-phr = dlg:AddPhrase(self.task_info[v].text, self.task_info[v].desc_phrase_id, self.task_info[v].init_phrase_id, -10000)
+-
+-phr = dlg:AddPhrase("tm_seek_job_yes", self.task_info[v].yes_phrase_id, self.task_info[v].desc_phrase_id, -10000)
++phr = dlg:AddPhrase(self.task_info[v].text, tostring(self.task_info[v].desc_phrase_id), tostring(self.task_info[v].init_phrase_id), -10000)
++
++phr = dlg:AddPhrase("tm_seek_job_yes", tostring(self.task_info[v].yes_phrase_id), tostring(self.task_info[v].desc_phrase_id), -10000)
+ phrase_script = phr:GetPhraseScript()
+ phrase_script:AddAction("task_manager.action_give_task")
+ 
+-phr = dlg:AddPhrase("tm_seek_job_no", self.task_info[v].no_phrase_id, self.task_info[v].desc_phrase_id, -10000)
+-end
+-
+-dlg:AddPhrase("tm_seek_job_abandon",3,1,-10000)
++phr = dlg:AddPhrase("tm_seek_job_no", tostring(self.task_info[v].no_phrase_id), tostring(self.task_info[v].desc_phrase_id), -10000)
++end
++
++dlg:AddPhrase("tm_seek_job_abandon","3","1",-10000)
+ end
+ --' Функция, в которой будет выдаваться вещевая награда за выполненные квесты
+@@ -811,13 +813,13 @@
+ --' Создается диалог актера, в котором будут приниматься задания
+ function CRandomTask:init_reward_dialog(dlg, parent)
+-local phr = dlg:AddPhrase("tm_reward_job",0,-1,-10000)
++local phr = dlg:AddPhrase("tm_reward_job","0","",-10000)
+ local phrase_script = phr:GetPhraseScript()
+ 
+-phr = dlg:AddPhrase("tm_"..parent.."_job_complete", 1, 0, -10000)
++phr = dlg:AddPhrase("tm_"..parent.."_job_complete", "1", "0", -10000)
+ phrase_script = phr:GetPhraseScript()
+ phrase_script:AddAction("task_manager.action_task_reward")
+ phrase_script:AddPrecondition("task_manager.precondition_have_completed_job")
+ 
+-phr = dlg:AddPhrase("tm_"..parent.."_job_ask", 2, 0, -10000)
++phr = dlg:AddPhrase("tm_"..parent.."_job_ask", "2", "0", -10000)
+ phrase_script = phr:GetPhraseScript()
+ phrase_script:AddPrecondition("task_manager.precondition_dont_have_completed_job")
+@@ -826,15 +828,15 @@
+ -- Список возможных квестов трейдера.
+ for k,v in pairs(self.task_id_by_parent[parent]) do
+-phr = dlg:AddPhrase(self.task_info[v].name, self.task_info[v].init_phrase_id, 2, -10000)
++phr = dlg:AddPhrase(self.task_info[v].name, tostring(self.task_info[v].init_phrase_id), "2", -10000)
+ phrase_script = phr:GetPhraseScript()
+ phrase_script:AddPrecondition("task_manager.precondition_active_task")
+ 
+-phr = dlg:AddPhrase("tm_"..parent.."_job_what", self.task_info[v].desc_phrase_id, self.task_info[v].init_phrase_id, -10000)
+-
+-phr = dlg:AddPhrase("tm_job_refuse", self.task_info[v].yes_phrase_id, self.task_info[v].desc_phrase_id, -10000)
++phr = dlg:AddPhrase("tm_"..parent.."_job_what", tostring(self.task_info[v].desc_phrase_id), tostring(self.task_info[v].init_phrase_id), -10000)
++
++phr = dlg:AddPhrase("tm_job_refuse", tostring(self.task_info[v].yes_phrase_id), tostring(self.task_info[v].desc_phrase_id), -10000)
+ phrase_script = phr:GetPhraseScript()
+ phrase_script:AddAction("task_manager.action_refuse_task")
+ 
+-phr = dlg:AddPhrase("tm_job_nothing", self.task_info[v].no_phrase_id, self.task_info[v].desc_phrase_id,-10000)
++phr = dlg:AddPhrase("tm_job_nothing", tostring(self.task_info[v].no_phrase_id), tostring(self.task_info[v].desc_phrase_id),-10000)
+ end
+ 
+
+##### scripts\ui_mm_mp_join.script  (base: VSS e150a476a1; 5 changed lines)
+@@ -73,10 +73,4 @@
+ btn:SetCheck(true)
+ 
+--- btn = xml:InitCheck("tab_client:check_without_pb", self)
+--- btn:Enable(false)
+--- handler:Register(btn, "check_without_pb")
+--- handler.filters.btn_check_without_pb = btn
+--- btn:SetCheck(true)
+-
+ btn = xml:InitCheck("tab_client:check_listen_servers", self)
+ handler:Register(btn, "check_listen_servers")
+
+##### scripts\ui_mm_mp_options.script  (base: VSS e150a476a1; 0 changed lines)
+@@ -40,4 +40,5 @@
+ 
+ handler.check_public_server = xml:InitCheck("tab_options:check_public_server", self)
++
+ -- handler.check_verify_cdkey = xml:InitCheck("tab_options:check_verify_cdkey", self)
+ 
+
+##### scripts\ui_mp_main.script  (base: VSS e150a476a1; 2 changed lines)
+@@ -118,5 +118,4 @@
+ self:AddCallback("check_without_pass", ui_events.BUTTON_CLICKED, self.OnFilterChange,self)
+ self:AddCallback("check_without_ff", ui_events.BUTTON_CLICKED, self.OnFilterChange,self)
+--- self:AddCallback("check_without_pb", ui_events.BUTTON_CLICKED, self.OnFilterChange,self)
+ self:AddCallback("check_listen_servers",ui_events.BUTTON_CLICKED, self.OnFilterChange,self)
+ 
+@@ -181,5 +180,4 @@
+ sf.without_pass = self.filters.btn_check_without_pass:GetCheck()
+ sf.without_ff = self.filters.btn_check_without_ff:GetCheck()
+--- sf.without_pb = self.filters.btn_check_without_pb:GetCheck()
+ sf.listen_servers = self.filters.btn_check_listen_servers:GetCheck()
+ 
+
+##### scripts\xr_motivator.script  (base: VSS c82ec1c669; 3 changed lines)
+@@ -338,5 +338,7 @@
+ 
+ xr_logic.load_obj(self.object, reader)
+-dialog_manager.load(self.object, reader)
++
++self.npc_script_version = alife():object(self.object:id()).script_version
++dialog_manager.load(self.object, reader, self.npc_script_version)
+ trade_manager.load(self.object, reader)
+ end

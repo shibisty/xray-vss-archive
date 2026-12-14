@@ -1,0 +1,917 @@
+{
+ "versions": {
+  "1.0000": 1331,
+  "1.0001": 1772,
+  "1.0003": 1955,
+  "1.0004": 1956,
+  "1.0005": 1956,
+  "1.0006": 1956
+ },
+ "dates": {
+  "1.0004": "2007-08-15",
+  "1.0005": "2007-10-29",
+  "1.0006": "2008-03-07"
+ },
+ "tail": [
+  {
+   "sha": "2361a783cfd40ab55bc458c936993b894ec75ec3",
+   "files": [
+    {
+     "file": "config\\weapons\\w_rg6.ltx",
+     "fate": {
+      "1.0004": "earlier-vss-version",
+      "1.0005": "earlier-vss-version",
+      "1.0006": "earlier-vss-version"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "3c3e291620a1f6a89606f0aee3c2f08c3c5c1df2",
+   "files": [
+    {
+     "file": "config\\weapons\\w_binoc.ltx",
+     "fate": {
+      "1.0004": "before",
+      "1.0005": "before",
+      "1.0006": "before"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "4bdd17b1d5e8d735950bb6347a569d3d392993f5",
+   "files": [
+    {
+     "file": "config\\weapons\\w_binoc.ltx",
+     "fate": {
+      "1.0004": "earlier-vss-version",
+      "1.0005": "earlier-vss-version",
+      "1.0006": "earlier-vss-version"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "d6f64bc5c02f0a9c98f03d8ab98f4f030f50ccd4",
+   "files": [
+    {
+     "file": "config\\weapons\\w_binoc.ltx",
+     "fate": {
+      "1.0004": "earlier-vss-version",
+      "1.0005": "earlier-vss-version",
+      "1.0006": "earlier-vss-version"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "fbdf5a582d77a737c95bb7fd062fbca1c70d998a",
+   "files": [
+    {
+     "file": "config\\weapons\\w_binoc.ltx",
+     "fate": {
+      "1.0004": "earlier-vss-version",
+      "1.0005": "earlier-vss-version",
+      "1.0006": "earlier-vss-version"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "a6550d67b5bb41a0af13212a3f2601e5de5ccd4c",
+   "files": [
+    {
+     "file": "config\\weapons\\w_binoc.ltx",
+     "fate": {
+      "1.0004": "earlier-vss-version",
+      "1.0005": "earlier-vss-version",
+      "1.0006": "earlier-vss-version"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "66744c7324e7bf100a8612344943e77d5041065a",
+   "files": [
+    {
+     "file": "config\\weapons\\w_binoc.ltx",
+     "fate": {
+      "1.0004": "earlier-vss-version",
+      "1.0005": "earlier-vss-version",
+      "1.0006": "earlier-vss-version"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "bececc1c98f8e3a6ce57d8dce368c6a197dbb9b7",
+   "files": [
+    {
+     "file": "config\\weapons\\w_binoc.ltx",
+     "fate": {
+      "1.0004": "earlier-vss-version",
+      "1.0005": "earlier-vss-version",
+      "1.0006": "earlier-vss-version"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "5486bdef2438dd697f8e18fddf193661520d6c9d",
+   "files": [
+    {
+     "file": "config\\weapons\\w_binoc.ltx",
+     "fate": {
+      "1.0004": "earlier-vss-version",
+      "1.0005": "earlier-vss-version",
+      "1.0006": "earlier-vss-version"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "76c8160498f42ab0dbd56609193cc7ba64e59396",
+   "files": [
+    {
+     "file": "config\\weapons\\w_flara.ltx",
+     "fate": {
+      "1.0004": "absent",
+      "1.0005": "absent",
+      "1.0006": "absent"
+     }
+    },
+    {
+     "file": "config\\weapons\\weapons.ltx",
+     "fate": {
+      "1.0004": "before",
+      "1.0005": "before",
+      "1.0006": "before"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "1d1ea55d295e64feacd23ee0ceef056ea6a8bb28",
+   "files": [
+    {
+     "file": "config\\weapons\\w_flare.ltx",
+     "fate": {
+      "1.0004": "absent",
+      "1.0005": "absent",
+      "1.0006": "absent"
+     }
+    },
+    {
+     "file": "config\\weapons\\weapons.ltx",
+     "fate": {
+      "1.0004": "earlier-vss-version",
+      "1.0005": "earlier-vss-version",
+      "1.0006": "earlier-vss-version"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "d216c650dc89d91d6081999b810518e8eb54070b",
+   "files": [
+    {
+     "file": "config\\ui\\actor_statistic.xml",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "2165e895fa28b6698fd5e3df1e487ad1ac25e8a1",
+   "files": [
+    {
+     "file": "config\\misc\\trade_barman.ltx",
+     "fate": {
+      "1.0004": "lines 1/1 added present",
+      "1.0005": "lines 1/1 added present",
+      "1.0006": "lines 1/1 added present"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "bd19e9a9f8846b12ca1cee5f3c7cda645bfd40c8",
+   "files": [
+    {
+     "file": "config\\misc\\trade_dolg.ltx",
+     "fate": {
+      "1.0004": "lines 1/1 added present",
+      "1.0005": "lines 1/1 added present",
+      "1.0006": "lines 1/1 added present"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "59d047299600a6159e89e53f34de916dfcf7f5dd",
+   "files": []
+  },
+  {
+   "sha": "a690848f8e7c7991605b5db6670edf36e4aa20c0",
+   "files": []
+  },
+  {
+   "sha": "b60c38e28da83b9d4d8f747419e0e79aed56bef4",
+   "files": [
+    {
+     "file": "config\\defines.ltx",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "a0480fd8d4b3990e9c7b2dea1328ef9510b3ff80",
+   "files": [
+    {
+     "file": "scripts\\state_mgr_animation.script",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    },
+    {
+     "file": "scripts\\state_mgr_animstate.script",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    },
+    {
+     "file": "scripts\\xr_effects.script",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    },
+    {
+     "file": "scripts\\xr_punch.script",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    },
+    {
+     "file": "scripts\\xr_robbers.script",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    },
+    {
+     "file": "scripts\\xr_state.script",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    },
+    {
+     "file": "scripts\\xr_talker.script",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "d405bbaed8b85492e2067ff0782bbc7d82e634aa",
+   "files": []
+  },
+  {
+   "sha": "7c4e73ab6762d39c9ff704a3a49830d12cde7313",
+   "files": [
+    {
+     "file": "config\\creatures\\config\\system.ltx",
+     "fate": {
+      "1.0004": "absent",
+      "1.0005": "absent",
+      "1.0006": "absent"
+     }
+    },
+    {
+     "file": "config\\creatures\\config\\evaluation.ltx",
+     "fate": {
+      "1.0004": "absent",
+      "1.0005": "absent",
+      "1.0006": "absent"
+     }
+    },
+    {
+     "file": "config\\creatures\\config\\external.ltx",
+     "fate": {
+      "1.0004": "absent",
+      "1.0005": "absent",
+      "1.0006": "absent"
+     }
+    },
+    {
+     "file": "config\\creatures\\config\\game.ltx",
+     "fate": {
+      "1.0004": "absent",
+      "1.0005": "absent",
+      "1.0006": "absent"
+     }
+    },
+    {
+     "file": "config\\creatures\\config\\script.ltx",
+     "fate": {
+      "1.0004": "absent",
+      "1.0005": "absent",
+      "1.0006": "absent"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "e150a476a1a16b740940d88b1ab1f8a74e7021db",
+   "files": [
+    {
+     "file": "config\\ui\\ui_custom_msgs.xml",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    },
+    {
+     "file": "config\\ui\\ui_mm_main.xml",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    },
+    {
+     "file": "config\\ui\\ui_mm_mp_tabclient.xml",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "lines 6/6 added present",
+      "1.0006": "lines 6/6 added present"
+     }
+    },
+    {
+     "file": "config\\ui\\ui_mm_mp_taboptions.xml",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "lines 4/6 added present",
+      "1.0006": "lines 3/6 added present"
+     }
+    },
+    {
+     "file": "config\\ui\\voting_category.xml",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    },
+    {
+     "file": "config\\ui\\voting_category_16.xml",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "exact",
+      "1.0006": "exact"
+     }
+    },
+    {
+     "file": "scripts\\ui_mm_mp_join.script",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "lines 1/1 added present",
+      "1.0006": "lines 1/1 added present"
+     }
+    },
+    {
+     "file": "scripts\\ui_mm_mp_options.script",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "lines 2/2 added present",
+      "1.0006": "lines 2/2 added present"
+     }
+    },
+    {
+     "file": "scripts\\ui_mp_main.script",
+     "fate": {
+      "1.0004": "exact",
+      "1.0005": "lines 35/35 added present",
+      "1.0006": "lines 35/35 added present"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "fb03147678b3c326c77aaa9884167d913e36295f",
+   "files": [
+    {
+     "file": "scripts\\death_manager.script",
+     "fate": {
+      "1.0004": "lines 0/0 added present",
+      "1.0005": "lines 0/0 added present",
+      "1.0006": "lines 0/0 added present"
+     }
+    }
+   ]
+  },
+  {
+   "sha": "0a0d3d623b8fb2c0c67b642ee437b86177dfa4f1",
+   "files": [
+    {
+     "file": "scripts\\death_manager.script",
+     "fate": {
+      "1.0004": "lines 1/1 added present",
+      "1.0005": "lines 1/1 added present",
+      "1.0006": "lines 1/1 added present"
+     }
+    }
+   ]
+  }
+ ],
+ "outside_vss": [
+  {
+   "from": "1.0000",
+   "to": "1.0001",
+   "file": "config\\default_controls.ltx",
+   "base": "VSS 75b9ec3acf",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0000",
+   "to": "1.0001",
+   "file": "config\\misc\\trade_barman.ltx",
+   "base": "VSS ce5d132785",
+   "changed_lines": 18
+  },
+  {
+   "from": "1.0000",
+   "to": "1.0001",
+   "file": "config\\misc\\trade_dolg.ltx",
+   "base": "VSS ce5d132785",
+   "changed_lines": 6
+  },
+  {
+   "from": "1.0000",
+   "to": "1.0001",
+   "file": "config\\misc\\trade_ecolog.ltx",
+   "base": "VSS ce5d132785",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0000",
+   "to": "1.0001",
+   "file": "config\\misc\\trade_freedom.ltx",
+   "base": "VSS ce5d132785",
+   "changed_lines": 10
+  },
+  {
+   "from": "1.0000",
+   "to": "1.0001",
+   "file": "config\\misc\\trade_trader.ltx",
+   "base": "VSS ce5d132785",
+   "changed_lines": 4
+  },
+  {
+   "from": "1.0000",
+   "to": "1.0001",
+   "file": "config\\rspec_minimum.ltx",
+   "base": "patch 1.0000",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0000",
+   "to": "1.0001",
+   "file": "config\\ui\\ui_credits.xml",
+   "base": "VSS 11296e12e8",
+   "changed_lines": 100
+  },
+  {
+   "from": "1.0001",
+   "to": "1.0003",
+   "file": "config\\gameplay\\dialogs_yantar.xml",
+   "base": "VSS eec348e737",
+   "changed_lines": 447
+  },
+  {
+   "from": "1.0001",
+   "to": "1.0003",
+   "file": "config\\misc\\gulag_escape.ltx",
+   "base": "VSS bfcb584759",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0001",
+   "to": "1.0003",
+   "file": "config\\ui\\ui_credits.xml",
+   "base": "patch 1.0001",
+   "changed_lines": 14
+  },
+  {
+   "from": "1.0001",
+   "to": "1.0003",
+   "file": "scripts\\xr_remark.script",
+   "base": "VSS 4812d4acbb",
+   "changed_lines": 3
+  },
+  {
+   "from": "1.0001",
+   "to": "1.0003",
+   "file": "scripts\\xr_statistic.script",
+   "base": "VSS 1bd4a7a202",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "config\\gameplay\\info_l07rostok.xml",
+   "base": "VSS 92298ea573",
+   "changed_lines": 1
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "config\\gameplay\\info_l08yantar.xml",
+   "base": "VSS 827ff313bc",
+   "changed_lines": 1
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "config\\gameplay\\info_l10military.xml",
+   "base": "VSS 2755a6c9cf",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "config\\gameplay\\tasks_garbage.xml",
+   "base": "VSS 1d1ad54a06",
+   "changed_lines": 0
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "config\\gameplay\\tasks_military.xml",
+   "base": "VSS 54f45378bd",
+   "changed_lines": 1
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "config\\misc\\gulag_garbage.ltx",
+   "base": "VSS 5717afd5fe",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "config\\misc\\smart_terrain_presets.ltx",
+   "base": "VSS a5cd5e353a",
+   "changed_lines": 11
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "config\\misc\\task_manager.ltx",
+   "base": "VSS e87e39dc5f",
+   "changed_lines": 10
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "config\\misc\\trade_barman.ltx",
+   "base": "patch 1.0003",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "config\\misc\\trade_dolg.ltx",
+   "base": "patch 1.0003",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "config\\misc\\treasure_manager.ltx",
+   "base": "VSS 1f3a6be55f",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\bar_dialogs.script",
+   "base": "VSS 86a5ad5b35",
+   "changed_lines": 3
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\bind_stalker.script",
+   "base": "VSS bcf8db060e",
+   "changed_lines": 16
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\death_manager.script",
+   "base": "VSS 0a0d3d623b",
+   "changed_lines": 8
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\dialogs_military.script",
+   "base": "VSS 54d235ff76",
+   "changed_lines": 6
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\gulag_escape.script",
+   "base": "VSS e96db75aee",
+   "changed_lines": 52
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\gulag_pripyat.script",
+   "base": "VSS 10c30c9a2f",
+   "changed_lines": 8
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\smart_terrain.script",
+   "base": "VSS e21db53444",
+   "changed_lines": 4
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\sr_idle.script",
+   "base": "VSS 7bff391d5d",
+   "changed_lines": 1
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\task_manager.script",
+   "base": "VSS 2c9768d972",
+   "changed_lines": 7
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\treasure_manager.script",
+   "base": "VSS 5e42f39bf8",
+   "changed_lines": 4
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\xr_camper.script",
+   "base": "VSS 0e3f6d90ec",
+   "changed_lines": 1
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\xr_comm_ptr.script",
+   "base": "VSS 2b2c5a3ed0",
+   "changed_lines": 12
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\xr_gulag.script",
+   "base": "VSS 8894df4d3c",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\xr_zones.script",
+   "base": "VSS 825aa2b560",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0003",
+   "to": "1.0004",
+   "file": "scripts\\yantar_dialog.script",
+   "base": "VSS 3be817d05e",
+   "changed_lines": 3
+  },
+  {
+   "from": "1.0004",
+   "to": "1.0005",
+   "file": "config\\system.ltx",
+   "base": "VSS aafeb2e805",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0004",
+   "to": "1.0005",
+   "file": "config\\ui\\message_box.xml",
+   "base": "VSS bfbe7e9917",
+   "changed_lines": 37
+  },
+  {
+   "from": "1.0004",
+   "to": "1.0005",
+   "file": "config\\ui\\ui_mm_mp.xml",
+   "base": "VSS ccf98d1022",
+   "changed_lines": 3
+  },
+  {
+   "from": "1.0004",
+   "to": "1.0005",
+   "file": "config\\ui\\ui_mm_mp_tabclient.xml",
+   "base": "VSS e150a476a1",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0004",
+   "to": "1.0005",
+   "file": "config\\ui\\ui_mm_mp_taboptions.xml",
+   "base": "VSS e150a476a1",
+   "changed_lines": 16
+  },
+  {
+   "from": "1.0004",
+   "to": "1.0005",
+   "file": "scripts\\dialog_manager.script",
+   "base": "VSS 5366e1518d",
+   "changed_lines": 99
+  },
+  {
+   "from": "1.0004",
+   "to": "1.0005",
+   "file": "scripts\\task_manager.script",
+   "base": "patch 1.0004",
+   "changed_lines": 101
+  },
+  {
+   "from": "1.0004",
+   "to": "1.0005",
+   "file": "scripts\\ui_mm_mp_join.script",
+   "base": "VSS e150a476a1",
+   "changed_lines": 5
+  },
+  {
+   "from": "1.0004",
+   "to": "1.0005",
+   "file": "scripts\\ui_mm_mp_options.script",
+   "base": "VSS e150a476a1",
+   "changed_lines": 0
+  },
+  {
+   "from": "1.0004",
+   "to": "1.0005",
+   "file": "scripts\\ui_mp_main.script",
+   "base": "VSS e150a476a1",
+   "changed_lines": 2
+  },
+  {
+   "from": "1.0004",
+   "to": "1.0005",
+   "file": "scripts\\xr_motivator.script",
+   "base": "VSS c82ec1c669",
+   "changed_lines": 3
+  },
+  {
+   "from": "1.0005",
+   "to": "1.0006",
+   "file": "config\\mp\\weapons_mp\\weapons_mp.ltx",
+   "base": "VSS 6e82d0c856",
+   "changed_lines": 33
+  },
+  {
+   "from": "1.0005",
+   "to": "1.0006",
+   "file": "config\\ui\\ui_mm_mp_tabclient.xml",
+   "base": "patch 1.0005",
+   "changed_lines": 4
+  },
+  {
+   "from": "1.0005",
+   "to": "1.0006",
+   "file": "config\\ui\\ui_mm_mp_taboptions.xml",
+   "base": "patch 1.0005",
+   "changed_lines": 14
+  },
+  {
+   "from": "1.0005",
+   "to": "1.0006",
+   "file": "scripts\\ui_mm_mp_join.script",
+   "base": "patch 1.0005",
+   "changed_lines": 4
+  },
+  {
+   "from": "1.0005",
+   "to": "1.0006",
+   "file": "scripts\\ui_mm_mp_options.script",
+   "base": "VSS e150a476a1",
+   "changed_lines": 3
+  },
+  {
+   "from": "1.0005",
+   "to": "1.0006",
+   "file": "scripts\\ui_mp_main.script",
+   "base": "patch 1.0005",
+   "changed_lines": 15
+  }
+ ],
+ "text": {
+  "1.0000->1.0001": {
+   "eng": {
+    "new_files": 88,
+    "added": 7645
+   },
+   "esp": {
+    "new_files": 88,
+    "added": 7645
+   },
+   "fra": {
+    "new_files": 88,
+    "added": 7645
+   },
+   "ger": {
+    "new_files": 88,
+    "added": 7645
+   },
+   "ita": {
+    "new_files": 88,
+    "added": 7645
+   }
+  },
+  "1.0001->1.0003": {
+   "cze": {
+    "new_files": 91,
+    "added": 7657
+   },
+   "eng": {
+    "added": 4
+   },
+   "esp": {
+    "added": 4
+   },
+   "fra": {
+    "added": 4
+   },
+   "ger": {
+    "added": 4
+   },
+   "ita": {
+    "added": 4
+   },
+   "pol": {
+    "new_files": 91,
+    "added": 7657
+   }
+  },
+  "1.0003->1.0004": {
+   "cze": {
+    "changed": 1
+   },
+   "eng": {
+    "changed": 1
+   },
+   "esp": {
+    "changed": 1
+   },
+   "fra": {
+    "changed": 1
+   },
+   "ger": {
+    "changed": 1
+   },
+   "ita": {
+    "changed": 1
+   },
+   "pol": {
+    "changed": 1
+   }
+  },
+  "1.0004->1.0005": {},
+  "1.0005->1.0006": {}
+ }
+}
