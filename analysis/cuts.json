@@ -1,0 +1,1904 @@
+{
+ "registry": [
+  {
+   "kind": "AI code folder",
+   "name": "hen",
+   "verdict": "cut",
+   "group": "Hen monster",
+   "date": "2003-06-26",
+   "sha": "7b8b687961",
+   "author": "Dima",
+   "en": "Sources of the Hen monster AI (xr_3da/xrGame/AI/Hen, 38 files), present from April 2002. The class was unregistered on 2002-11-06 (687ed4388d) and the folder was deleted in a bulk cleanup of stale AI code on 2003-06-26; nothing replaced it.",
+   "ru": "Исходники ИИ монстра Hen (xr_3da/xrGame/AI/Hen, 38 файлов), есть с апреля 2002 года. Класс снят с регистрации 2002-11-06 (687ed4388d), а папка удалена при массовой чистке устаревшего ИИ-кода 2003-06-26; замены не появилось."
+  },
+  {
+   "kind": "AI code folder",
+   "name": "zomby",
+   "verdict": "replaced",
+   "group": "zombie AI (zomby → zombie)",
+   "date": "2003-06-26",
+   "sha": "7b8b687961",
+   "author": "Dima",
+   "en": "Folder AI/Zomby with the first zombie AI (ai_zomby.*), present from May 2002. The zombie was renamed CLSID_AI_ZOMBIE and rewritten under AI/Zombie on 2002-07-31; the leftover Zomby folder was deleted on 2003-06-26. The successor is CAI_Zombie; at 2947 the zombie lives in AI/Monsters/Zombie.",
+   "ru": "Папка AI/Zomby с первым ИИ зомби (ai_zomby.*), есть с мая 2002 года. 2002-07-31 зомби переименован в CLSID_AI_ZOMBIE и переписан в AI/Zombie; оставшаяся папка Zomby удалена 2003-06-26. Преемник — CAI_Zombie, в 2947 зомби находится в AI/Monsters/Zombie."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_A_GROZA",
+   "verdict": "replaced",
+   "group": "2002 weapon prototypes (Groza, Protecta, Rail, Rocket)",
+   "date": "2002-05-16",
+   "sha": "d1ff739149",
+   "author": "Oles",
+   "en": "Placeholder ammo class id from the first 2002 import (std_classes.h, then clsid_game.h). In May 2002 the definition was rewritten in place as FN2000 (CLSID_OBJECT_A_FN2000), one of a series of edits that swapped the prototype weapons for real models. CLSID_OBJECT_W_GROZA itself came back later and exists at 2947, but the Groza ammo id did not.",
+   "ru": "Заготовочный id класса патронов из первого импорта 2002 года (std_classes.h, затем clsid_game.h). В мае 2002 года определение переписано на месте в FN2000 (CLSID_OBJECT_A_FN2000) — в серии правок, заменивших прототипы реальными моделями оружия. Сам CLSID_OBJECT_W_GROZA позже вернулся и есть в 2947, а id патронов Грозы — нет."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_A_PROTECTA",
+   "verdict": "replaced",
+   "group": "2002 weapon prototypes (Groza, Protecta, Rail, Rocket)",
+   "date": "2002-05-14",
+   "sha": "7be77d2925",
+   "author": "Oles",
+   "en": "Placeholder ammo class id from the first 2002 import (std_classes.h, then clsid_game.h). In May 2002 the definition was rewritten in place as AK74 (CLSID_OBJECT_A_AK74), one of a series of edits that swapped the prototype weapons for real models.",
+   "ru": "Заготовочный id класса патронов из первого импорта 2002 года (std_classes.h, затем clsid_game.h). В мае 2002 года определение переписано на месте в AK74 (CLSID_OBJECT_A_AK74) — в серии правок, заменивших прототипы реальными моделями оружия."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_A_RAIL",
+   "verdict": "replaced",
+   "group": "2002 weapon prototypes (Groza, Protecta, Rail, Rocket)",
+   "date": "2002-05-15",
+   "sha": "0989772e8c",
+   "author": "Oles",
+   "en": "Placeholder ammo class id from the first 2002 import (std_classes.h, then clsid_game.h). In May 2002 the definition was rewritten in place as LR300 (CLSID_OBJECT_A_LR300), one of a series of edits that swapped the prototype weapons for real models.",
+   "ru": "Заготовочный id класса патронов из первого импорта 2002 года (std_classes.h, затем clsid_game.h). В мае 2002 года определение переписано на месте в LR300 (CLSID_OBJECT_A_LR300) — в серии правок, заменивших прототипы реальными моделями оружия."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_A_ROCKET",
+   "verdict": "replaced",
+   "group": "2002 weapon prototypes (Groza, Protecta, Rail, Rocket)",
+   "date": "2002-05-17",
+   "sha": "abb32f518e",
+   "author": "Oles",
+   "en": "Placeholder ammo class id from the first 2002 import (std_classes.h, then clsid_game.h). In May 2002 the definition was rewritten in place as HPSA (CLSID_OBJECT_A_HPSA), one of a series of edits that swapped the prototype weapons for real models.",
+   "ru": "Заготовочный id класса патронов из первого импорта 2002 года (std_classes.h, затем clsid_game.h). В мае 2002 года определение переписано на месте в HPSA (CLSID_OBJECT_A_HPSA) — в серии правок, заменивших прототипы реальными моделями оружия."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_W_PROTECTA",
+   "verdict": "replaced",
+   "group": "2002 weapon prototypes (Groza, Protecta, Rail, Rocket)",
+   "date": "2002-05-14",
+   "sha": "7be77d2925",
+   "author": "Oles",
+   "en": "Placeholder weapon class id from the first 2002 import (std_classes.h, then clsid_game.h). In May 2002 the definition was rewritten in place as AK74 (CLSID_OBJECT_W_AK74), one of a series of edits that swapped the prototype weapons for real models.",
+   "ru": "Заготовочный id класса оружия из первого импорта 2002 года (std_classes.h, затем clsid_game.h). В мае 2002 года определение переписано на месте в AK74 (CLSID_OBJECT_W_AK74) — в серии правок, заменивших прототипы реальными моделями оружия."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_W_RAIL",
+   "verdict": "replaced",
+   "group": "2002 weapon prototypes (Groza, Protecta, Rail, Rocket)",
+   "date": "2002-05-15",
+   "sha": "0989772e8c",
+   "author": "Oles",
+   "en": "Placeholder weapon class id from the first 2002 import (std_classes.h, then clsid_game.h). In May 2002 the definition was rewritten in place as LR300 (CLSID_OBJECT_W_LR300), one of a series of edits that swapped the prototype weapons for real models.",
+   "ru": "Заготовочный id класса оружия из первого импорта 2002 года (std_classes.h, затем clsid_game.h). В мае 2002 года определение переписано на месте в LR300 (CLSID_OBJECT_W_LR300) — в серии правок, заменивших прототипы реальными моделями оружия."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_W_ROCKET",
+   "verdict": "replaced",
+   "group": "2002 weapon prototypes (Groza, Protecta, Rail, Rocket)",
+   "date": "2002-05-17",
+   "sha": "abb32f518e",
+   "author": "Oles",
+   "en": "Placeholder weapon class id from the first 2002 import (std_classes.h, then clsid_game.h). In May 2002 the definition was rewritten in place as HPSA (CLSID_OBJECT_W_HPSA), one of a series of edits that swapped the prototype weapons for real models.",
+   "ru": "Заготовочный id класса оружия из первого импорта 2002 года (std_classes.h, затем clsid_game.h). В мае 2002 года определение переписано на месте в HPSA (CLSID_OBJECT_W_HPSA) — в серии правок, заменивших прототипы реальными моделями оружия."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_ZOMBY",
+   "verdict": "replaced",
+   "group": "zombie AI (zomby → zombie)",
+   "date": "2002-07-31",
+   "sha": "cfa1bee9b9",
+   "author": "Dima",
+   "en": "Class id of the first zombie monster (May 2002). On 2002-07-31 it was renamed CLSID_AI_ZOMBIE (at first with the same 'AI_ZOMBY' code) while the zombie code, copied from the soldier, was rewritten; CLSID_AI_ZOMBIE exists at 2947.",
+   "ru": "Id класса первого монстра-зомби (май 2002). 2002-07-31 переименован в CLSID_AI_ZOMBIE (поначалу с тем же кодом 'AI_ZOMBY') при переписывании кода зомби, скопированного с солдата; CLSID_AI_ZOMBIE есть в 2947."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_DACTOR",
+   "verdict": "cut",
+   "group": "early engine objects (demo actor, dummy object)",
+   "date": "2002-08-24",
+   "sha": "6f5c9d4847",
+   "author": "Oles",
+   "en": "Class id of CDemoActor, a demo object that played a recorded animation track (2002). Removed from clsid_game.h on 2002-08-24 together with stripping DemoActor loading and commenting out PlayDemo; no successor id, and DemoActor.cpp at 2947 is not in the project.",
+   "ru": "Id класса CDemoActor — демо-объекта, проигрывавшего записанную анимацию (2002). Удалён из clsid_game.h 2002-08-24 вместе с урезанием загрузки DemoActor и комментированием PlayDemo; преемника нет, DemoActor.cpp в 2947 в проект не входит."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_W_M134_en",
+   "verdict": "cut",
+   "group": "M134 minigun variant and ammo ids",
+   "date": "2002-09-23",
+   "sha": "2e07846fd9",
+   "author": "Oles",
+   "en": "A second M134 minigun class id ('W_M134en') handled alongside W_M134 in the weapon list and soldier AI since April 2002. Dropped from clsid_game.h on 2002-09-23 when server weapon entities were introduced; only CLSID_OBJECT_W_M134 remains at 2947.",
+   "ru": "Второй id класса минигана M134 ('W_M134en'), обрабатывавшийся вместе с W_M134 в списке оружия и ИИ солдата с апреля 2002 года. Убран из clsid_game.h 2002-09-23 при появлении серверных сущностей оружия; в 2947 остался только CLSID_OBJECT_W_M134."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_HEN",
+   "verdict": "cut",
+   "group": "Hen monster",
+   "date": "2002-11-06",
+   "sha": "687ed4388d",
+   "author": "Dima",
+   "en": "Class id of the Hen monster, present from the first April 2002 import. On 2002-11-06 it was deleted from clsid_game.h and CAI_Hen was removed from the object factory and the server entity list; the Hen sources were deleted in 2003.",
+   "ru": "Id класса монстра Hen, есть с первого импорта в апреле 2002 года. 2002-11-06 удалён из clsid_game.h, CAI_Hen убран из фабрики объектов и списка серверных сущностей; исходники Hen удалены в 2003 году."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_ARTIFACT",
+   "verdict": "replaced",
+   "group": "renamed class ids (artifact, dog, bread, searchlight, Niva, idol)",
+   "date": "2003-06-05",
+   "sha": "2be27183d2",
+   "author": "Dima",
+   "en": "Artifact class id added in May 2003. A month later, in a bulk server-object rework, it was respelled CLSID_ARTEFACT ('ARTEFACT'), which exists at 2947 together with the CLSID_AF_* artefact classes.",
+   "ru": "Id класса артефакта, добавлен в мае 2003 года. Через месяц, при массовой переработке серверных объектов, переименован в CLSID_ARTEFACT ('ARTEFACT'), который есть в 2947 вместе с классами артефактов CLSID_AF_*."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_DUMMY",
+   "verdict": "cut",
+   "group": "early engine objects (demo actor, dummy object)",
+   "date": "2003-07-03",
+   "sha": "d2912b8e32",
+   "author": "Dima",
+   "en": "Class id of the dummy object (CDummyObject / CSE_Dummy), a generic object with animation, model, particles and sound, present since May 2002. On 2003-07-03 the id and the CSE_Dummy server entity were deleted; no direct successor.",
+   "ru": "Id класса dummy-объекта (CDummyObject / CSE_Dummy) — универсального объекта с анимацией, моделью, партиклами и звуком, есть с мая 2002 года. 2003-07-03 id и серверная сущность CSE_Dummy удалены; прямого преемника нет."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_DOG",
+   "verdict": "replaced",
+   "group": "renamed class ids (artifact, dog, bread, searchlight, Niva, idol)",
+   "date": "2004-01-29",
+   "sha": "b9067d3059",
+   "author": "Dima",
+   "en": "Generic dog class id, added in November 2002 with the creature-type list. On 2004-01-29 it was removed and its uses were switched to CLSID_AI_DOG_RED; the dog family (DOG_RED, DOG_BLACK, DOG_PSY) exists at 2947.",
+   "ru": "Общий id класса собаки, добавлен в ноябре 2002 года со списком типов существ. 2004-01-29 удалён, его использования переведены на CLSID_AI_DOG_RED; семейство собак (DOG_RED, DOG_BLACK, DOG_PSY) есть в 2947."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_IITEM_BREAD",
+   "verdict": "replaced",
+   "group": "renamed class ids (artifact, dog, bread, searchlight, Niva, idol)",
+   "date": "2004-01-30",
+   "sha": "7a08661764",
+   "author": "Dandy",
+   "en": "Inventory item class id for bread, added in September 2003. On 2004-01-30 it was split into CLSID_IITEM_FOOD and CLSID_IITEM_BOTTLE, both present at 2947.",
+   "ru": "Id класса предмета «хлеб», добавлен в сентябре 2003 года. 2004-01-30 разделён на CLSID_IITEM_FOOD и CLSID_IITEM_BOTTLE, оба есть в 2947."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_SEARCHLIGHT",
+   "verdict": "replaced",
+   "group": "renamed class ids (artifact, dog, bread, searchlight, Niva, idol)",
+   "date": "2004-02-10",
+   "sha": "fd4c6ef5e3",
+   "author": "Alexmx",
+   "en": "Searchlight object class id, added in January 2004. On 2004-02-10 it was renamed CLSID_OBJECT_PROJECTOR (same 'O_SEARCH' code, CSE_ALifeObjectProjector), which exists at 2947.",
+   "ru": "Id класса прожектора (searchlight), добавлен в январе 2004 года. 2004-02-10 переименован в CLSID_OBJECT_PROJECTOR (тот же код 'O_SEARCH', CSE_ALifeObjectProjector), который есть в 2947."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_CAR_NIVA",
+   "verdict": "replaced",
+   "group": "renamed class ids (artifact, dog, bread, searchlight, Niva, idol)",
+   "date": "2004-04-22",
+   "sha": "50ac02b353",
+   "author": "Alexmx",
+   "en": "Class id of the Niva car, added in August 2002. On 2004-04-22 it was renamed to the generic CLSID_CAR with the same 'C_NIVA' code, which exists at 2947 (the scan's e314936825 is an unrelated file import).",
+   "ru": "Id класса машины «Нива», добавлен в августе 2002 года. 2004-04-22 переименован в общий CLSID_CAR с тем же кодом 'C_NIVA', который есть в 2947 (коммит e314936825 из скана к этому не относится)."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_A_M134",
+   "verdict": "cut",
+   "group": "M134 minigun variant and ammo ids",
+   "date": "2004-06-01",
+   "sha": "6f9e3b2a58",
+   "author": "Dima",
+   "en": "Ammo class id for the M134 minigun, present from the first 2002 import. Removed from all copies of clsid_game.h on 2004-06-01 with no replacement; the weapon id CLSID_OBJECT_W_M134 still exists at 2947.",
+   "ru": "Id класса патронов к минигану M134, есть с первого импорта 2002 года. 2004-06-01 удалён из всех копий clsid_game.h без замены; id оружия CLSID_OBJECT_W_M134 в 2947 остался."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_IDOL",
+   "verdict": "replaced",
+   "group": "renamed class ids (artifact, dog, bread, searchlight, Niva, idol)",
+   "date": "2004-11-30",
+   "sha": "6b36c70440",
+   "author": "Dima",
+   "en": "Class id of CAI_Idol ('No AI, just an idol'), an animated human without AI, added in April 2003. On 2004-11-30 the id, CSE_ALifeObjectIdol and its factory entry were removed, and the same commit added a demo_mode flag to the human stalker server object; the AI/Idol sources at 2947 are not in the project.",
+   "ru": "Id класса CAI_Idol ('No AI, just an idol') — анимированного человека без ИИ, добавлен в апреле 2003 года. 2004-11-30 id, CSE_ALifeObjectIdol и запись в фабрике удалены, а тем же коммитом серверному объекту сталкера добавлен флаг demo_mode; исходники AI/Idol в 2947 в проект не входят."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_SPAWN_GROUP",
+   "verdict": "cut",
+   "group": "spawn groups",
+   "date": "2005-11-22",
+   "sha": "985e3153c0",
+   "author": "Dima",
+   "en": "Class id of the spawn group (CSE_SpawnGroup), used by the level spawn builder since June 2003. On 2005-11-22 the id and spawn-group support in level_spawn_constructor were commented out; the commented line was deleted on 2006-02-20 (af3a40f4b1).",
+   "ru": "Id класса группы спавна (CSE_SpawnGroup), использовался построителем спавна уровней с июня 2003 года. 2005-11-22 id и поддержка групп в level_spawn_constructor закомментированы; закомментированная строка удалена 2006-02-20 (af3a40f4b1)."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_DWARF",
+   "verdict": "cut",
+   "group": "unimplemented creature types (dwarf, rat-wolf, human zombie)",
+   "date": "2006-02-20",
+   "sha": "af3a40f4b1",
+   "author": "Dima",
+   "en": "Dwarf creature type id, added in November 2002 to the creature-type list of the AI evaluation functions; no class was ever registered for it. Deleted with other dead ids on 2006-02-20.",
+   "ru": "Id типа существа «карлик» (dwarf), добавлен в ноябре 2002 года в список типов для оценочных функций ИИ; класс для него так и не был зарегистрирован. Удалён вместе с другими мёртвыми id 2006-02-20."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_RAT",
+   "verdict": "cut",
+   "group": "Rat monster",
+   "date": "2006-02-20",
+   "sha": "af3a40f4b1",
+   "author": "Dima",
+   "en": "Class id of the rat monster (CAI_Rat), present from April 2002 and still registered in the object factory in 2006. On 2006-02-20 the id, the factory entry and CSE_ALifeMonsterRat were removed; the AI/Rat sources left at 2947 are not in the project.",
+   "ru": "Id класса монстра-крысы (CAI_Rat), есть с апреля 2002 года и ещё зарегистрирован в фабрике объектов в 2006 году. 2006-02-20 id, запись в фабрике и CSE_ALifeMonsterRat удалены; оставшиеся в 2947 исходники AI/Rat в проект не входят."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_RAT_GROUP",
+   "verdict": "cut",
+   "group": "Rat monster",
+   "date": "2006-02-20",
+   "sha": "af3a40f4b1",
+   "author": "Dima",
+   "en": "Class id of a rat group (group template of CSE_ALifeMonsterRat), added in March 2003. Removed together with the rat on 2006-02-20.",
+   "ru": "Id класса группы крыс (групповой шаблон CSE_ALifeMonsterRat), добавлен в марте 2003 года. Удалён вместе с крысой 2006-02-20."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_RAT_WOLF",
+   "verdict": "cut",
+   "group": "unimplemented creature types (dwarf, rat-wolf, human zombie)",
+   "date": "2006-02-20",
+   "sha": "af3a40f4b1",
+   "author": "Dima",
+   "en": "Rat-wolf creature type id, added in November 2002 to the creature-type list of the AI evaluation functions; it never had its own class. Deleted on 2006-02-20.",
+   "ru": "Id типа существа «крысиный волк» (rat wolf), добавлен в ноябре 2002 года в список типов для оценочных функций ИИ; собственного класса не имел. Удалён 2006-02-20."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_SCIENTIST",
+   "verdict": "replaced",
+   "group": "old human AI classes (soldier, scientist, dark/military stalker)",
+   "date": "2006-02-20",
+   "sha": "af3a40f4b1",
+   "author": "Dima",
+   "en": "Scientist creature type id from the November 2002 creature-type list, used only by the AI evaluation functions. Deleted on 2006-02-20; at 2947 all humans use the single CLSID_AI_STALKER class.",
+   "ru": "Id типа существа «учёный» из списка типов ноября 2002 года, использовался только оценочными функциями ИИ. Удалён 2006-02-20; в 2947 все люди используют единый класс CLSID_AI_STALKER."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_SOLDIER",
+   "verdict": "replaced",
+   "group": "old human AI classes (soldier, scientist, dark/military stalker)",
+   "date": "2006-02-20",
+   "sha": "af3a40f4b1",
+   "author": "Dima",
+   "en": "Class id of the soldier, the first human AI (CAI_Soldier, from April 2002). By 2006 the 'soldier' id was already mapped to CAI_Stalker / CSE_ALifeHumanStalker; on 2006-02-20 it was removed, leaving CLSID_AI_STALKER as the human class.",
+   "ru": "Id класса солдата — первого человеческого ИИ (CAI_Soldier, с апреля 2002 года). К 2006 году id 'soldier' уже отображался на CAI_Stalker / CSE_ALifeHumanStalker; 2006-02-20 удалён, человеческим классом остался CLSID_AI_STALKER."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_STALKER_DARK",
+   "verdict": "replaced",
+   "group": "old human AI classes (soldier, scientist, dark/military stalker)",
+   "date": "2006-02-20",
+   "sha": "af3a40f4b1",
+   "author": "Dima",
+   "en": "Dark stalker creature type id from the November 2002 creature-type list, used only by the AI evaluation functions. Deleted on 2006-02-20; humans at 2947 all use CLSID_AI_STALKER.",
+   "ru": "Id типа существа «тёмный сталкер» из списка типов ноября 2002 года, использовался только оценочными функциями ИИ. Удалён 2006-02-20; люди в 2947 используют CLSID_AI_STALKER."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_STALKER_MILITARY",
+   "verdict": "replaced",
+   "group": "old human AI classes (soldier, scientist, dark/military stalker)",
+   "date": "2006-02-20",
+   "sha": "af3a40f4b1",
+   "author": "Dima",
+   "en": "Military stalker creature type id from the November 2002 creature-type list, used only by the AI evaluation functions. Deleted on 2006-02-20; humans at 2947 all use CLSID_AI_STALKER.",
+   "ru": "Id типа существа «военный сталкер» из списка типов ноября 2002 года, использовался только оценочными функциями ИИ. Удалён 2006-02-20; люди в 2947 используют CLSID_AI_STALKER."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_AI_ZOMBIE_HUMAN",
+   "verdict": "cut",
+   "group": "unimplemented creature types (dwarf, rat-wolf, human zombie)",
+   "date": "2006-02-20",
+   "sha": "af3a40f4b1",
+   "author": "Dima",
+   "en": "Human zombie creature type id, added in November 2002 next to the monster zombie; it never had its own class. Deleted on 2006-02-20; only the monster CLSID_AI_ZOMBIE exists at 2947.",
+   "ru": "Id типа существа «зомби-человек», добавлен в ноябре 2002 года рядом с монстром-зомби; собственного класса не имел. Удалён 2006-02-20; в 2947 есть только монстр CLSID_AI_ZOMBIE."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_A_AK74",
+   "verdict": "replaced",
+   "group": "per-weapon ammo class ids",
+   "date": "2006-06-07",
+   "sha": "20a0168a86",
+   "author": "Andy",
+   "en": "Ammo class id for the AK74, created in 2002. On 2006-06-07 it was commented out when CLSID_OBJECT_A_PM was turned into the generic CLSID_OBJECT_AMMO, which covers ammo at 2947.",
+   "ru": "Id класса патронов к AK74, создан в 2002 году. 2006-06-07 закомментирован, когда CLSID_OBJECT_A_PM превратили в общий CLSID_OBJECT_AMMO, которым в 2947 описываются патроны."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_A_FN2000",
+   "verdict": "replaced",
+   "group": "per-weapon ammo class ids",
+   "date": "2006-06-07",
+   "sha": "20a0168a86",
+   "author": "Andy",
+   "en": "Ammo class id for the FN2000, created in 2002. On 2006-06-07 it was commented out when CLSID_OBJECT_A_PM was turned into the generic CLSID_OBJECT_AMMO, which covers ammo at 2947.",
+   "ru": "Id класса патронов к FN2000, создан в 2002 году. 2006-06-07 закомментирован, когда CLSID_OBJECT_A_PM превратили в общий CLSID_OBJECT_AMMO, которым в 2947 описываются патроны."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_A_FORT",
+   "verdict": "replaced",
+   "group": "per-weapon ammo class ids",
+   "date": "2006-06-07",
+   "sha": "20a0168a86",
+   "author": "Andy",
+   "en": "Ammo class id for the Fort, created in 2002. On 2006-06-07 it was commented out when CLSID_OBJECT_A_PM was turned into the generic CLSID_OBJECT_AMMO, which covers ammo at 2947.",
+   "ru": "Id класса патронов к Fort, создан в 2002 году. 2006-06-07 закомментирован, когда CLSID_OBJECT_A_PM превратили в общий CLSID_OBJECT_AMMO, которым в 2947 описываются патроны."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_A_HPSA",
+   "verdict": "replaced",
+   "group": "per-weapon ammo class ids",
+   "date": "2006-06-07",
+   "sha": "20a0168a86",
+   "author": "Andy",
+   "en": "Ammo class id for the HPSA, created in 2002. On 2006-06-07 it was commented out when CLSID_OBJECT_A_PM was turned into the generic CLSID_OBJECT_AMMO, which covers ammo at 2947.",
+   "ru": "Id класса патронов к HPSA, создан в 2002 году. 2006-06-07 закомментирован, когда CLSID_OBJECT_A_PM превратили в общий CLSID_OBJECT_AMMO, которым в 2947 описываются патроны."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_A_LR300",
+   "verdict": "replaced",
+   "group": "per-weapon ammo class ids",
+   "date": "2006-06-07",
+   "sha": "20a0168a86",
+   "author": "Andy",
+   "en": "Ammo class id for the LR300, created in 2002. On 2006-06-07 it was commented out when CLSID_OBJECT_A_PM was turned into the generic CLSID_OBJECT_AMMO, which covers ammo at 2947.",
+   "ru": "Id класса патронов к LR300, создан в 2002 году. 2006-06-07 закомментирован, когда CLSID_OBJECT_A_PM превратили в общий CLSID_OBJECT_AMMO, которым в 2947 описываются патроны."
+  },
+  {
+   "kind": "class id",
+   "name": "CLSID_OBJECT_A_PM",
+   "verdict": "replaced",
+   "group": "per-weapon ammo class ids",
+   "date": "2006-06-07",
+   "sha": "20a0168a86",
+   "author": "Andy",
+   "en": "Ammo class id for the PM pistol, created in August 2002. On 2006-06-07 it was renamed CLSID_OBJECT_AMMO ('AMMO'), the generic ammo class that exists at 2947, while the other per-weapon ammo ids were commented out.",
+   "ru": "Id класса патронов к пистолету ПМ, создан в августе 2002 года. 2006-06-07 переименован в CLSID_OBJECT_AMMO ('AMMO') — общий класс патронов, который есть в 2947; остальные id патронов под конкретное оружие закомментированы."
+  },
+  {
+   "kind": "level",
+   "name": "l10u_bunker_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2005-11-07",
+   "sha": "1b07a5997a",
+   "author": "Storm",
+   "en": "AI test copy of the radar bunker level (slot level130), listed from October 2005. On 2005-11-07 the slot was renamed l17_radar_underground_ai; the real level l10u_bunker is active as level20 at 2947.",
+   "ru": "ИИ-копия уровня бункера радара (слот level130), в списке с октября 2005 года. 2005-11-07 слот переименован в l17_radar_underground_ai; сам уровень l10u_bunker активен в 2947 как level20."
+  },
+  {
+   "kind": "level",
+   "name": "L08_Deadcity",
+   "verdict": "replaced",
+   "group": "Dead City level",
+   "date": "2005-12-23",
+   "sha": "3dda11e375",
+   "author": "Koan",
+   "en": "The Dead City level as level12, listed from October 2005. On 2005-12-23 level12 was renamed L09_Deadcity (the separate level21 entry for l09_deadcity was dropped); L09_Deadcity was itself switched off in May 2006.",
+   "ru": "Уровень «Мёртвый город» в слоте level12, в списке с октября 2005 года. 2005-12-23 level12 переименован в L09_Deadcity (отдельная запись level21 для l09_deadcity убрана); сам L09_Deadcity отключён в мае 2006 года."
+  },
+  {
+   "kind": "level",
+   "name": "l01_escape_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2005-12-24",
+   "sha": "a0fff976fa",
+   "author": "Storm",
+   "en": "AI test copy of the Escape level (level117), listed from October 2005. Commented out on 2005-12-24; on 2006-11-27 (ed57f02952) the slot became l01_escape_ph_test. L01_Escape itself is active at 2947.",
+   "ru": "ИИ-копия уровня Escape (level117), в списке с октября 2005 года. Закомментирована 2005-12-24; 2006-11-27 (ed57f02952) слот стал l01_escape_ph_test. Сам L01_Escape в 2947 активен."
+  },
+  {
+   "kind": "level",
+   "name": "l08_deadcity_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2005-12-09",
+   "sha": "3a29ac6692",
+   "author": "Haron",
+   "en": "AI test copy of Dead City (level144), added in November 2005. It was commented out on 2005-12-09 in favour of l12_deadcity_ai (level150, added 2005-11-18), and its section was deleted on 2006-02-14 (86f01b2ffd).",
+   "ru": "ИИ-копия Мёртвого города (level144), добавлена в ноябре 2005 года. Закомментирована 2005-12-09 в пользу l12_deadcity_ai (level150, добавлен 2005-11-18), секция удалена 2006-02-14 (86f01b2ffd)."
+  },
+  {
+   "kind": "level",
+   "name": "k01_darkscape_1",
+   "verdict": "replaced",
+   "group": "Darkscape level",
+   "date": "2006-01-11",
+   "sha": "d2f19f21da",
+   "author": "Storm",
+   "en": "A Darkscape variant in slot level136, renamed from k01_darkscape_ai on 2005-12-23. On 2006-01-11 it was renamed k01_darkscape_r, which was switched off on 2006-01-16 and is still commented out at 2947.",
+   "ru": "Вариант Даркскейпа в слоте level136, переименован из k01_darkscape_ai 2005-12-23. 2006-01-11 переименован в k01_darkscape_r, который отключён 2006-01-16 и в 2947 остаётся закомментированным."
+  },
+  {
+   "kind": "level",
+   "name": "l03_agroprom_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2006-01-11",
+   "sha": "864b755fdf",
+   "author": "Storm",
+   "en": "AI test copy of Agroprom (level119), listed from October 2005 and switched on and off several times. Commented out for good on 2006-01-11; it remains commented at 2947, while L03_Agroprom is active.",
+   "ru": "ИИ-копия Агропрома (level119), в списке с октября 2005 года, несколько раз включалась и выключалась. Окончательно закомментирована 2006-01-11; в 2947 остаётся закомментированной, а L03_Agroprom активен."
+  },
+  {
+   "kind": "level",
+   "name": "l10_radar_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2006-01-12",
+   "sha": "48248d23fc",
+   "author": "E1",
+   "en": "AI test copy of the Radar level (level131), listed from October 2005. Commented out on 2006-01-12; the real l10_radar is active as level13 at 2947.",
+   "ru": "ИИ-копия уровня Радар (level131), в списке с октября 2005 года. Закомментирована 2006-01-12; сам l10_radar активен в 2947 как level13."
+  },
+  {
+   "kind": "level",
+   "name": "L04_Darkvalley_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2006-02-14",
+   "sha": "86f01b2ffd",
+   "author": "Haron",
+   "en": "AI test copy of Dark Valley (level123), listed from October 2005. Deleted on 2006-02-14 in a cleanup of unused levels; the AI copy continued as l06_darkvalley_ai (level153), renamed back to l04_darkvalley_ai in 2007 and active at 2947.",
+   "ru": "ИИ-копия Тёмной долины (level123), в списке с октября 2005 года. Удалена 2006-02-14 при чистке неиспользуемых уровней; ИИ-копия продолжилась как l06_darkvalley_ai (level153), в 2007 году снова названа l04_darkvalley_ai и активна в 2947."
+  },
+  {
+   "kind": "level",
+   "name": "l03u_agr_underground_oles",
+   "verdict": "test",
+   "group": "personal test levels",
+   "date": "2006-02-22",
+   "sha": "ad45b1ccdc",
+   "author": "E1",
+   "en": "Personal copy of the Agroprom underground level (level141), added in October 2005. Commented out on 2006-02-22 and still commented at 2947; l03u_agr_underground is active as level04.",
+   "ru": "Личная копия уровня подземелий Агропрома (level141), добавлена в октябре 2005 года. Закомментирована 2006-02-22 и в 2947 остаётся закомментированной; l03u_agr_underground активен как level04."
+  },
+  {
+   "kind": "level",
+   "name": "l08_yantar_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2006-02-10",
+   "sha": "f0be4f3aae",
+   "author": "Koan",
+   "en": "AI test copy of Yantar (level129), listed from October 2005. Commented out on 2006-02-10 and still commented at 2947; l08_yantar is active as level09.",
+   "ru": "ИИ-копия Янтаря (level129), в списке с октября 2005 года. Закомментирована 2006-02-10 и в 2947 остаётся закомментированной; l08_yantar активен как level09."
+  },
+  {
+   "kind": "level",
+   "name": "pryp_test_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2006-02-22",
+   "sha": "2df4b3bbb0",
+   "author": "Haron",
+   "en": "Pripyat AI test level (level137), listed from October 2005. On 2006-02-22 the slot was renamed l18_pripyat_ai, which is active at 2947.",
+   "ru": "Тестовый ИИ-уровень Припяти (level137), в списке с октября 2005 года. 2006-02-22 слот переименован в l18_pripyat_ai, который активен в 2947."
+  },
+  {
+   "kind": "level",
+   "name": "pryp_test_ai2",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2006-02-14",
+   "sha": "86f01b2ffd",
+   "author": "Haron",
+   "en": "Second Pripyat AI test level (level138), listed from October 2005. Deleted on 2006-02-14 in a cleanup of unused levels.",
+   "ru": "Второй тестовый ИИ-уровень Припяти (level138), в списке с октября 2005 года. Удалён 2006-02-14 при чистке неиспользуемых уровней."
+  },
+  {
+   "kind": "level",
+   "name": "k01_darkscape_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2006-03-23",
+   "sha": "06e9e47ed5",
+   "author": "Storm",
+   "en": "AI test copy of Darkscape, first in level136 (renamed k01_darkscape_1 in December 2005), then re-added as level156. Commented out on 2006-03-23; on 2006-05-23 (37f62fe70d) the slot was renamed doc_test.",
+   "ru": "ИИ-копия Даркскейпа: сначала в level136 (в декабре 2005 года переименована в k01_darkscape_1), затем заново добавлена как level156. Закомментирована 2006-03-23; 2006-05-23 (37f62fe70d) слот переименован в doc_test."
+  },
+  {
+   "kind": "level",
+   "name": "L05_Rostok",
+   "verdict": "replaced",
+   "group": "Rostok level",
+   "date": "2006-05-26",
+   "sha": "f8ebd7de59",
+   "author": "Mustdie",
+   "en": "An older Rostok level (level126) listed alongside L06_rostok since October 2005. Commented out on 2006-05-26; Rostok at 2947 is L06_rostok (level08), and game_graphs.ltx lists the Rostok location.",
+   "ru": "Более старый уровень Росток (level126), в списке параллельно с L06_rostok с октября 2005 года. Закомментирован 2006-05-26; Росток в 2947 — это L06_rostok (level08), локация «Росток» есть в game_graphs.ltx."
+  },
+  {
+   "kind": "level",
+   "name": "L09_Deadcity",
+   "verdict": "cut",
+   "group": "Dead City level",
+   "date": "2006-05-15",
+   "sha": "db45886fe9",
+   "author": "Koan",
+   "en": "The Dead City level (level12), named L09_Deadcity from 2005-12-23. Commented out on 2006-05-15 together with Darkscape and still commented at 2947; no other level takes its place, though game_graphs.ltx keeps a Dead City location name and Dead City scripts, dialogs and tasks remain in xrStalker.",
+   "ru": "Уровень «Мёртвый город» (level12), с 2005-12-23 называется L09_Deadcity. Закомментирован 2006-05-15 вместе с Даркскейпом и в 2947 остаётся закомментированным; другой уровень его не заменяет, но в game_graphs.ltx осталось название локации «Мертвый город», а в xrStalker — скрипты, диалоги и задания Мёртвого города."
+  },
+  {
+   "kind": "level",
+   "name": "k01_darkscape",
+   "verdict": "cut",
+   "group": "Darkscape level",
+   "date": "2006-05-15",
+   "sha": "db45886fe9",
+   "author": "Koan",
+   "en": "The Darkscape level (level18 from November 2005). Commented out on 2006-05-15 together with Dead City; briefly re-enabled and switched off again on 2007-01-11 (d724c89686, c3b9b9b2c4). At 2947 it is commented out; game_graphs.ltx and dream.ltx still mention Darkscape.",
+   "ru": "Уровень Даркскейп (level18 с ноября 2005 года). Закомментирован 2006-05-15 вместе с Мёртвым городом; 2007-01-11 ненадолго включён и снова выключен (d724c89686, c3b9b9b2c4). В 2947 закомментирован; упоминания Даркскейпа остались в game_graphs.ltx и dream.ltx."
+  },
+  {
+   "kind": "level",
+   "name": "l05_rostok_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2006-05-26",
+   "sha": "f8ebd7de59",
+   "author": "Mustdie",
+   "en": "AI test copy of the old Rostok level (level125), listed from October 2005. Commented out on 2006-05-26 and still commented at 2947.",
+   "ru": "ИИ-копия старого уровня Росток (level125), в списке с октября 2005 года. Закомментирована 2006-05-26 и в 2947 остаётся закомментированной."
+  },
+  {
+   "kind": "level",
+   "name": "l12_deadcity_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2006-05-26",
+   "sha": "3da75cb6a0",
+   "author": "Koan",
+   "en": "AI test copy of Dead City (level150), added 2005-11-18 as the successor of l08_deadcity_ai. Commented out on 2006-05-26 (after being switched off and on the same day) and still commented at 2947.",
+   "ru": "ИИ-копия Мёртвого города (level150), добавлена 2005-11-18 вместо l08_deadcity_ai. Закомментирована 2006-05-26 (после выключения и включения в тот же день) и в 2947 остаётся закомментированной."
+  },
+  {
+   "kind": "level",
+   "name": "level_201",
+   "verdict": "test",
+   "group": "E3 demo level copies",
+   "date": "2006-05-16",
+   "sha": "8ca1d907df",
+   "author": "Koan",
+   "en": "E3 demo copy of Agroprom (L03_Agroprom_e3), registered as level_201 on 2006-04-25 (renamed from e3_level_201). Removed from game_levels.ltx on 2006-05-16; L03_Agroprom is active at 2947.",
+   "ru": "E3-демокопия Агропрома (L03_Agroprom_e3), зарегистрирована как level_201 2006-04-25 (переименована из e3_level_201). Удалена из game_levels.ltx 2006-05-16; L03_Agroprom в 2947 активен."
+  },
+  {
+   "kind": "level",
+   "name": "level_202",
+   "verdict": "test",
+   "group": "E3 demo level copies",
+   "date": "2006-05-16",
+   "sha": "8ca1d907df",
+   "author": "Koan",
+   "en": "E3 demo copy of the Agroprom underground (l03u_agr_underground_e3), registered as level_202 on 2006-04-25. Removed on 2006-05-16; l03u_agr_underground is active at 2947.",
+   "ru": "E3-демокопия подземелий Агропрома (l03u_agr_underground_e3), зарегистрирована как level_202 2006-04-25. Удалена 2006-05-16; l03u_agr_underground в 2947 активен."
+  },
+  {
+   "kind": "level",
+   "name": "l04u_LabX18_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2006-12-26",
+   "sha": "e606d29db7",
+   "author": "Stohe",
+   "en": "AI test copy of lab X-18 (level121), listed from October 2005. Commented out on 2006-12-26 and still commented at 2947; l04u_LabX18 is active as level06.",
+   "ru": "ИИ-копия лаборатории X-18 (level121), в списке с октября 2005 года. Закомментирована 2006-12-26 и в 2947 остаётся закомментированной; l04u_LabX18 активен как level06."
+  },
+  {
+   "kind": "level",
+   "name": "l05_bar_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2006-12-15",
+   "sha": "02f009d885",
+   "author": "Stohe",
+   "en": "AI test copy of the Bar level (level127), listed from October 2005. Commented out on 2006-12-15 and still commented at 2947; L05_Bar is active as level07.",
+   "ru": "ИИ-копия уровня Бар (level127), в списке с октября 2005 года. Закомментирована 2006-12-15 и в 2947 остаётся закомментированной; L05_Bar активен как level07."
+  },
+  {
+   "kind": "level",
+   "name": "l06_darkvalley_ai",
+   "verdict": "replaced",
+   "group": "AI test copies of levels",
+   "date": "2007-01-11",
+   "sha": "50898fefc8",
+   "author": "Storm",
+   "en": "AI test copy of Dark Valley (level153), added 2005-12-20. On 2007-01-11 it was renamed l04_darkvalley_ai, which is active at 2947.",
+   "ru": "ИИ-копия Тёмной долины (level153), добавлена 2005-12-20. 2007-01-11 переименована в l04_darkvalley_ai, который активен в 2947."
+  },
+  {
+   "kind": "level",
+   "name": "l12u_control_monolith_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2007-01-10",
+   "sha": "c6390f180f",
+   "author": "Storm",
+   "en": "AI test copy of the Monolith control level (level134), added in October 2005. Commented out on 2007-01-10 and still commented at 2947; l12u_control_monolith is active as level17.",
+   "ru": "ИИ-копия уровня управления Монолитом (level134), добавлена в октябре 2005 года. Закомментирована 2007-01-10 и в 2947 остаётся закомментированной; l12u_control_monolith активен как level17."
+  },
+  {
+   "kind": "level",
+   "name": "l12u_sarcofag_ai",
+   "verdict": "test",
+   "group": "AI test copies of levels",
+   "date": "2007-01-10",
+   "sha": "a96d0ca1d2",
+   "author": "Storm",
+   "en": "AI test copy of the Sarcophagus level (level133), listed from October 2005. Commented out on 2007-01-10 and still commented at 2947; L12U_Sarcofag is active as level16.",
+   "ru": "ИИ-копия уровня Саркофаг (level133), в списке с октября 2005 года. Закомментирована 2007-01-10 и в 2947 остаётся закомментированной; L12U_Sarcofag активен как level16."
+  },
+  {
+   "kind": "level",
+   "name": "l23_final_battle",
+   "verdict": "cut",
+   "group": "final battle level",
+   "date": "2007-01-11",
+   "sha": "039bd62dbf",
+   "author": "Storm",
+   "en": "Level l23_final_battle, registered as level21 on 2006-02-20. Commented out on 2007-01-11 and still commented at 2947 with no successor; only a [l23_final_battle] section in dream.ltx remains.",
+   "ru": "Уровень l23_final_battle, зарегистрирован как level21 2006-02-20. Закомментирован 2007-01-11 и в 2947 остаётся закомментированным, преемника нет; осталась лишь секция [l23_final_battle] в dream.ltx."
+  },
+  {
+   "kind": "multiplayer map",
+   "name": "testers_mp_darkvale",
+   "verdict": "replaced",
+   "group": "multiplayer maps",
+   "date": "2007-02-01",
+   "sha": "ea01a1c790",
+   "author": "Yuriy",
+   "en": "Dark Valley multiplayer map, in game_maps_mp.ltx from October 2005. Commented out on 2006-03-17 (1617cfff76), re-enabled on 2007-02-01 and renamed testers_mp_darkvalley the same day; that map is active at 2947.",
+   "ru": "Мультиплеерная карта Тёмной долины, в game_maps_mp.ltx с октября 2005 года. Закомментирована 2006-03-17 (1617cfff76), 2007-02-01 снова включена и в тот же день переименована в testers_mp_darkvalley; эта карта в 2947 активна."
+  },
+  {
+   "kind": "multiplayer map",
+   "name": "testers_mp_prypiat",
+   "verdict": "cut",
+   "group": "multiplayer maps",
+   "date": "2006-03-17",
+   "sha": "1617cfff76",
+   "author": "Mad Max",
+   "en": "Pripyat multiplayer map, in game_maps_mp.ltx from October 2005. Commented out on 2006-03-17 and still commented at 2947.",
+   "ru": "Мультиплеерная карта Припяти, в game_maps_mp.ltx с октября 2005 года. Закомментирована 2006-03-17 и в 2947 остаётся закомментированной."
+  },
+  {
+   "kind": "multiplayer map",
+   "name": "testers_mp_bath",
+   "verdict": "cut",
+   "group": "multiplayer maps",
+   "date": "2006-12-26",
+   "sha": "9b1e6b160b",
+   "author": "Mad Max",
+   "en": "Bath multiplayer map, in game_maps_mp.ltx from October 2005. Commented out on 2006-12-26 when the multiplayer map lists were reorganised, and still commented at 2947 (also in mp/map_list.ltx).",
+   "ru": "Мультиплеерная карта «Баня» (bath), в game_maps_mp.ltx с октября 2005 года. Закомментирована 2006-12-26 при реорганизации списков мультиплеерных карт и в 2947 остаётся закомментированной (и в mp/map_list.ltx)."
+  },
+  {
+   "kind": "multiplayer map",
+   "name": "testers_mp_garbage",
+   "verdict": "cut",
+   "group": "multiplayer maps",
+   "date": "2006-12-26",
+   "sha": "9b1e6b160b",
+   "author": "Mad Max",
+   "en": "Garbage multiplayer map, in game_maps_mp.ltx from October 2005. Commented out on 2006-12-26 when the multiplayer map lists were reorganised, and still commented at 2947 (also in mp/map_list.ltx).",
+   "ru": "Мультиплеерная карта Свалки (garbage), в game_maps_mp.ltx с октября 2005 года. Закомментирована 2006-12-26 при реорганизации списков мультиплеерных карт и в 2947 остаётся закомментированной (и в mp/map_list.ltx)."
+  },
+  {
+   "kind": "multiplayer map",
+   "name": "testers_mp_military_2",
+   "verdict": "cut",
+   "group": "multiplayer maps",
+   "date": "2006-12-26",
+   "sha": "9b1e6b160b",
+   "author": "Mad Max",
+   "en": "Second Military multiplayer map, in game_maps_mp.ltx from October 2005. Commented out on 2006-12-26 when the multiplayer map lists were reorganised, and still commented at 2947 (also in mp/map_list.ltx).",
+   "ru": "Вторая мультиплеерная карта Military (military_2), в game_maps_mp.ltx с октября 2005 года. Закомментирована 2006-12-26 при реорганизации списков мультиплеерных карт и в 2947 остаётся закомментированной (и в mp/map_list.ltx)."
+  }
+ ],
+ "messages": [
+  {
+   "group": "WeaponEMSRifle and WeaponRail weapon classes",
+   "area": "weapons",
+   "date": "2002-01-25",
+   "shas": [
+    "67fbe42",
+    "a8cdebb"
+   ],
+   "authors": [
+    "Alexmx"
+   ],
+   "still_off_at_2947": null,
+   "en": "Alexmx removed the WeaponEMSRifle class and disabled WeaponRail in the object factory in January 2002, early in development.",
+   "ru": "Alexmx убрал класс WeaponEMSRifle и отключил WeaponRail в фабрике объектов в январе 2002 года, на раннем этапе разработки."
+  },
+  {
+   "group": "Early start weapons M134, Groza, LR300 and old Groza tracer",
+   "area": "weapons",
+   "date": "2002-01-29",
+   "shas": [
+    "664ffdd",
+    "93dbf81",
+    "cf82c46",
+    "2ecbb8e"
+   ],
+   "authors": [
+    "Oles"
+   ],
+   "still_off_at_2947": null,
+   "en": "Oles disabled the old Groza line tracer and in May 2002 commented out M134, Groza and LR300 as actor start weapons; the M134 idle cycle was later commented out too.",
+   "ru": "Oles отключил старый линейный трассер Groza, а в мае 2002 закомментировал M134, Groza и LR300 как стартовое оружие актёра; позже закомментирован и холостой цикл M134."
+  },
+  {
+   "group": "M134 enemy class and early soldier states",
+   "area": "monsters",
+   "date": "2002-08-15",
+   "shas": [
+    "dc252ab",
+    "2e07846",
+    "93fba67",
+    "aaa3959"
+   ],
+   "authors": [
+    "Dima",
+    "Oles"
+   ],
+   "still_off_at_2947": null,
+   "en": "The soldier test state was removed in August 2002, and in September 2002 the M134_en class was dropped from server entities and from all Soldier fight branches.",
+   "ru": "Тестовое состояние солдата удалено в августе 2002, а в сентябре 2002 класс M134_en убран из серверных сущностей и из всех веток боя Soldier."
+  },
+  {
+   "group": "WeaponHPSA and old WeaponBinocular code",
+   "area": "weapons",
+   "date": "2002-05-31",
+   "shas": [
+    "19861a3",
+    "0b1dcb0",
+    "d7cb0b5"
+   ],
+   "authors": [
+    "Alexmx"
+   ],
+   "still_off_at_2947": false,
+   "en": "WeaponHPSA was dropped in the May 2002 magazine-weapon rework and the old WeaponBinocular sources were removed in August 2002; WeaponHPSA.cpp is in the repository at 2947, so it was later restored.",
+   "ru": "WeaponHPSA убран при переработке магазинного оружия в мае 2002, старые исходники WeaponBinocular удалены в августе 2002; WeaponHPSA.cpp в репозитории на 2947 есть, значит позже возвращён."
+  },
+  {
+   "group": "Old weapon DLL projects",
+   "area": "weapons",
+   "date": "2003-02-25",
+   "shas": [
+    "77d2d3a"
+   ],
+   "authors": [
+    "Alexmx"
+   ],
+   "still_off_at_2947": null,
+   "en": "Alexmx removed the old weapon DLL projects (84 files) from xr_3da.",
+   "ru": "Alexmx удалил старые проекты оружейных DLL (84 файла) из xr_3da."
+  },
+  {
+   "group": "Crow AI selector and crows in multiplayer",
+   "area": "monsters",
+   "date": "2002-05-14",
+   "shas": [
+    "afcc6b4",
+    "a0ff03a",
+    "8292c7d",
+    "ffa4278"
+   ],
+   "authors": [
+    "Dima",
+    "Oles",
+    "Andy"
+   ],
+   "still_off_at_2947": null,
+   "en": "The crow selector files were removed in 2002, crow AI locations were disabled in 2004, and in 2006 the crow-objects flag was disabled in multiplayer and crows disabled during net_Stop.",
+   "ru": "Файлы селектора ворон удалены в 2002, AI-локации ворон отключены в 2004, а в 2006 флаг ворон в мультиплеере отключён и вороны выключаются при net_Stop."
+  },
+  {
+   "group": "Rat, human zombie, soldier and dwarf monster classes",
+   "area": "monsters",
+   "date": "2006-02-20",
+   "shas": [
+    "af3a40f",
+    "a3929f4",
+    "8058e47",
+    "e0cc690",
+    "e8aff37",
+    "576117d",
+    "b63b233"
+   ],
+   "authors": [
+    "Dima",
+    "Stohe",
+    "Chugai"
+   ],
+   "still_off_at_2947": true,
+   "en": "Dima removed the rat, zombie-human, soldier and dwarf server classes and dropped the Rat AI files from the xrGame project; Stohe and Chugai then removed clsid.rat, rat_group and soldier from the Lua type checks.",
+   "ru": "Dima удалил серверные классы крыс, зомби-людей, солдат и гномов и вывел файлы Rat AI из проекта xrGame; Stohe и Chugai затем убрали clsid.rat, rat_group и soldier из проверок типов в Lua."
+  },
+  {
+   "group": "Burer, controller and giant monster configs",
+   "area": "monsters",
+   "date": "2004-04-07",
+   "shas": [
+    "0999a28",
+    "ca99022",
+    "cb9a35a"
+   ],
+   "authors": [
+    "Jim"
+   ],
+   "still_off_at_2947": false,
+   "en": "Jim removed the M_burer, M_controller and M_giant configs from the old config set and commented out the boar, controller and giant visuals, leaving only boar enabled; the full configs exist in xrStalker/Config/creatures at 2947.",
+   "ru": "Jim удалил конфиги M_burer, M_controller и M_giant из старого набора и закомментировал визуалы boar, controller и giant, оставив включённым только boar; полные конфиги в xrStalker/Config/creatures на 2947 есть."
+  },
+  {
+   "group": "Monster squad attack and idle AI",
+   "area": "monsters",
+   "date": "2004-05-10",
+   "shas": [
+    "57fb3d8",
+    "3ecf8dc",
+    "025b5cc"
+   ],
+   "authors": [
+    "Jim",
+    "Oles"
+   ],
+   "still_off_at_2947": null,
+   "en": "The monster squad attack algorithm was dropped and squad ProcessAttack and ProcessIdle were commented out (2004); squad attack and idle processing were disabled again in March 2005.",
+   "ru": "Алгоритм групповой атаки монстров убран, ProcessAttack и ProcessIdle отряда закомментированы (2004); в марте 2005 групповая атака и простой снова отключены."
+  },
+  {
+   "group": "Flesh monster behaviour (FSM)",
+   "area": "monsters",
+   "date": "2003-09-05",
+   "shas": [
+    "14624b7"
+   ],
+   "authors": [
+    "Jim"
+   ],
+   "still_off_at_2947": null,
+   "en": "The flesh FSM was commented out so that flesh only captured corpses or rested.",
+   "ru": "FSM монстра flesh закомментирован, так что flesh только захватывал трупы или отдыхал."
+  },
+  {
+   "group": "Monster critical wounds",
+   "area": "monsters",
+   "date": "2006-11-20",
+   "shas": [
+    "a9ed939",
+    "3a455b4",
+    "7de7bde"
+   ],
+   "authors": [
+    "Jim",
+    "Koan"
+   ],
+   "still_off_at_2947": null,
+   "en": "Critical wounds were disabled for dog, bloodsucker and boar, and the bloodsucker critical wound threshold was disabled in January 2007.",
+   "ru": "Критические ранения отключены для dog, bloodsucker и boar, а порог критического ранения bloodsucker отключён в январе 2007."
+  },
+  {
+   "group": "Bloodsucker invisibility keys and effector",
+   "area": "monsters",
+   "date": "2004-09-02",
+   "shas": [
+    "be77380",
+    "1b0f481",
+    "2142e1a"
+   ],
+   "authors": [
+    "Jim",
+    "Lestat",
+    "Andy"
+   ],
+   "still_off_at_2947": null,
+   "en": "Legacy invisibility keys were removed from the bloodsucker config in September 2004, its effector noise was disabled the same month, and the bloodsucker effector was disabled again in September 2005.",
+   "ru": "Устаревшие ключи невидимости убраны из конфига bloodsucker в сентябре 2004, шум его эффектора отключён в том же месяце, а эффектор bloodsucker снова отключён в сентябре 2005."
+  },
+  {
+   "group": "Monster jumps, steal and drag animations",
+   "area": "monsters",
+   "date": "2004-04-29",
+   "shas": [
+    "49c86f3",
+    "56be8c1",
+    "d68487f",
+    "cc1ae27",
+    "4af6d2d",
+    "6eb36af",
+    "b71f1be",
+    "ec2c54e"
+   ],
+   "authors": [
+    "Lestat",
+    "Jim"
+   ],
+   "still_off_at_2947": null,
+   "en": "Jump parameters were removed from monster configs (boar, flesh, burer, zombie, giant) and the chimera and bloodsucker steal, drag and damaged-walk step entries were disabled.",
+   "ru": "Параметры прыжков удалены из конфигов монстров (boar, flesh, burer, zombie, giant), а шаги steal, drag и damaged-walk у химеры и кровососа отключены."
+  },
+  {
+   "group": "Psy dog phantoms and psy antenna phantoms",
+   "area": "monsters",
+   "date": "2005-08-31",
+   "shas": [
+    "64e13b1",
+    "eca414e",
+    "df26087",
+    "e364ed7"
+   ],
+   "authors": [
+    "Chugai",
+    "Koan"
+   ],
+   "still_off_at_2947": true,
+   "en": "Chugai disabled phantoms in level_psy_antenna several times in 2005 and Koan cut the psy dog phantoms and disabled their jump in 2006; phantom_max is 0 in the 2947 script.",
+   "ru": "Chugai несколько раз отключал фантомов в level_psy_antenna в 2005, а Koan в 2006 урезал фантомов psy dog и отключил их прыжок; в скрипте на 2947 phantom_max равен 0."
+  },
+  {
+   "group": "Zombied stalker features",
+   "area": "monsters",
+   "date": "2005-02-23",
+   "shas": [
+    "0173a29",
+    "452059e",
+    "adc666a",
+    "30485be",
+    "a624515",
+    "49e9581",
+    "8236bd6",
+    "9648a95"
+   ],
+   "authors": [
+    "Mustdie",
+    "Chugai",
+    "Stohe",
+    "Koan"
+   ],
+   "still_off_at_2947": null,
+   "en": "The Svoboda zombie stalker was removed from the zombied list, limping disabled and damage sections removed (2005); in 2006 wounded states, the anomaly evaluator, the community check and movement factors of zombied stalkers were disabled and torches dropped from zombied ambush supplies.",
+   "ru": "Зомбированный сталкер Svoboda убран из списка zombied, хромота отключена, секции урона удалены (2005); в 2006 отключены раненые состояния, анализ аномалий, проверка группировки и коэффициенты движения зомбированных, а из снаряжения засады убраны фонари."
+  },
+  {
+   "group": "Yantar scientists",
+   "area": "story/quests",
+   "date": "2004-07-27",
+   "shas": [
+    "3ac747b",
+    "cf57aa5",
+    "40767bf",
+    "548ed10"
+   ],
+   "authors": [
+    "Stohe",
+    "Fangahra",
+    "Dimitry"
+   ],
+   "still_off_at_2947": null,
+   "en": "Scientist module lines were dropped in 2004, the scientists mobile groups were removed from known objects, meeting was disabled for Yantar scientists and the USP and ammo were removed from the Yantar scientist.",
+   "ru": "Строки модуля учёных убраны в 2004, мобильные группы учёных удалены из известных объектов, встреча с учёными Янтаря отключена, а USP и патроны у янтарного учёного удалены."
+  },
+  {
+   "group": "Bobik dog, BTR dogs and Escape dog jobs",
+   "area": "monsters",
+   "date": "2004-08-04",
+   "shas": [
+    "0ce9b4a",
+    "ee139af",
+    "15b5ae6",
+    "6a9661e",
+    "9fa76bf",
+    "204de71"
+   ],
+   "authors": [
+    "Stohe",
+    "Jon",
+    "E1",
+    "Krondor"
+   ],
+   "still_off_at_2947": null,
+   "en": "The bobik dog and the BTR dogs were disabled in the Escape level scripts (2004), the Agroprom rush and dog nest gulag jobs were removed in 2005, and the Escape zombie out-restrictor was dropped in 2006.",
+   "ru": "Собака bobik и собаки у БТР отключены в скриптах Escape (2004), работы Agroprom rush и dog nest удалены в 2005, а out-ограничитель зомби Escape убран в 2006."
+  },
+  {
+   "group": "Old monster Lua AI script set",
+   "area": "AI/A-Life",
+   "date": "2005-01-24",
+   "shas": [
+    "0a952cc",
+    "333b4a9",
+    "7e3088e",
+    "c097d9b",
+    "d180071",
+    "da45588",
+    "a079727"
+   ],
+   "authors": [
+    "Zmey"
+   ],
+   "still_off_at_2947": true,
+   "en": "Zmey removed the old monster Lua scripts (m_*, State*, MonsterAi, monster binders, monsters.script, monster_gameplay.script, monster.script) in January and February 2005.",
+   "ru": "Zmey удалил старые Lua-скрипты монстров (m_*, State*, MonsterAi, биндеры монстров, monsters.script, monster_gameplay.script, monster.script) в январе и феврале 2005."
+  },
+  {
+   "group": "Old level, trader, scientist and bandit scripts",
+   "area": "story/quests",
+   "date": "2004-06-21",
+   "shas": [
+    "d4d2f54",
+    "9b0cd25",
+    "1b96c20",
+    "3987ce3",
+    "077794f",
+    "102f348",
+    "e77323e",
+    "ed8893b"
+   ],
+   "authors": [
+    "Zmey",
+    "Stohe",
+    "Sidorovych"
+   ],
+   "still_off_at_2947": true,
+   "en": "Trader, scientist, bandits, helicopter, rostok, storage and l_* level scripts were deleted in 2004-2005; the 2947 Scripts directory has no bandits, trader, scientist or storage script.",
+   "ru": "Скрипты торговца, учёных, бандитов, вертолёта, rostok, storage и уровневые l_* удалены в 2004-2005; в каталоге Scripts на 2947 нет скриптов bandits, trader, scientist и storage."
+  },
+  {
+   "group": "Helicopter rockets and combat",
+   "area": "vehicles",
+   "date": "2004-05-05",
+   "shas": [
+    "f743377",
+    "a6540ed",
+    "29c4e1d",
+    "11d80d5",
+    "6e52370",
+    "5584a62",
+    "ebc0986",
+    "31762a6"
+   ],
+   "authors": [
+    "Andy",
+    "Chugai"
+   ],
+   "still_off_at_2947": false,
+   "en": "Andy removed the helicopter_missile section and disabled helicopter rockets in May 2004; Chugai disabled rockets and heli combat in scripts in 2004-2005. helicopter.ltx at 2947 has use_rocket = true, so rockets came back.",
+   "ru": "Andy удалил секцию helicopter_missile и отключил ракеты вертолёта в мае 2004; Chugai отключал ракеты и бой вертолёта в скриптах в 2004-2005. В helicopter.ltx на 2947 стоит use_rocket = true, то есть ракеты вернули."
+  },
+  {
+   "group": "Helicopter scripted scenes and map spots",
+   "area": "vehicles",
+   "date": "2004-09-04",
+   "shas": [
+    "e5471ce",
+    "534065b",
+    "9e2c41d",
+    "5d93561",
+    "d6b2290",
+    "12c3d9f",
+    "4809828",
+    "50d23d8",
+    "9b4ab6d",
+    "0488c98",
+    "8d420e9",
+    "aff603f",
+    "535fae6"
+   ],
+   "authors": [
+    "Chugai",
+    "Sidorovych",
+    "Stohe",
+    "Fangahra",
+    "Krondor",
+    "Andy"
+   ],
+   "still_off_at_2947": null,
+   "en": "The helicopter was disabled in the factory combat and the heli_stop, helicopter and heli_agroprom scripts disabled (2004); the dead helicopter was dropped from db.heli, heli scene and trigger lines were removed from Bar, Agroprom and Rostok scripts, and the hellcar map location was removed in 2005-2006.",
+   "ru": "Вертолёт отключён в бою на фабрике, скрипты heli_stop, helicopter и heli_agroprom отключены (2004); мёртвый вертолёт убран из db.heli, строки вертолётной сцены и триггеров удалены из скриптов Бара, Агропрома и Ростока, а метка hellcar снята в 2005-2006."
+  },
+  {
+   "group": "Helicopter project entries and aiming",
+   "area": "vehicles",
+   "date": "2005-12-16",
+   "shas": [
+    "6deacee",
+    "ee934de",
+    "18fb2ff",
+    "9d415d0",
+    "29283fc"
+   ],
+   "authors": [
+    "Andy",
+    "Fangahra",
+    "Stohe"
+   ],
+   "still_off_at_2947": null,
+   "en": "Helicopter and demo actor entries were removed from the project, inventory keys dropped from helicopter.ltx, and use_aim_bullet and the alt_korridor key were removed or disabled.",
+   "ru": "Записи вертолёта и demo actor убраны из проекта, ключи инвентаря удалены из helicopter.ltx, а use_aim_bullet и ключ alt_korridor удалены или отключены."
+  },
+  {
+   "group": "Car explosion particles and sound",
+   "area": "vehicles",
+   "date": "2004-12-24",
+   "shas": [
+    "dc22400",
+    "1d4bab1"
+   ],
+   "authors": [
+    "Slipch"
+   ],
+   "still_off_at_2947": true,
+   "en": "Slipch removed the car explosion particles and sound functions and in March 2005 disabled the car object before the explosion; the main CarExplode call in Car.cpp is commented out at 2947.",
+   "ru": "Slipch удалил функции частиц и звука взрыва машины, а в марте 2005 отключал объект машины перед взрывом; в Car.cpp на 2947 основной вызов CarExplode закомментирован."
+  },
+  {
+   "group": "Car body search, car weapon aim and car panel items",
+   "area": "vehicles",
+   "date": "2004-11-02",
+   "shas": [
+    "ca242ec",
+    "135a5e9",
+    "8caca55",
+    "cbca552",
+    "cdacd99"
+   ],
+   "authors": [
+    "Dandy",
+    "Andy"
+   ],
+   "still_off_at_2947": true,
+   "en": "The speedometer label was removed from the car panel and camera keys dropped from the vehicle explode effector (2004); car auto-fire and weapon aiming on hit were disabled (2005) and searching a car body with Shift+use was removed (January 2006; StartCarBody on LSHIFT is not in the car branch at 2947).",
+   "ru": "Метка спидометра убрана с панели машины, а ключи камеры удалены из эффектора взрыва техники (2004); автоогонь машины и наведение оружия при попадании отключены (2005), а обыск кузова машины по Shift+use убран (январь 2006)."
+  },
+  {
+   "group": "Niva car visual and engine config",
+   "area": "vehicles",
+   "date": "2003-07-07",
+   "shas": [
+    "f6d8b40",
+    "45e7516",
+    "8eb01b2",
+    "dd8facf"
+   ],
+   "authors": [
+    "Slipch"
+   ],
+   "still_off_at_2947": null,
+   "en": "The Niva car section lost its visual (2003), car physics parameters were removed from System.ltx, and niva_engine.ltx was removed from the root in 2005 (a copy exists under models/vehicles at 2947).",
+   "ru": "У секции машины Niva убран визуал (2003), параметры физики машины удалены из System.ltx, а niva_engine.ltx убран из корня в 2005 (копия в models/vehicles на 2947 есть)."
+  },
+  {
+   "group": "Sleep and satiety (hunger) of the actor",
+   "area": "gameplay",
+   "date": "2006-04-17",
+   "shas": [
+    "6ce9104",
+    "d8f99da",
+    "99883ad",
+    "9c16370",
+    "8b4930e"
+   ],
+   "authors": [
+    "Andy",
+    "Stohe",
+    "Vortex",
+    "Fangahra"
+   ],
+   "still_off_at_2947": true,
+   "en": "Andy disabled UpdateSleep and the sleep and satiety code in the actor condition in April 2006; sleep messages and sleep_* keys were removed from strings and actor.ltx, the sleep button was disabled in the MP UI, and UI disabling in the Yantar sleep restrictor was dropped. At 2947 the IsSleeping check in ActorCondition.cpp is replaced by true.",
+   "ru": "Andy отключил UpdateSleep и код сна и сытости в состоянии актёра в апреле 2006; строки сна и ключи sleep_* удалены из текстов и actor.ltx, кнопка сна отключена в UI мультиплеера, а отключение UI в зоне сна на Янтаре убрано. На 2947 проверка IsSleeping в ActorCondition.cpp заменена на true."
+  },
+  {
+   "group": "Fog of war on the map",
+   "area": "UI",
+   "date": "2005-02-14",
+   "shas": [
+    "53b695e",
+    "0aa625e"
+   ],
+   "authors": [
+    "Andy"
+   ],
+   "still_off_at_2947": true,
+   "en": "Andy disabled CFogOfWar in February 2005 and the fog of war manager and actor map-opening code in October 2005; the manager creation is commented out in Level.cpp at 2947.",
+   "ru": "Andy отключил CFogOfWar в феврале 2005, а менеджер тумана войны и код открытия карты актёром в октябре 2005; создание менеджера в Level.cpp на 2947 закомментировано."
+  },
+  {
+   "group": "Artefact merger window",
+   "area": "gameplay",
+   "date": "2005-06-04",
+   "shas": [
+    "e4c9aa8",
+    "ebea839"
+   ],
+   "authors": [
+    "Andy",
+    "Version"
+   ],
+   "still_off_at_2947": true,
+   "en": "The artefact merger window was disabled in June 2005 and the artefact destroy methods of CArtefactMerger in December 2005; UIGameSP.cpp at 2947 has no merger reference.",
+   "ru": "Окно слияния артефактов отключено в июне 2005, а методы уничтожения артефактов в CArtefactMerger в декабре 2005; в UIGameSP.cpp на 2947 упоминаний слияния нет."
+  },
+  {
+   "group": "Artefact activation in the inventory menu",
+   "area": "gameplay",
+   "date": "2006-10-05",
+   "shas": [
+    "73fbfa3"
+   ],
+   "authors": [
+    "Andy"
+   ],
+   "still_off_at_2947": null,
+   "en": "Andy disabled the artefact activation entry in the inventory menu.",
+   "ru": "Andy отключил пункт активации артефакта в меню инвентаря."
+  },
+  {
+   "group": "Buy-weapon window and map hotkey in single player",
+   "area": "UI",
+   "date": "2004-03-18",
+   "shas": [
+    "85333e1",
+    "fea73e0"
+   ],
+   "authors": [
+    "Dandy",
+    "Andy"
+   ],
+   "still_off_at_2947": true,
+   "en": "The map menu hotkey was disabled in the single-player UI (March 2004) and the buy-weapon window was disabled there in July 2004; UIGameSP.cpp at 2947 has no buy-weapon window.",
+   "ru": "Горячая клавиша меню карты отключена в UI одиночной игры (март 2004), а окно покупки оружия отключено там в июле 2004; в UIGameSP.cpp на 2947 окна покупки оружия нет."
+  },
+  {
+   "group": "Map markers of monsters, stalkers and treasures",
+   "area": "UI",
+   "date": "2004-09-14",
+   "shas": [
+    "a91739c",
+    "d887edb",
+    "67307b3",
+    "e9012ef",
+    "4994163",
+    "aebced1"
+   ],
+   "authors": [
+    "Dandy",
+    "Andy",
+    "Stohe"
+   ],
+   "still_off_at_2947": null,
+   "en": "A map location was removed when a monster dies (2004), and in 2006-2007 map locations were removed when an ALife object is unregistered, stalker and monster map spots disabled, NPC spots commented out in se_monster/se_stalker, and treasure spots removed when the box is emptied.",
+   "ru": "Метка на карте снималась при смерти монстра (2004), а в 2006-2007 метки снимаются при снятии ALife-объекта с регистрации, метки сталкеров и монстров отключены, метки NPC закомментированы в se_monster/se_stalker, а метки тайников убираются при опустошении ящика."
+  },
+  {
+   "group": "Level tips",
+   "area": "UI",
+   "date": "2004-11-29",
+   "shas": [
+    "bbf42c5",
+    "e3ed7f6",
+    "98834d4",
+    "d765865"
+   ],
+   "authors": [
+    "Stohe",
+    "Sidorovych"
+   ],
+   "still_off_at_2947": false,
+   "en": "The level_tips.fill_tips call and level_tips module were removed from the actor binder and stalker script in 2004-2005, but level_tips.script and info_level_tips.xml exist at 2947, so tips were moved rather than fully cut.",
+   "ru": "Вызов level_tips.fill_tips и модуль level_tips убраны из биндера актёра и скрипта stalker в 2004-2005, но level_tips.script и info_level_tips.xml на 2947 есть, то есть подсказки перенесены, а не вырезаны полностью."
+  },
+  {
+   "group": "Intro kill video",
+   "area": "story/quests",
+   "date": "2006-03-22",
+   "shas": [
+    "fd34add"
+   ],
+   "authors": [
+    "Chugai"
+   ],
+   "still_off_at_2947": true,
+   "en": "Chugai commented out the intro_kill video item in the intro_game tutorial; no intro_kill reference remains under xrStalker at 2947.",
+   "ru": "Chugai закомментировал видео intro_kill в обучении intro_game; ссылок на intro_kill в xrStalker на 2947 не осталось."
+  },
+  {
+   "group": "Video window in the diary",
+   "area": "UI",
+   "date": "2005-11-07",
+   "shas": [
+    "8f25881"
+   ],
+   "authors": [
+    "Andy"
+   ],
+   "still_off_at_2947": null,
+   "en": "Andy commented out deletion of the video window in CUIDiaryWnd.",
+   "ru": "Andy закомментировал удаление окна видео в CUIDiaryWnd."
+  },
+  {
+   "group": "Levels disabled in the level list (Deadcity, Darkscape, final battle)",
+   "area": "levels",
+   "date": "2004-09-08",
+   "shas": [
+    "fe82a4d",
+    "3dda11e",
+    "0d6db74",
+    "039bd62",
+    "db45886",
+    "f8ebd7d",
+    "76ac3e1"
+   ],
+   "authors": [
+    "Lestat",
+    "Koan",
+    "Stohe",
+    "Storm",
+    "Mustdie"
+   ],
+   "still_off_at_2947": true,
+   "en": "game.ltx and game_levels.ltx entries were repeatedly commented out; at 2947 level12 (L09_Deadcity), level18 (k01_darkscape) and level21 (l23_final_battle) are commented out, l09_deadcity was removed from the single-player level maps in 2005 and l04u_LabX18_test in 2006.",
+   "ru": "Записи в game.ltx и game_levels.ltx многократно закомментировывались; на 2947 закомментированы level12 (L09_Deadcity), level18 (k01_darkscape) и level21 (l23_final_battle), l09_deadcity убран из одиночных карт уровней в 2005, а l04u_LabX18_test в 2006."
+  },
+  {
+   "group": "AI variants of levels and test levels disabled",
+   "area": "levels",
+   "date": "2005-03-24",
+   "shas": [
+    "4d20c4b",
+    "5f6ea5e",
+    "a468758",
+    "dd38d78",
+    "d1bd1dc",
+    "0e81144",
+    "a4b46d9",
+    "a0fff97"
+   ],
+   "authors": [
+    "Prof",
+    "Andy",
+    "Jim",
+    "Koan",
+    "Storm"
+   ],
+   "still_off_at_2947": true,
+   "en": "Test levels (andy_test, testers_mp_factory, andy_light and similar) were removed from game.ltx and many *_ai variants of levels (agroprom, LabX18, rostok, bar, yantar, radar, sarcofag, control monolith, deadcity) are commented out in game_levels.ltx at 2947.",
+   "ru": "Тестовые уровни (andy_test, testers_mp_factory, andy_light и подобные) убраны из game.ltx, а многие *_ai-варианты уровней (agroprom, LabX18, rostok, bar, yantar, radar, sarcofag, control monolith, deadcity) на 2947 закомментированы в game_levels.ltx."
+  },
+  {
+   "group": "Bar research and Dolg veteran quests",
+   "area": "story/quests",
+   "date": "2005-05-30",
+   "shas": [
+    "d2dd763",
+    "904e529",
+    "6ea7360",
+    "10f57b7",
+    "1dedc26",
+    "c29a92c",
+    "d4fbe6c",
+    "7cdbca2",
+    "4a472c4"
+   ],
+   "authors": [
+    "Stohe",
+    "Koan",
+    "Fangahra",
+    "Krondor",
+    "Storm"
+   ],
+   "still_off_at_2947": null,
+   "en": "The Bar research quest tasks were disabled and the bar_kill_professor task removed from tasks_bar.xml; the X16 find objectives, Dolg veteran objective, radar map location and several map spots in Bar were dropped in 2005-2006.",
+   "ru": "Задания исследования в Баре отключены, задание bar_kill_professor убрано из tasks_bar.xml; цели поиска X16, цель про ветерана Долга, метка радара и несколько меток в Баре удалены в 2005-2006."
+  },
+  {
+   "group": "Escape tasks: dynamite, random artefacts, doctor, tutorial",
+   "area": "story/quests",
+   "date": "2006-01-11",
+   "shas": [
+    "38581d3",
+    "7b95878",
+    "a78f2bb",
+    "48a3e7a",
+    "a372fea",
+    "ed6bf99",
+    "9b80f5c"
+   ],
+   "authors": [
+    "Krondor",
+    "Sidorovych",
+    "Storm"
+   ],
+   "still_off_at_2947": null,
+   "en": "Random artefact tasks and infos were removed from Escape (January 2006), esc_find_doctor_start was commented out, the dynamite objective was dropped from tasks_escape (December 2006) and tutorial tasks removed from the escape and garbage task scripts.",
+   "ru": "Случайные задания про артефакты и их инфопорции удалены из Escape (январь 2006), esc_find_doctor_start закомментирован, цель про динамит убрана из tasks_escape (декабрь 2006), а обучающие задания удалены из скриптов заданий Escape и Garbage."
+  },
+  {
+   "group": "Hunter TOZ, sniper and courier quests in Rostok and Military",
+   "area": "story/quests",
+   "date": "2005-03-03",
+   "shas": [
+    "1819e6d",
+    "799dcc1",
+    "fbe15a0",
+    "d1419ea",
+    "ef3b952",
+    "25e448b",
+    "7b1eba1",
+    "88959ad"
+   ],
+   "authors": [
+    "Krondor",
+    "Sidorovych"
+   ],
+   "still_off_at_2947": null,
+   "en": "The have_hunters_toz precondition and the hunter quest map spot were dropped, the Rostok sniper quest info portions removed, and the military courier and sniper (mil_kill_sniper) quest handling reduced or removed in 2005-2006.",
+   "ru": "Условие have_hunters_toz и метка охотничьего квеста убраны, инфопорции квеста со снайпером в Ростоке удалены, а обработка военных квестов курьера и снайпера (mil_kill_sniper) урезана или удалена в 2005-2006."
+  },
+  {
+   "group": "Dark Valley, Garbage, Agroprom and Dead City quests",
+   "area": "story/quests",
+   "date": "2005-06-23",
+   "shas": [
+    "758e102",
+    "542024e",
+    "4c88c88",
+    "2280480",
+    "b4a7c9a",
+    "d01f528",
+    "d24a729",
+    "e29d5f5",
+    "f84d61d"
+   ],
+   "authors": [
+    "Krondor",
+    "Stohe",
+    "Haron",
+    "Fangahra"
+   ],
+   "still_off_at_2947": null,
+   "en": "Several quests were cut: agr_krot_band block, x18 and x16 document tasks, the cit_vp_search task, the Dead City doctor sewer objective, Dark Valley quest map spots, the deadcity tasks module and Garbage task strings.",
+   "ru": "Вырезано несколько квестов: блок agr_krot_band, задания про документы x18 и x16, задание cit_vp_search, цель с канализацией в побеге доктора Мёртвого города, метки квестов Тёмной долины, модуль заданий deadcity и строки заданий Garbage."
+  },
+  {
+   "group": "Quest items: flash cards, lucky PDA, ameba spore and items file",
+   "area": "story/quests",
+   "date": "2005-11-17",
+   "shas": [
+    "4c2e522",
+    "a632c1c",
+    "fc33bde",
+    "ff483ea",
+    "96f8f16",
+    "ff2b62a",
+    "e868115",
+    "ebca4eb",
+    "9541e57"
+   ],
+   "authors": [
+    "Krondor",
+    "Fangahra",
+    "Stohe"
+   ],
+   "still_off_at_2947": null,
+   "en": "New document items and the cit_killers_documents and maps items were commented out (2005); in 2006 the flash-card quest items, ryaboy_flash, bar_lucky_pda and bar_ameba_spore were removed and quest_items.ltx contents were emptied.",
+   "ru": "Новые предметы-документы и предметы cit_killers_documents и maps закомментированы (2005); в 2006 удалены квестовые флешки, ryaboy_flash, bar_lucky_pda и bar_ameba_spore, а содержимое quest_items.ltx очищено."
+  },
+  {
+   "group": "Radar and psy-zone quest map spots",
+   "area": "story/quests",
+   "date": "2006-01-23",
+   "shas": [
+    "7ea593f",
+    "3cf133a",
+    "2d2965f",
+    "4a63f1e"
+   ],
+   "authors": [
+    "E1",
+    "Stohe",
+    "Fangahra"
+   ],
+   "still_off_at_2947": null,
+   "en": "Radar task strings were dropped, the map location was dropped from yan_psi_zone_find, radar and Agroprom map-spot code was removed, and the Bar radar antenna task was removed from radar_tasks (October 2006).",
+   "ru": "Строки заданий радара удалены, метка убрана из yan_psi_zone_find, код меток радара и Агропрома удалён, а задание про антенну радара в Баре убрано из radar_tasks (октябрь 2006)."
+  },
+  {
+   "group": "Task generator and general-tasks PDA strings",
+   "area": "UI",
+   "date": "2005-10-07",
+   "shas": [
+    "7f644c0",
+    "4cc4630",
+    "89f6cf0",
+    "76e9ca1"
+   ],
+   "authors": [
+    "Andy",
+    "Stohe",
+    "Fangahra"
+   ],
+   "still_off_at_2947": null,
+   "en": "User PDA task items got edit and remove buttons in 2005, then task_generate.xml was removed, general-tasks strings were removed from ui_st_pda and the PDA quests step was removed from the game tutorials (2006).",
+   "ru": "У пользовательских заданий PDA в 2005 появились кнопки правки и удаления, затем task_generate.xml удалён, строки общих заданий убраны из ui_st_pda, а шаг про квесты PDA убран из обучения (2006)."
+  },
+  {
+   "group": "Mounted weapon information and encyclopedia",
+   "area": "weapons",
+   "date": "2005-01-16",
+   "shas": [
+    "6289e11",
+    "748bfc0"
+   ],
+   "authors": [
+    "Shyshkin"
+   ],
+   "still_off_at_2947": null,
+   "en": "Shyshkin dropped the mounted-weapon info portions and removed its encyclopedia entry and string; w_mounted.ltx still exists at 2947.",
+   "ru": "Shyshkin убрал инфопорции про стационарное оружие, его запись в энциклопедии и строку; w_mounted.ltx на 2947 всё ещё есть."
+  },
+  {
+   "group": "Trader features: torch, medkit phrase, trade storage, supplies",
+   "area": "gameplay",
+   "date": "2003-06-28",
+   "shas": [
+    "eb6a215",
+    "e08c8eb",
+    "dbe0f86",
+    "b872638",
+    "d898cc9",
+    "7b8fc9d",
+    "28c8c7f",
+    "2b148bb",
+    "dd1c1be"
+   ],
+   "authors": [
+    "Dima",
+    "Dandy",
+    "Koan",
+    "Sidorovych",
+    "Stohe"
+   ],
+   "still_off_at_2947": null,
+   "en": "Trader supplies were cut to grenades and ammo (2003), the trader torch was disabled, m_trade_storage removed so trading goes through the main inventory, the medkit phrase and trader callbacks disabled, and generic trade of ammo, weapons and outfits disabled in 2006.",
+   "ru": "Ассортимент торговца урезан до гранат и патронов (2003), фонарь торговца отключён, m_trade_storage удалён и торговля идёт через основной инвентарь, фраза про аптечку и колбэки торговца отключены, а в 2006 отключена общая торговля патронами, оружием и экипировкой."
+  },
+  {
+   "group": "Faction and community UI and checks",
+   "area": "gameplay",
+   "date": "2004-09-03",
+   "shas": [
+    "816c328",
+    "6d87417",
+    "0d90fdc",
+    "5014e3e",
+    "fa63d5b",
+    "ed15d48"
+   ],
+   "authors": [
+    "Vortex",
+    "Dandy",
+    "Sidorovych",
+    "Stohe"
+   ],
+   "still_off_at_2947": null,
+   "en": "Community was dropped from map_character.xml, the community, rank and reputation captions were commented out in the UI, and community checks were disabled in xr_meet conditions and the military radio.",
+   "ru": "Группировка убрана из map_character.xml, подписи группировки, ранга и репутации закомментированы в UI, а проверки группировки отключены в условиях xr_meet и военной рации."
+  },
+  {
+   "group": "Stalker rank and soldier character profiles",
+   "area": "AI/A-Life",
+   "date": "2004-10-03",
+   "shas": [
+    "3c54738",
+    "2ac5b6e",
+    "c34ee80",
+    "3a16c33",
+    "e6fa851"
+   ],
+   "authors": [
+    "Stohe",
+    "Dima",
+    "Mustdie"
+   ],
+   "still_off_at_2947": null,
+   "en": "Default soldier characters and soldier_general were removed (2004), stalker rank was dropped, and the military bandit master profile was removed in 2005; bandit_borov was removed from the npc_profile in February 2005 but still exists in character_desc_bandit.xml at 2947.",
+   "ru": "Стандартные персонажи-солдаты и soldier_general удалены (2004), ранг сталкера убран, профиль военного главаря бандитов удалён в 2005; bandit_borov убран из npc_profile в феврале 2005, но в character_desc_bandit.xml на 2947 ещё есть."
+  },
+  {
+   "group": "Artefact spawning in anomaly zones",
+   "area": "anomalies/artefacts",
+   "date": "2005-07-29",
+   "shas": [
+    "b53e31f",
+    "25eb95c",
+    "26d3517",
+    "56923b2",
+    "a077d6d",
+    "e5bffa1",
+    "5619cb3",
+    "67db603"
+   ],
+   "authors": [
+    "Gkhola",
+    "Stohe",
+    "Andy",
+    "Mad Max"
+   ],
+   "still_off_at_2947": true,
+   "en": "Artefact births were disabled in radioactive, torrid, teleport, kampfire, burningfuzz, minefield and nogravity zones in July-November 2005; zone_torrid and zone_teleport at 2947 have empty artefact lists and zero birth probability.",
+   "ru": "Рождение артефактов отключено в радиоактивных, torrid, teleport, kampfire, burningfuzz, minefield и nogravity зонах в июле-ноябре 2005; в zone_torrid и zone_teleport на 2947 списки артефактов пусты, а вероятность рождения нулевая."
+  },
+  {
+   "group": "Anomaly particles, lights and mosquito bald zone",
+   "area": "anomalies/artefacts",
+   "date": "2004-02-21",
+   "shas": [
+    "3002f48",
+    "51694b7",
+    "65caf91",
+    "21f0065",
+    "9fdfb9a",
+    "77f5a1b",
+    "d766931"
+   ],
+   "authors": [
+    "Dandy",
+    "Oles",
+    "Koan",
+    "Prof",
+    "Stohe"
+   ],
+   "still_off_at_2947": null,
+   "en": "Gravity anomaly idle and hit particles were commented out repeatedly and its lights disabled (2004), the mosquito bald weapon zone was removed (2004), fire anomaly particles, sounds and lights were disabled and anomaly disable_time turned off (2005).",
+   "ru": "Частицы гравитационной аномалии (простой и попадание) многократно закомментированы, а её свет отключён (2004), оружейная зона mosquito bald удалена (2004), частицы, звуки и свет огненной аномалии отключены, а disable_time аномалий выключен (2005)."
+  },
+  {
+   "group": "Artefact particles and map hooks",
+   "area": "anomalies/artefacts",
+   "date": "2004-09-06",
+   "shas": [
+    "dc0fffd",
+    "189824d",
+    "f2c52b9",
+    "ff354e0",
+    "7e66263"
+   ],
+   "authors": [
+    "Dandy",
+    "Oles",
+    "Dima",
+    "Satan"
+   ],
+   "still_off_at_2947": null,
+   "en": "Electra artefact particles (2004) and an artefact particles line were disabled, artefact-anomaly map code was disabled in October 2005, test artefact icons were commented out, and artefact zones with no spawn positions were removed.",
+   "ru": "Частицы артефакта electra (2004) и строка частиц артефактов отключены, код карты артефактов-аномалий отключён в октябре 2005, тестовые иконки артефактов закомментированы, а артефактные зоны без точек спауна удалены."
+  },
+  {
+   "group": "Weapon effects: flame, shell, smoke particles, misfire",
+   "area": "weapons",
+   "date": "2003-12-29",
+   "shas": [
+    "c9f901a",
+    "2df9ae1",
+    "74135b9",
+    "9b66457",
+    "abf1ec0",
+    "fbcad2e",
+    "82adcf4",
+    "a717802"
+   ],
+   "authors": [
+    "Dandy",
+    "Prof",
+    "Alexmx"
+   ],
+   "still_off_at_2947": null,
+   "en": "Weapon misfire and scope_texture were disabled in weapons.ltx (2003); flame, smoke and shell particles were disabled on weapons through 2004-2005, including the Gauss flame particles.",
+   "ru": "Осечки оружия и scope_texture отключены в weapons.ltx (2003); частицы пламени, дыма и гильз отключались у оружия в 2004-2005, включая частицы пламени Gauss."
+  },
+  {
+   "group": "Weapon zoom and RPG-7 rocket features",
+   "area": "weapons",
+   "date": "2003-04-15",
+   "shas": [
+    "34ac512",
+    "d1b369e",
+    "c44320b",
+    "7bf8790",
+    "427ecbc",
+    "44f44dc",
+    "239af7a"
+   ],
+   "authors": [
+    "Reutsky",
+    "Dandy",
+    "Mad Max",
+    "Yuriy"
+   ],
+   "still_off_at_2947": null,
+   "en": "RPG-7 grenade fragments were disabled (2003); zoom was disabled on the PM pistol and another weapon, and the RPG-7 fly particles, rocket engine and engine work time were disabled or cut in 2004.",
+   "ru": "У гранаты RPG-7 отключены осколки (2003); зум отключён у пистолета ПМ и ещё одного оружия, а частицы полёта, двигатель ракеты и время работы двигателя RPG-7 отключены или урезаны в 2004."
+  },
+  {
+   "group": "Extra weapons and items from NPC supplies",
+   "area": "weapons",
+   "date": "2004-12-17",
+   "shas": [
+    "a1f7d26",
+    "b21d5b5",
+    "f25fbee",
+    "548ed10",
+    "3d613d0",
+    "b1891fa"
+   ],
+   "authors": [
+    "Koan",
+    "Stohe",
+    "Fangahra",
+    "Storm",
+    "Tgm"
+   ],
+   "still_off_at_2947": null,
+   "en": "Extra weapons were removed from stalker and bandit start supplies and from Bar characters (2004-2005), the USP from the Yantar scientist, the default weapon from the first kishka NPC (2007), and anomaly items from character supplies (2006).",
+   "ru": "Лишнее оружие убрано из стартового снаряжения сталкеров, бандитов и персонажей Бара (2004-2005), USP у янтарного учёного, оружие по умолчанию у первого NPC kishka (2007) и предметы-аномалии из снаряжения персонажей (2006)."
+  },
+  {
+   "group": "Weapon drop on actor death and weapon slot checks",
+   "area": "gameplay",
+   "date": "2002-12-05",
+   "shas": [
+    "049624c",
+    "60f829b",
+    "db6ccc9",
+    "8a4bc7d",
+    "d8022a7"
+   ],
+   "authors": [
+    "Oles",
+    "Reutsky",
+    "Dima",
+    "Andy"
+   ],
+   "still_off_at_2947": null,
+   "en": "Weapon drop on actor death was commented out and die_hide leftovers dropped (2002), the weapon slot check and item drop in game_sv_single were commented out (2003), and dead weapon hide state code was removed (2006).",
+   "ru": "Выбрасывание оружия при смерти актёра закомментировано, остатки die_hide убраны (2002), проверка слота оружия и выброс предметов в game_sv_single закомментированы (2003), а код скрытия оружия мёртвого актёра удалён (2006)."
+  },
+  {
+   "group": "Multiplayer: torch, weapons, maps and WGL grenade mode",
+   "area": "multiplayer",
+   "date": "2004-05-03",
+   "shas": [
+    "00da0ff",
+    "71d7c8f",
+    "28a41b8",
+    "019820f",
+    "fdc475e",
+    "1617cff",
+    "b6526d9",
+    "1d85b6a"
+   ],
+   "authors": [
+    "Mad Max",
+    "Gkhola",
+    "Prof"
+   ],
+   "still_off_at_2947": null,
+   "en": "In multiplayer the torch slot and default torch (2004-2005), the sig550 from artefacthunt and team deathmatch lists, 9x18 pbp, scope and GL addons, WGL grenade-mode sync, the testers_mp_rostok map and fog_net were removed or disabled. At 2947 artefacthunt still lists mp_wpn_sig550 in assault and the torch is commented out in default_items.",
+   "ru": "В мультиплеере слот фонаря и фонарь по умолчанию (2004-2005), sig550 из списков artefacthunt и team deathmatch, 9x18 pbp, прицел и подствольник, синхронизация режима гранатомёта WGL, карта testers_mp_rostok и fog_net убраны или отключены. На 2947 в artefacthunt sig550 всё ещё указан в assault, а фонарь в default_items закомментирован."
+  },
+  {
+   "group": "Artefact hunt: unlimited ammo, dropped weapon removal and anomaly disabling",
+   "area": "multiplayer",
+   "date": "2004-03-16",
+   "shas": [
+    "e2892cf",
+    "f60b3bd",
+    "24b28aa",
+    "bb5a3bb",
+    "67db603"
+   ],
+   "authors": [
+    "Mad Max"
+   ],
+   "still_off_at_2947": null,
+   "en": "Dropped weapons are removed after weapon_remove_time (added March 2004, key removed from System.ltx in April), ammo spawn and removal with weapons in deathmatch was added, unlimited ammo in artefacthunt was disabled (2005), and the anomaly-disable block was removed from check_for_Anomalies.",
+   "ru": "Выброшенное оружие удалялось через weapon_remove_time (добавлено в марте 2004, ключ убран из System.ltx в апреле), добавлены спаун и удаление патронов вместе с оружием в deathmatch, неограниченные патроны в artefacthunt отключены (2005), а блок отключения аномалий убран из check_for_Anomalies."
+  },
+  {
+   "group": "Monster spawn flags, spawn groups and gulag monster jobs",
+   "area": "AI/A-Life",
+   "date": "2003-06-17",
+   "shas": [
+    "5a93f84",
+    "663610b",
+    "b8c2ce4",
+    "985e315",
+    "4843dee",
+    "9d430f5",
+    "f12b61d"
+   ],
+   "authors": [
+    "Dima",
+    "Jim",
+    "Fangahra"
+   ],
+   "still_off_at_2947": null,
+   "en": "The trader spawn flag was dropped (2003), anomaly death placement disabled, $spawn commented out in all monster configs (November 2005), CSE_SpawnGroup support commented out in level_spawn_constructor, monster jobs removed from gulag_bar and extra Monolith soldiers commented out.",
+   "ru": "Флаг спауна торговца убран (2003), размещение при смерти в аномалии отключено, $spawn закомментирован во всех конфигах монстров (ноябрь 2005), поддержка CSE_SpawnGroup закомментирована в level_spawn_constructor, работы монстров удалены из gulag_bar, а лишние солдаты Монолита закомментированы."
+  },
+  {
+   "group": "Personal tasks of A-Life humans",
+   "area": "AI/A-Life",
+   "date": "2003-07-21",
+   "shas": [
+    "717f58f",
+    "d707214"
+   ],
+   "authors": [
+    "Dima"
+   ],
+   "still_off_at_2947": null,
+   "en": "Dima dropped personal tasks from A-Life, added a human A-Life module, and removed CALifeOwnerRegistry.",
+   "ru": "Dima убрал личные задания из A-Life, добавил модуль A-Life для людей и удалил CALifeOwnerRegistry."
+  }
+ ]
+}

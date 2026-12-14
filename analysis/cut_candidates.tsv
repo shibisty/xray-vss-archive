@@ -1,0 +1,69 @@
+kind	name	status	first	last	months_present	gaps	removed_sha	removed_date	removed_by
+AI code folder	hen	gone	2002-04	2003-05	14	0	a7ffaaf262	2003-06-13	Dima
+AI code folder	zomby	gone	2002-05	2003-05	13	0	7b8b687961	2003-06-26	Dima
+class id	CLSID_OBJECT_A_GROZA	gone	2002-04	2002-04	1	0	6b484866f6	2002-05-09	Oles
+class id	CLSID_OBJECT_A_PROTECTA	gone	2002-04	2002-04	1	0	6b484866f6	2002-05-09	Oles
+class id	CLSID_OBJECT_A_RAIL	gone	2002-04	2002-04	1	0	6b484866f6	2002-05-09	Oles
+class id	CLSID_OBJECT_A_ROCKET	gone	2002-04	2002-04	1	0	6b484866f6	2002-05-09	Oles
+class id	CLSID_OBJECT_W_PROTECTA	gone	2002-04	2002-04	1	0	6b484866f6	2002-05-09	Oles
+class id	CLSID_OBJECT_W_RAIL	gone	2002-04	2002-04	1	0	6b484866f6	2002-05-09	Oles
+class id	CLSID_OBJECT_W_ROCKET	gone	2002-04	2002-04	1	0	6b484866f6	2002-05-09	Oles
+class id	CLSID_AI_ZOMBY	gone	2002-05	2002-06	2	0	cfa1bee9b9	2002-07-31	Dima
+class id	CLSID_OBJECT_DACTOR	gone	2002-04	2002-07	4	0	6f5c9d4847	2002-08-24	Oles
+class id	CLSID_OBJECT_W_M134_en	gone	2002-04	2002-08	5	0	2dd65d5d78	2002-09-02	Dima
+class id	CLSID_AI_HEN	gone	2002-04	2002-10	7	0	687ed4388d	2002-11-06	Dima
+class id	CLSID_ARTIFACT	gone	2003-05	2003-05	1	0	2be27183d2	2003-06-05	Dima
+class id	CLSID_OBJECT_DUMMY	gone	2002-05	2003-06	14	0	d2912b8e32	2003-07-03	Dima
+class id	CLSID_AI_DOG	gone	2002-11	2003-12	14	0	b9067d3059	2004-01-29	Dima
+class id	CLSID_IITEM_BREAD	gone	2003-09	2003-12	4	0	7a08661764	2004-01-30	Dandy
+class id	CLSID_OBJECT_SEARCHLIGHT	gone	2004-01	2004-01	1	0	fd4c6ef5e3	2004-02-10	Alexmx
+class id	CLSID_CAR_NIVA	gone	2002-08	2004-03	20	0	e314936825	2004-04-07	Jim
+class id	CLSID_OBJECT_A_M134	gone	2002-04	2004-05	26	0	6f9e3b2a58	2004-06-01	Dima
+class id	CLSID_AI_IDOL	gone	2003-04	2004-10	19	0	6b36c70440	2004-11-30	Dima
+class id	CLSID_AI_SPAWN_GROUP	gone	2003-06	2005-10	29	0			
+class id	CLSID_AI_DWARF	gone	2002-11	2006-01	39	0	af3a40f4b1	2006-02-20	Dima
+class id	CLSID_AI_RAT	gone	2002-04	2006-01	46	0	af3a40f4b1	2006-02-20	Dima
+class id	CLSID_AI_RAT_GROUP	gone	2003-03	2006-01	35	0	af3a40f4b1	2006-02-20	Dima
+class id	CLSID_AI_RAT_WOLF	gone	2002-11	2006-01	39	0	af3a40f4b1	2006-02-20	Dima
+class id	CLSID_AI_SCIENTIST	gone	2002-11	2006-01	39	0	af3a40f4b1	2006-02-20	Dima
+class id	CLSID_AI_SOLDIER	gone	2002-04	2006-01	46	0	af3a40f4b1	2006-02-20	Dima
+class id	CLSID_AI_STALKER_DARK	gone	2002-11	2006-01	39	0	af3a40f4b1	2006-02-20	Dima
+class id	CLSID_AI_STALKER_MILITARY	gone	2002-11	2006-01	39	0	af3a40f4b1	2006-02-20	Dima
+class id	CLSID_AI_ZOMBIE_HUMAN	gone	2002-11	2006-01	39	0	af3a40f4b1	2006-02-20	Dima
+class id	CLSID_OBJECT_A_AK74	gone	2002-05	2006-05	49	0			
+class id	CLSID_OBJECT_A_FN2000	gone	2002-05	2006-05	49	0			
+class id	CLSID_OBJECT_A_FORT	gone	2002-08	2006-05	46	0			
+class id	CLSID_OBJECT_A_HPSA	gone	2002-05	2006-05	49	0			
+class id	CLSID_OBJECT_A_LR300	gone	2002-05	2006-05	49	0			
+class id	CLSID_OBJECT_A_PM	gone	2002-08	2006-05	46	0	20a0168a86	2006-06-07	Andy
+level	l10u_bunker_ai	gone	2005-10	2005-10	1	0	1b07a5997a	2005-11-07	Storm
+level	L08_Deadcity	gone	2005-10	2005-11	2	0	3dda11e375	2005-12-23	Koan
+level	l01_escape_ai	gone	2005-10	2005-11	2	0			
+level	l08_deadcity_ai	gone	2005-11	2005-11	1	0	3a29ac6692	2005-12-09	Haron
+level	k01_darkscape_1	gone	2005-12	2005-12	1	0	d2f19f21da	2006-01-11	Storm
+level	l03_agroprom_ai	switched off	2005-10	2005-12	2	1			
+level	l10_radar_ai	switched off	2005-10	2005-12	3	0			
+level	L04_Darkvalley_ai	gone	2005-10	2006-01	4	0	86f01b2ffd	2006-02-14	Haron
+level	l03u_agr_underground_oles	switched off	2005-10	2006-01	4	0			
+level	l08_yantar_ai	switched off	2005-10	2006-01	4	0			
+level	pryp_test_ai	gone	2005-10	2006-01	4	0	86f01b2ffd	2006-02-14	Haron
+level	pryp_test_ai2	gone	2005-10	2006-01	4	0	86f01b2ffd	2006-02-14	Haron
+level	k01_darkscape_ai	gone	2005-10	2006-02	5	0			
+level	L05_Rostok	switched off	2005-10	2006-04	7	0			
+level	L09_Deadcity	switched off	2005-12	2006-04	5	0			
+level	k01_darkscape	switched off	2005-10	2006-04	7	0	37f62fe70d	2006-05-23	Yuriy
+level	l05_rostok_ai	switched off	2005-10	2006-04	7	0			
+level	l12_deadcity_ai	switched off	2005-11	2006-04	6	0			
+level	level_201	gone	2006-04	2006-04	1	0	8ca1d907df	2006-05-16	Koan
+level	level_202	gone	2006-04	2006-04	1	0	8ca1d907df	2006-05-16	Koan
+level	l04u_LabX18_ai	switched off	2005-10	2006-11	14	0			
+level	l05_bar_ai	switched off	2005-10	2006-11	14	0			
+level	l06_darkvalley_ai	gone	2005-12	2006-12	13	0	50898fefc8	2007-01-11	Storm
+level	l12u_control_monolith_ai	switched off	2005-10	2006-12	15	0			
+level	l12u_sarcofag_ai	switched off	2005-10	2006-12	15	0			
+level	l23_final_battle	switched off	2006-02	2006-12	11	0			
+multiplayer map	testers_mp_darkvale	gone	2005-10	2006-02	5	0			
+multiplayer map	testers_mp_prypiat	switched off	2005-10	2006-02	5	0			
+multiplayer map	testers_mp_bath	switched off	2005-10	2006-11	14	0	0ca41bef62	2006-12-23	Mad Max
+multiplayer map	testers_mp_garbage	switched off	2005-10	2006-11	14	0	0ca41bef62	2006-12-23	Mad Max
+multiplayer map	testers_mp_military_2	switched off	2005-10	2006-11	14	0	9b1e6b160b	2006-12-26	Mad Max

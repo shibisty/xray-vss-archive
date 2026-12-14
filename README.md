@@ -39,6 +39,7 @@ them the SHAs).
 | `analysis/people.md`, `people.json` | roles and profiles of the 46 people (from `tools/people_digest.py` digests; `tools/people_md.py`) |
 | `analysis/sharpe.md`, `sharpe.json` | year before vs year from February 2005 (`tools/sharpe_compare.py`) |
 | `analysis/features.md`, `features.json` | feature timeline: 830 events of 259 features from the build and checkpoint texts (`tools/features_md.py`) |
+| `analysis/cuts.md`, `cuts.json`, `cut_candidates.tsv` | cut content: registry differences from build 2947 checked against their commits (`tools/cut_scan.py`), and cuts found in commit messages (`tools/cuts_md.py`) |
 
 ## Checkpoints
 

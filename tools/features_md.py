@@ -47,7 +47,7 @@ def main():
     head_years = "".join(f"{str(y)[2:]}  " for y in range(Y0, Y1 + 1))
     L = ["# Feature timeline / Таймлайн фич", "",
          f"{len(evs)} events of {len(by)} features, taken from the texts of the 65 official build tags and the 39 "
-         "unofficial render checkpoints (`builds/`, `unofficial/`), so it shows what those texts name; cuts of levels or monsters that the texts do not mention are not here. Dates are those of the change, or of the tag "
+         "unofficial render checkpoints (`builds/`, `unofficial/`), so it shows what those texts name; cuts the texts do not mention are in [cuts.md](cuts.md). Dates are those of the change, or of the tag "
          "when the text gives none. / События фич из текстов 65 официальных билдов и 39 неофициальных чекпоинтов.", "",
          "Legend / легенда: ● appears / появляется · ▲ grows / растёт · ◆ changes / переделка · ✖ removed / "
          "вырезано · ↺ restored / возвращено · ─ exists / существует. One cell = one quarter, 2002–2007.", ""]
