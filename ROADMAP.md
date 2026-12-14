@@ -87,5 +87,5 @@ Sketch of the style (data of 2026-12-12):
 
 **Progress (2026-12-14):** roles and profiles of all 46 people in `analysis/people.md`; the year before vs the year
 from February 2005 in `analysis/sharpe.md`. Commit dates in all analysis scripts are now days in UTC+3 (`TZ=UTC-3`;
-git on Windows ignored zone names). Feature timeline in `analysis/features.md` (830 events, 259 features, 28 cuts). Cut content in `analysis/cuts.md` (68 registry differences: 19 cut, 30 replaced, 19 test; 58 cuts from commit messages). Next: the infographic. / **Ход:** роли и профили 46
+git on Windows ignored zone names). Feature timeline in `analysis/features.md` (830 events, 259 features, 28 cuts). Cut content in `analysis/cuts.md` (68 registry differences: 19 cut, 30 replaced, 19 test; 58 cuts from commit messages). Infographic in the fork README (`tools/infographic.py`, section "In numbers" between markers). Next: release bugs of 1.0000. / **Ход:** роли и профили 46
 участников; сравнение года до и года после февраля 2005.

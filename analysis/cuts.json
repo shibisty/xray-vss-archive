@@ -763,7 +763,7 @@
    ],
    "still_off_at_2947": null,
    "en": "Alexmx removed the WeaponEMSRifle class and disabled WeaponRail in the object factory in January 2002, early in development.",
-   "ru": "Alexmx убрал класс WeaponEMSRifle и отключил WeaponRail в фабрике объектов в январе 2002 года, на раннем этапе разработки."
+   "ru": "Alexmx: убран класс WeaponEMSRifle и отключён WeaponRail в фабрике объектов в январе 2002 года, на раннем этапе разработки."
   },
   {
    "group": "Early start weapons M134, Groza, LR300 and old Groza tracer",
@@ -780,7 +780,7 @@
    ],
    "still_off_at_2947": null,
    "en": "Oles disabled the old Groza line tracer and in May 2002 commented out M134, Groza and LR300 as actor start weapons; the M134 idle cycle was later commented out too.",
-   "ru": "Oles отключил старый линейный трассер Groza, а в мае 2002 закомментировал M134, Groza и LR300 как стартовое оружие актёра; позже закомментирован и холостой цикл M134."
+   "ru": "Oles: отключён старый линейный трассер Groza, а в мае 2002 закомментированы M134, Groza и LR300 как стартовое оружие актёра; позже закомментирован и холостой цикл M134."
   },
   {
    "group": "M134 enemy class and early soldier states",
@@ -828,7 +828,7 @@
    ],
    "still_off_at_2947": null,
    "en": "Alexmx removed the old weapon DLL projects (84 files) from xr_3da.",
-   "ru": "Alexmx удалил старые проекты оружейных DLL (84 файла) из xr_3da."
+   "ru": "Alexmx: удалены старые проекты оружейных DLL (84 файла) из xr_3da."
   },
   {
    "group": "Crow AI selector and crows in multiplayer",
@@ -869,7 +869,7 @@
    ],
    "still_off_at_2947": true,
    "en": "Dima removed the rat, zombie-human, soldier and dwarf server classes and dropped the Rat AI files from the xrGame project; Stohe and Chugai then removed clsid.rat, rat_group and soldier from the Lua type checks.",
-   "ru": "Dima удалил серверные классы крыс, зомби-людей, солдат и гномов и вывел файлы Rat AI из проекта xrGame; Stohe и Chugai затем убрали clsid.rat, rat_group и soldier из проверок типов в Lua."
+   "ru": "Dima: удалены серверные классы крыс, зомби-людей, солдат и гномов, а файлы Rat AI выведены из проекта xrGame; затем Stohe и Chugai убрали clsid.rat, rat_group и soldier из проверок типов в Lua."
   },
   {
    "group": "Burer, controller and giant monster configs",
@@ -885,7 +885,7 @@
    ],
    "still_off_at_2947": false,
    "en": "Jim removed the M_burer, M_controller and M_giant configs from the old config set and commented out the boar, controller and giant visuals, leaving only boar enabled; the full configs exist in xrStalker/Config/creatures at 2947.",
-   "ru": "Jim удалил конфиги M_burer, M_controller и M_giant из старого набора и закомментировал визуалы boar, controller и giant, оставив включённым только boar; полные конфиги в xrStalker/Config/creatures на 2947 есть."
+   "ru": "Jim: удалены конфиги M_burer, M_controller и M_giant из старого набора, закомментированы визуалы boar, controller и giant, включённым оставлен только boar; полные конфиги в xrStalker/Config/creatures на 2947 есть."
   },
   {
    "group": "Monster squad attack and idle AI",
@@ -991,7 +991,7 @@
    ],
    "still_off_at_2947": true,
    "en": "Chugai disabled phantoms in level_psy_antenna several times in 2005 and Koan cut the psy dog phantoms and disabled their jump in 2006; phantom_max is 0 in the 2947 script.",
-   "ru": "Chugai несколько раз отключал фантомов в level_psy_antenna в 2005, а Koan в 2006 урезал фантомов psy dog и отключил их прыжок; в скрипте на 2947 phantom_max равен 0."
+   "ru": "Фантомы в level_psy_antenna отключались несколько раз в 2005 (Chugai), а в 2006 фантомы psy dog урезаны и их прыжок отключён (Koan); в скрипте на 2947 phantom_max равен 0."
   },
   {
    "group": "Zombied stalker features",
@@ -1076,7 +1076,7 @@
    ],
    "still_off_at_2947": true,
    "en": "Zmey removed the old monster Lua scripts (m_*, State*, MonsterAi, monster binders, monsters.script, monster_gameplay.script, monster.script) in January and February 2005.",
-   "ru": "Zmey удалил старые Lua-скрипты монстров (m_*, State*, MonsterAi, биндеры монстров, monsters.script, monster_gameplay.script, monster.script) в январе и феврале 2005."
+   "ru": "Старые Lua-скрипты монстров (m_*, State*, MonsterAi, биндеры монстров, monsters.script, monster_gameplay.script, monster.script) удалены в январе и феврале 2005 (Zmey)."
   },
   {
    "group": "Old level, trader, scientist and bandit scripts",
@@ -1121,7 +1121,7 @@
    ],
    "still_off_at_2947": false,
    "en": "Andy removed the helicopter_missile section and disabled helicopter rockets in May 2004; Chugai disabled rockets and heli combat in scripts in 2004-2005. helicopter.ltx at 2947 has use_rocket = true, so rockets came back.",
-   "ru": "Andy удалил секцию helicopter_missile и отключил ракеты вертолёта в мае 2004; Chugai отключал ракеты и бой вертолёта в скриптах в 2004-2005. В helicopter.ltx на 2947 стоит use_rocket = true, то есть ракеты вернули."
+   "ru": "Andy: удалена секция helicopter_missile и отключены ракеты вертолёта в мае 2004; Chugai: ракеты и бой вертолёта в скриптах отключались в 2004-2005. В helicopter.ltx на 2947 стоит use_rocket = true, то есть ракеты вернули."
   },
   {
    "group": "Helicopter scripted scenes and map spots",
@@ -1187,7 +1187,7 @@
    ],
    "still_off_at_2947": true,
    "en": "Slipch removed the car explosion particles and sound functions and in March 2005 disabled the car object before the explosion; the main CarExplode call in Car.cpp is commented out at 2947.",
-   "ru": "Slipch удалил функции частиц и звука взрыва машины, а в марте 2005 отключал объект машины перед взрывом; в Car.cpp на 2947 основной вызов CarExplode закомментирован."
+   "ru": "Slipch: удалены функции частиц и звука взрыва машины, а в марте 2005 отключался объект машины перед взрывом; в Car.cpp на 2947 основной вызов CarExplode закомментирован."
   },
   {
    "group": "Car body search, car weapon aim and car panel items",
@@ -1244,7 +1244,7 @@
    ],
    "still_off_at_2947": true,
    "en": "Andy disabled UpdateSleep and the sleep and satiety code in the actor condition in April 2006; sleep messages and sleep_* keys were removed from strings and actor.ltx, the sleep button was disabled in the MP UI, and UI disabling in the Yantar sleep restrictor was dropped. At 2947 the IsSleeping check in ActorCondition.cpp is replaced by true.",
-   "ru": "Andy отключил UpdateSleep и код сна и сытости в состоянии актёра в апреле 2006; строки сна и ключи sleep_* удалены из текстов и actor.ltx, кнопка сна отключена в UI мультиплеера, а отключение UI в зоне сна на Янтаре убрано. На 2947 проверка IsSleeping в ActorCondition.cpp заменена на true."
+   "ru": "Andy: отключены UpdateSleep и код сна и сытости в состоянии актёра в апреле 2006; строки сна и ключи sleep_* удалены из текстов и actor.ltx, кнопка сна отключена в UI мультиплеера, а отключение UI в зоне сна на Янтаре убрано. На 2947 проверка IsSleeping в ActorCondition.cpp заменена на true."
   },
   {
    "group": "Fog of war on the map",
@@ -1259,7 +1259,7 @@
    ],
    "still_off_at_2947": true,
    "en": "Andy disabled CFogOfWar in February 2005 and the fog of war manager and actor map-opening code in October 2005; the manager creation is commented out in Level.cpp at 2947.",
-   "ru": "Andy отключил CFogOfWar в феврале 2005, а менеджер тумана войны и код открытия карты актёром в октябре 2005; создание менеджера в Level.cpp на 2947 закомментировано."
+   "ru": "Andy: отключён CFogOfWar в феврале 2005, а менеджер тумана войны и код открытия карты актёром — в октябре 2005; создание менеджера в Level.cpp на 2947 закомментировано."
   },
   {
    "group": "Artefact merger window",
@@ -1289,7 +1289,7 @@
    ],
    "still_off_at_2947": null,
    "en": "Andy disabled the artefact activation entry in the inventory menu.",
-   "ru": "Andy отключил пункт активации артефакта в меню инвентаря."
+   "ru": "Andy: отключён пункт активации артефакта в меню инвентаря."
   },
   {
    "group": "Buy-weapon window and map hotkey in single player",
@@ -1358,7 +1358,7 @@
    ],
    "still_off_at_2947": true,
    "en": "Chugai commented out the intro_kill video item in the intro_game tutorial; no intro_kill reference remains under xrStalker at 2947.",
-   "ru": "Chugai закомментировал видео intro_kill в обучении intro_game; ссылок на intro_kill в xrStalker на 2947 не осталось."
+   "ru": "Chugai: закомментировано видео intro_kill в обучении intro_game; ссылок на intro_kill в xrStalker на 2947 не осталось."
   },
   {
    "group": "Video window in the diary",
@@ -1372,7 +1372,7 @@
    ],
    "still_off_at_2947": null,
    "en": "Andy commented out deletion of the video window in CUIDiaryWnd.",
-   "ru": "Andy закомментировал удаление окна видео в CUIDiaryWnd."
+   "ru": "Andy: закомментировано удаление окна видео в CUIDiaryWnd."
   },
   {
    "group": "Levels disabled in the level list (Deadcity, Darkscape, final battle)",
@@ -1593,7 +1593,7 @@
    ],
    "still_off_at_2947": null,
    "en": "Shyshkin dropped the mounted-weapon info portions and removed its encyclopedia entry and string; w_mounted.ltx still exists at 2947.",
-   "ru": "Shyshkin убрал инфопорции про стационарное оружие, его запись в энциклопедии и строку; w_mounted.ltx на 2947 всё ещё есть."
+   "ru": "Shyshkin: убраны инфопорции про стационарное оружие, запись о нём в энциклопедии и строка; w_mounted.ltx на 2947 всё ещё есть."
   },
   {
    "group": "Trader features: torch, medkit phrase, trade storage, supplies",
@@ -1898,7 +1898,7 @@
    ],
    "still_off_at_2947": null,
    "en": "Dima dropped personal tasks from A-Life, added a human A-Life module, and removed CALifeOwnerRegistry.",
-   "ru": "Dima убрал личные задания из A-Life, добавил модуль A-Life для людей и удалил CALifeOwnerRegistry."
+   "ru": "Dima: убраны личные задания из A-Life, добавлен модуль A-Life для людей и удалён CALifeOwnerRegistry."
   }
  ]
 }
