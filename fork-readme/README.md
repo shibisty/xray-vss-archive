@@ -21,8 +21,9 @@ commit order are untouched; only the messages are new.
 - **Every official build is a tag** [`build-<N>`](https://github.com/shibisty/xray-vss-archive/tags): 63 builds
   from 1097 (February 2002) to 2947 (March 2007). The tag sits on the last check-in that made it into the
   build, checked against the link times of the leaked binaries, and its text describes what appeared since
-  the previous build. The 109 check-ins after 2947, up to the last one of the VSS history (2007-06-28), are
-  tagged [`build-2947-tail`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-tail).
+  the previous build. Of the 109 check-ins after 2947, the 72 that went into patch 1.0001 end at
+  [`build-2947-patch1`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch1), and the rest, up to the last one of the
+  VSS history (2007-06-28), at [`build-2947-tail`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-tail).
 - **The original history** is kept as branch `original/default` and tags `refs/original-tags/build-*`.
 
 ### Notes, methods and statistics: branch [`museum-notes`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes)
@@ -48,8 +49,9 @@ X-Ray ([blender-xray](https://github.com/shibisty/blender-xray)). Код, авт
   последний коммит, README и лицензия 2022 года, сохраняет своё сообщение).
 - **Каждый официальный билд — тег** [`build-<N>`](https://github.com/shibisty/xray-vss-archive/tags): 63 билда
   от 1097 (февраль 2002) до 2947 (март 2007). Тег стоит на последнем чекине, который попал в билд (проверено
-  по времени линковки утёкших бинарников), а текст тега описывает, что появилось с предыдущего билда. 109 чекинов после 2947, до последнего в истории VSS (2007-06-28), отмечены тегом
-  [`build-2947-tail`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-tail).
+  по времени линковки утёкших бинарников), а текст тега описывает, что появилось с предыдущего билда. Из 109 чекинов после 2947 те 72, что вошли в патч 1.0001, заканчиваются тегом
+  [`build-2947-patch1`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-patch1), а остальные, до последнего в истории VSS
+  (2007-06-28), — тегом [`build-2947-tail`](https://github.com/shibisty/xray-vss-archive/releases/tag/build-2947-tail).
 - **Исходная история** сохранена в ветке `original/default` и тегах `refs/original-tags/build-*`.
 
 Заметки, методика и статистика — в ветке [`museum-notes`](https://github.com/shibisty/xray-vss-archive/tree/museum-notes)

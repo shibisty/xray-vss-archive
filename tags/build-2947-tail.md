@@ -1,4 +1,4 @@
-X-Ray 1.0 after build 2947: the last VSS check-ins (2007-02-28 .. 2007-06-28)
+X-Ray 1.0 after patch 1.0001: the last VSS check-ins (2007-04-02 .. 2007-06-28)
 
 [![Patreon](https://c5.patreon.com/external/logo/become_a_patron_button.png)](https://www.patreon.com/cw/shibisty)
 
@@ -9,76 +9,71 @@ Part of the X-Ray renderer museum / часть музея рендеров X-Ray
 
 ## English
 
-Not a build: the 109 check-ins the archive keeps after build 2947, from the day after it to the last check-in of the
-whole VSS history on 28 June 2007. No build of these months is in the collection, and none of them touches C++:
-the check-ins change only configs (`.ltx`), scripts and XML, plus the project file. The content fits work on the
-first patches of the retail game: an in-game patch download, a version label in the menus, save-file checks, a new
-save field and save-format version, difficulty-dependent balance and multiplayer menu options.
-**Segment:** build-2947 → 2007-06-28, **109 check-ins**: Andy 40, Stohe 30, Dima 21, Mad Max 4, Horn 4, Fangahra 4,
-Dk 3, Storm 1, Gray_wolf 1, Aidhz 1. By month: February 7, March 65, April 13, May 18, June 6.
+Not a build: the 37 check-ins the archive keeps after the content of patch 1.0001, from 2 April to the last check-in
+of the whole VSS history on 28 June 2007. No build of these months is in the collection, and none of the check-ins
+touches C++: they change only configs (`.ltx`), scripts and XML, plus the project file. The content looks like work
+on the next patches: monster speed and respawn balance, a cleanup of weapon and item configs, a new flare device, hit
+probabilities per difficulty and multiplayer menu options.
+**Segment:** build-2947-patch1 → 2007-06-28, **37 check-ins**: Andy 18, Stohe 9, Dima 7, Gray_wolf 1, Fangahra 1,
+Dk 1. By month: April 13, May 18, June 6.
 **Engine:** as in build 2947; no engine source changes in this segment.
 **Binaries checked:** none; there is no build to check against. The tag marks the last VSS check-in of the archive
-(Dima, 2007-06-28). Build 3120 (August 2007) postdates the archive.
+(Dima, 2007-06-28). Two check-ins of 7 April (`se_zones.script`, `xr_logic.script`) are already in patch 1.0001 in
+these versions. Build 3120 (August 2007) postdates the archive.
 
 ### What appeared in this segment
 
-- **Patch download in the game** (Andy, 02-28): the options dialog gets a patch download page,
-  `ui_mm_opt_main.script` polls `main_menu:GetPatchProgress()` and `ui_mm_opt.xml` shows a progress bar and a
-  cancel button. On 03-22 the main and multiplayer menus show `"ver. " .. GetGSVer()`.
-- **Saves** (Andy): a main menu variant for a dead player (`menu_main_single_dead`), a "last save" button and the
-  console command `load_last_save` instead of scanning `*.sav` files in the script (03-07), and a check of saved games
-  in `ui_load_dialog.script` with a message box for an invalid save (03-22).
-- **Save format** (Stohe, Dima): `actor_binder` stores the game difficulty and restores it on load (03-14);
-  `se_stalker` gets a `death_droped` field with `script_version` 6, and `current_server_entity_version` in
-  `System.ltx` goes from 5 to 6 (03-19..21). `se_zones.script` stops reading and writing anomaly state in
-  multiplayer (03-01..07).
-- **Balance and content** (Stohe, Andy, Horn): the Bar dialogs are rewritten (`dialogs_bar.xml`, about 4500 lines)
-  and the Pripyat tasks reworked (03-15/16); outfit immunities are raised; full Russian credits are added (03-02);
-  monster `going_speed` falls from 5.0 to 2.0 in 37 creature configs (04-02); respawn delays grow to an hour;
-  `[identity_immunities]` gets hit probabilities per difficulty, 0.20–0.50 (05-29).
-- **Items and multiplayer** (Andy, Mad Max): a new device `w_flare.ltx` (class `WP_FLARE`, 05-10); nine check-ins
-  tune the binoculars; the main menu gets a multiplayer button, server filter options and ping warnings (06-20).
-- **Project and last check-ins**: `xrstalker.vcproj` is converted from Visual Studio 2003 to 2005 (05-18). On 06-11
-  Dima adds a third parameter to `add_animation` in all scripts; on 06-20 Andy removes an old HUD layout and a stray
-  copy of the system configs. The last two check-ins of the archive (Dima, 06-28 20:15 and 20:18 UTC+3) edit
+- **Balance** (Stohe, Gray_wolf, 04-02..05): monster `going_speed` falls from 5.0 to 2.0 in the creature configs,
+  respawn delays (`idle_spawn_preset`) grow to an hour, the grass swing in `[details]` of `System.ltx` is retuned and
+  a malformed price in `trade_freedom.ltx` is fixed.
+- **Fixes of 7 April** (Stohe): `se_zones.script` checks `_G.alife` and `_G.IsGameTypeSingle`, and `kamp` sections
+  take their sound group from `center_point` in `xr_logic.script`; both are in patch 1.0001 already.
+- **Configs** (Stohe, Andy, Fangahra, Dima, 04-13..24): `r1_dlights` on in `rspec_minimum.ltx`, a changed spawn
+  condition for the Yantar guide, a smaller font in the new-patch message box and a bulk cleanup of weapon and item
+  configs (04-24).
+- **Items** (Andy, Dk, 05-07..13): nine check-ins tune the binoculars' HUD position and zoom offset (05-10); a new
+  device `w_flare.ltx` (class `WP_FLARE`); the RG-6 duplet sound name is fixed; Barman and Duty traders check
+  after-quest supplies first.
+- **Project and identity** (Dima, 05-18..29): `xrstalker.vcproj` is converted from Visual Studio 2003 to 2005, and
+  `[identity_immunities]` in `defines.ltx` gets hit probabilities per difficulty, 0.20–0.50.
+- **Last check-ins**: on 06-11 Dima adds a third parameter to `add_animation` in all scripts; on 06-20 Andy removes an
+  old HUD layout and a stray copy of the system configs and adds a multiplayer button, server filters and ping
+  warnings to the main menu. The last two check-ins of the archive (Dima, 06-28 17:15 and 17:18 UTC) edit
   `keep_item()` in `death_manager.script`.
 
 ## Русский
 
-Это не билд, а 109 чекинов, которые архив хранит после билда 2947: со следующего за ним дня до последнего чекина
-всей истории VSS 28 июня 2007 года. Билдов этих месяцев в коллекции нет, и ни один чекин не трогает C++: меняются
-только конфиги (`.ltx`), скрипты и XML, плюс файл проекта. По содержанию это похоже на работу над первыми патчами
-вышедшей игры: загрузка патча из игры, номер версии в меню, проверка сохранений, новое поле и новая версия формата
-сохранений, баланс по уровням сложности и настройки мультиплеерного меню.
-**Сегмент:** build-2947 → 2007-06-28, **109 чекинов**: Andy 40, Stohe 30, Dima 21, Mad Max 4, Horn 4, Fangahra 4,
-Dk 3, Storm 1, Gray_wolf 1, Aidhz 1. По месяцам: февраль 7, март 65, апрель 13, май 18, июнь 6.
+Это не билд, а 37 чекинов, которые архив хранит после контента патча 1.0001: со 2 апреля до последнего чекина всей
+истории VSS 28 июня 2007 года. Билдов этих месяцев в коллекции нет, и ни один чекин не трогает C++: меняются только
+конфиги (`.ltx`), скрипты и XML, плюс файл проекта. По содержанию это похоже на работу над следующими патчами: баланс
+скорости монстров и респавна, чистка конфигов оружия и предметов, новое устройство-фальшфейер, вероятности попадания
+по уровням сложности и настройки мультиплеерного меню.
+**Сегмент:** build-2947-patch1 → 2007-06-28, **37 чекинов**: Andy 18, Stohe 9, Dima 7, Gray_wolf 1, Fangahra 1,
+Dk 1. По месяцам: апрель 13, май 18, июнь 6.
 **Движок:** как в билде 2947, исходники движка в этом сегменте не меняются.
 **Проверено по бинарникам:** нет, сверять не с чем. Тег стоит на последнем чекине VSS в архиве (Dima, 2007-06-28).
-Билд 3120 (август 2007) вышел уже после конца архива.
+Два чекина 7 апреля (`se_zones.script`, `xr_logic.script`) в этих версиях уже есть в патче 1.0001. Билд 3120
+(август 2007) вышел уже после конца архива.
 
 ### Что появилось в этом сегменте
 
-- **Загрузка патча из игры** (Andy, 02-28): в настройках появляется страница загрузки патча,
-  `ui_mm_opt_main.script` опрашивает `main_menu:GetPatchProgress()`, а `ui_mm_opt.xml` показывает полосу прогресса и
-  кнопку отмены. С 03-22 в главном и мультиплеерном меню выводится `"ver. " .. GetGSVer()`.
-- **Сохранения** (Andy): вариант главного меню для погибшего игрока (`menu_main_single_dead`), кнопка «последнее
-  сохранение» и консольная команда `load_last_save` вместо перебора файлов `*.sav` в скрипте (03-07), проверка
-  сохранений в `ui_load_dialog.script` с сообщением о повреждённом файле (03-22).
-- **Формат сохранений** (Stohe, Dima): `actor_binder` записывает уровень сложности и восстанавливает его при загрузке
-  (03-14); у `se_stalker` появляется поле `death_droped` с `script_version` 6, а `current_server_entity_version` в
-  `System.ltx` растёт с 5 до 6 (03-19..21). `se_zones.script` перестаёт сохранять состояние аномалий в мультиплеере
-  (03-01..07).
-- **Баланс и контент** (Stohe, Andy, Horn): переписаны диалоги Бара (`dialogs_bar.xml`, около 4500 строк) и задания
-  Припяти (03-15/16); подняты иммунитеты костюмов; добавлены полные русские титры (03-02); `going_speed` монстров
-  снижен с 5.0 до 2.0 в 37 конфигах (04-02); задержки респавна выросли до часа; в `[identity_immunities]` появились
-  вероятности попадания по уровням сложности, 0.20–0.50 (05-29).
-- **Предметы и мультиплеер** (Andy, Mad Max): новое устройство `w_flare.ltx` (класс `WP_FLARE`, 05-10); девять
-  чекинов настраивают бинокль; в главном меню появляются кнопка мультиплеера, фильтры серверов и предупреждения о
-  пинге (06-20).
-- **Проект и последние чекины**: `xrstalker.vcproj` переведён с Visual Studio 2003 на 2005 (05-18). 06-11 Dima
-  добавляет третий параметр `add_animation` во всех скриптах; 06-20 Andy удаляет старую раскладку HUD и лишнюю копию
-  системных конфигов. Два последних чекина архива (Dima, 06-28 20:15 и 20:18 UTC+3) правят `keep_item()` в
-  `death_manager.script`.
+- **Баланс** (Stohe, Gray_wolf, 04-02..05): `going_speed` монстров снижен с 5.0 до 2.0, задержки респавна
+  (`idle_spawn_preset`) выросли до часа, перенастроено качание травы в `[details]` файла `System.ltx`, исправлена
+  испорченная цена в `trade_freedom.ltx`.
+- **Исправления 7 апреля** (Stohe): `se_zones.script` проверяет `_G.alife` и `_G.IsGameTypeSingle`, а секции `kamp`
+  в `xr_logic.script` берут звуковую группу из `center_point`; оба уже есть в патче 1.0001.
+- **Конфиги** (Stohe, Andy, Fangahra, Dima, 04-13..24): включены `r1_dlights` в `rspec_minimum.ltx`, изменено условие
+  появления проводника на Янтаре, уменьшен шрифт в окне о новом патче, большая чистка конфигов оружия и предметов
+  (04-24).
+- **Предметы** (Andy, Dk, 05-07..13): девять чекинов настраивают положение бинокля в HUD и смещение при зуме (05-10);
+  новое устройство `w_flare.ltx` (класс `WP_FLARE`); исправлено имя звука дуплета РГ-6; торговцы Бармен и Долг сначала
+  проверяют поставки после квестов.
+- **Проект и иммунитеты** (Dima, 05-18..29): `xrstalker.vcproj` переведён с Visual Studio 2003 на 2005, в
+  `[identity_immunities]` файла `defines.ltx` появились вероятности попадания по уровням сложности, 0.20–0.50.
+- **Последние чекины**: 06-11 Dima добавляет третий параметр `add_animation` во всех скриптах; 06-20 Andy удаляет
+  старую раскладку HUD и лишнюю копию системных конфигов и добавляет в главное меню кнопку мультиплеера, фильтры
+  серверов и предупреждения о пинге. Два последних чекина архива (Dima, 06-28 17:15 и 17:18 UTC) правят `keep_item()`
+  в `death_manager.script`.
 
 ---
 

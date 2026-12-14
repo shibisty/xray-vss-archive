@@ -14,7 +14,7 @@ FORK = "https://github.com/shibisty/xray-vss-archive"
 rows = [r for r in csv.DictReader(open(NOTES / "builds.tsv", encoding="utf-8"), delimiter="\t")
         if r["original_sha"] != "-"]
 done = set(re.findall(r"^\| build-([\w-]+) \| \d+ \| ✅", (NOTES / "progress.md").read_text("utf-8"), re.M))
-moved = {"1233", "1265", "1469", "1472", "1475", "1510", "1512", "1537", "1558", "1569", "1580", "1610", "1623", "1629", "1632", "1851", "1828", "1829", "1834", "1835", "1844", "1849", "1833", "1850", "1893", "1911", "1917", "1925", "1935", "1964", "1971", "1994", "2212", "2218", "2215", "2217", "2232", "2307", "1834-may", "2571", "2588", "2590", "2604", "2945", "2939", "2947"}
+moved = {"1233", "1265", "1469", "1472", "1475", "1510", "1512", "1537", "1558", "1569", "1580", "1610", "1623", "1629", "1632", "1851", "1828", "1829", "1834", "1835", "1844", "1849", "1833", "1850", "1893", "1911", "1917", "1925", "1935", "1964", "1971", "1994", "2212", "2218", "2215", "2217", "2232", "2307", "1834-may", "2571", "2588", "2590", "2604", "2945", "2939", "2947", "2947-patch1"}
 # numbers not in date order (see the formula note)
 order = [int(r["build"].split("-")[0]) for r in rows]
 out_of_order = {rows[i]["build"] for i, b in enumerate(order) if i > 0 and b < order[i - 1]}
@@ -41,8 +41,12 @@ def table(lang):
         desc = ("✅ " if b in done else "— / ") + r["commits_in_segment"]
         status = "planned" if en else "планируется"
         label = b.replace("-may", " (May)" if en else " (май)")
+        if b.endswith("-patch1"):
+            label = "patch 1.0001" if en else "патч 1.0001"
+            ren = "DLL diffs (sources not in the archive)" if en else "диффы DLL (исходников в архиве нет)"
+            status = "first patch" if en else "первый патч"
         if b.endswith("-tail"):
-            label = "after 2947 (not a build)" if en else "после 2947 (не билд)"
+            label = "after 1.0001 (not a build)" if en else "после 1.0001 (не билд)"
             ren = "no engine changes" if en else "движок не меняется"
             status = "last VSS check-in" if en else "последний чекин VSS"
         lines.append(f"| {label}{mark} | {r['xrcore_date']} | {tag} | {ren} | {desc} | {status} |")
@@ -60,7 +64,7 @@ the untouched history is kept in branch `original/default`, the method and tools
 [`museum-notes`]({FORK}/tree/museum-notes). The work goes build by build; the column
 "Commits described" shows the segments done (✅) and the size of those still planned (— / N); all checkpoints
 are already checked against the binaries where binaries exist. After build 2947 the archive has 109 more
-VSS check-ins (until 28.06.2007) that belong to no known build.
+VSS check-ins (until 28.06.2007): 72 went into patch 1.0001, 37 belong to no known build.
 Each build is a binary build from a collection of leaked builds. Its tag points to the **last archive commit
 before the build's binaries were linked** (PE time stamp, UTC); for the described segments this is checked
 against the binaries (time stamps, `engine.log`, string literals present in the exe/dll), for the others it is
@@ -91,7 +95,7 @@ an older R2 DLL from 11 July. For 1510 the archive holds only binaries of the ne
 the last check-in before the logged run of 1510, an upper bound. 1512 is the last check-in before its link at
 11:20 UTC. The binaries in the 1537 archive are the 1569 build with the date in xrCore.dll overwritten, so the 1537 tag stays on
 the last check-in of 15 September as an upper bound. 1558 matches its xrGame.dll (09:37 UTC): the tag is the last
-check-in before the first one missing from it. 1569 and 1580 are the last check-ins before their engine builds; 1610, 1834 (May), 2215, 2217, 2232 and 2571 are the last check-ins before the first one missing from their binaries; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971, 1994, 2212, 2218, 2307, 2588, 2604 and 2939 are the last check-ins before their core links (for 1834 and 1849, the later of two links). 2590 has no archive of its own: its tag is the last check-in before the xrGame.dll relinked on 4 August 2006 and found in the 2588 archive. In 2945 the core DLLs carry PE stamps of August–September 2007, after the end of the archive, so its anchor is xrCPU_Pipe (17:34 UTC); 2939 and 2945 come as Inno Setup installers. 2947 is the retail 1.0000 (xrCore of 27 February 2007); its code has no C++ changes after 2939, and the uncompressed configs in its `gamedata.dba` date the content between 27 February 17:30 and 28 February 09:41 UTC, so its tag is the last check-in of 27 February.
+check-in before the first one missing from it. 1569 and 1580 are the last check-ins before their engine builds; 1610, 1834 (May), 2215, 2217, 2232 and 2571 are the last check-ins before the first one missing from their binaries; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971, 1994, 2212, 2218, 2307, 2588, 2604 and 2939 are the last check-ins before their core links (for 1834 and 1849, the later of two links). 2590 has no archive of its own: its tag is the last check-in before the xrGame.dll relinked on 4 August 2006 and found in the 2588 archive. In 2945 the core DLLs carry PE stamps of August–September 2007, after the end of the archive, so its anchor is xrCPU_Pipe (17:34 UTC); 2939 and 2945 come as Inno Setup installers. 2947 is the retail 1.0000 (xrCore of 27 February 2007); its code has no C++ changes after 2939, and the uncompressed configs in its `gamedata.dba` date the content between 27 February 17:30 and 28 February 09:41 UTC, so its tag is the last check-in of 27 February. Patch 1.0001 (installer of 23 March 2007) carries configs and scripts as of 22 March 19:26 UTC, found byte-exact in its `gamedata.dbb`.
 """
 
 RU = f"""## Билды X-Ray 1.0 времён разработки (план)
@@ -104,8 +108,8 @@ RU = f"""## Билды X-Ray 1.0 времён разработки (план)
 нетронутая история хранится в ветке `original/default`, методика и инструменты — в ветке
 [`museum-notes`]({FORK}/tree/museum-notes). Работа идёт по билдам; столбец
 «Коммиты описаны» показывает готовые сегменты (✅) и размер ещё не описанных (— / N); все чекпоинты уже
-сверены с бинарниками там, где они есть. После билда 2947 в архиве ещё 109 check-in'ов VSS (до 28.06.2007),
-которые не относятся ни к одному известному билду.
+сверены с бинарниками там, где они есть. После билда 2947 в архиве ещё 109 check-in'ов VSS (до 28.06.2007):
+72 вошли в патч 1.0001, 37 не относятся ни к одному известному билду.
 Каждый билд — бинарный билд из коллекции утёкших сборок. Его тег указывает на **последний коммит архива перед
 линковкой бинарников билда** (метка времени PE, UTC); для описанных сегментов это сверено с бинарниками (метки
 времени, `engine.log`, строки в exe/dll), для остальных пока это последний коммит в дату сборки xrCore.
@@ -135,7 +139,7 @@ RU = f"""## Билды X-Ray 1.0 времён разработки (план)
 check-in'е перед записанным в логе запуском 1510 — это верхняя граница. 1512 — последний check-in перед
 линковкой в 11:20 UTC. Бинарники в архиве 1537 — это сборка 1569 с переписанной датой в xrCore.dll, поэтому тег 1537
 остаётся на последнем check-in'е 15 сентября как верхняя граница. 1558 сверен по xrGame.dll (09:37 UTC): тег — последний
-check-in перед первым, которого в нём нет. 1569 и 1580 — последние check-in'ы перед сборкой движка; 1610, 1834 (май), 2215, 2217, 2232 и 2571 — последние check-in'ы перед первым, которого нет в их бинарниках; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971, 1994, 2212, 2218, 2307, 2588, 2604 и 2939 — последние check-in'ы перед линковкой ядра (для 1834 и 1849 — перед более поздней из двух). У 2590 своего архива нет: его тег — последний check-in перед xrGame.dll, пересобранной 4 августа 2006 г. и лежащей в архиве 2588. В 2945 у DLL ядра метки PE от августа–сентября 2007 г., позже конца архива, поэтому опорой служит xrCPU_Pipe (17:34 UTC); 2939 и 2945 упакованы инсталляторами Inno Setup. 2947 — розничная 1.0000 (xrCore от 27 февраля 2007 г.); C++ после 2939 не менялся, а несжатые конфиги в её `gamedata.dba` датируют контент между 27 февраля 17:30 и 28 февраля 09:41 UTC, поэтому её тег — последний check-in 27 февраля.
+check-in перед первым, которого в нём нет. 1569 и 1580 — последние check-in'ы перед сборкой движка; 1610, 1834 (май), 2215, 2217, 2232 и 2571 — последние check-in'ы перед первым, которого нет в их бинарниках; 1623, 1629, 1632, 1851, 1828, 1829, 1834, 1835, 1844, 1849, 1833, 1850, 1893, 1911, 1917, 1925, 1935, 1964, 1971, 1994, 2212, 2218, 2307, 2588, 2604 и 2939 — последние check-in'ы перед линковкой ядра (для 1834 и 1849 — перед более поздней из двух). У 2590 своего архива нет: его тег — последний check-in перед xrGame.dll, пересобранной 4 августа 2006 г. и лежащей в архиве 2588. В 2945 у DLL ядра метки PE от августа–сентября 2007 г., позже конца архива, поэтому опорой служит xrCPU_Pipe (17:34 UTC); 2939 и 2945 упакованы инсталляторами Inno Setup. 2947 — розничная 1.0000 (xrCore от 27 февраля 2007 г.); C++ после 2939 не менялся, а несжатые конфиги в её `gamedata.dba` датируют контент между 27 февраля 17:30 и 28 февраля 09:41 UTC, поэтому её тег — последний check-in 27 февраля. Патч 1.0001 (установщик от 23 марта 2007 г.) несёт конфиги и скрипты на 22 марта 19:26 UTC, найденные побайтово в его `gamedata.dbb`.
 """
 
 

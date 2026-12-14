@@ -65,5 +65,6 @@ build	xrcore_date	original_sha	day_end_utc+3	commits_in_segment	renderer	status
 2945	2007-01-25	68bd5b93a367e549d884b76aac6fc72b99574b84	2007-01-25	3417	DX9-dll	checkpoint
 2939	2007-02-19	e1f46fb7c8c6242be58c62b359b369989c3d7b46	2007-02-19	450	DX9-dll	checkpoint
 2947	2007-02-27	74f78298d2806b061dc21599f7a1e9385d54ff17	2007-02-27	102	DX9-dll	checkpoint
-2947-tail	2007-06-28	0a0d3d623b8fb2c0c67b642ee437b86177dfa4f1	2007-06-28	109	DX9-dll	after last build
+2947-patch1	2007-03-22	bfbe7e9917977256648dc032a3b88b98fba688c1	2007-03-22	72	DX9-dll	patch 1.0001
+2947-tail	2007-06-28	0a0d3d623b8fb2c0c67b642ee437b86177dfa4f1	2007-06-28	37	DX9-dll	after last build
 3120	2007-08-19	-	-	-	-	outside archive
